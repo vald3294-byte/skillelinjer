@@ -1,429 +1,444 @@
 [
  {"id":"rhinland","dato":"1936-03-07","hvem":"DEU","titel":"Rhinlandet","tekst":"I strid med Versailles- og Locarnotraktaten kan hæren rykke ind i det afmilitariserede Rhinland. Generalerne er nervøse. Hvis Frankrig svarer igen, må vi trække os.","vigtig":2,"nyhed":"Tyske tropper er rykket ind i det afmilitariserede Rhinland. Frankrig og Storbritannien protesterer, men gør ikke modstand.",
-  "valg": [
+  "valg":[
    {"t":"Send tropperne over Rhinen","effekt":[{"stab":6},{"krigs":4},{"spænding":5},{"rel":{"land":["FRA","GBR"],"v":-15,"t":"Rhinlandet"}},{"byg":{"fort":2,"reg":["DEU_RHEINLAND_PFALZ","DEU_SAARLAND"]}}],"hist":true},
    {"t":"Forhandl i stedet","effekt":[{"stab":-3},{"rel":{"land":["FRA","GBR"],"v":20,"t":"Holdt traktaten"}}]}
   ]},
+ {"id":"addis","dato":"1936-05-05","hvem":"ETH","titel":"Kejseren forlader Addis Abeba","tekst":"Italienske kolonner nærmer sig hovedstaden. Kejser Haile Selassie kan rejse til Genève og kæmpe for landets sag derfra, eller føre krigen videre fra højlandet i vest.","hvis":{"krig":"ITA"},"vigtig":2,
+  "valg":[
+   {"t":"Kæmp videre fra udlandet","effekt":[{"kapituler":"ITA"}],"hist":true},
+   {"t":"Før krigen videre fra Gore","effekt":[{"krigs":25},{"stab":-6},{"ånd":{"id":"arbegnoch","navn":"Patrioternes modstand","effekt":{"forsvar":0.35,"mandskabMod":0.3},"dage":1800}}]}
+  ]},
  {"id":"etiopienfald","dato":"1936-05-09","hvem":"ITA","titel":"Imperiet udråbes","tekst":"Addis Abeba er faldet, og kong Viktor Emanuel tager titlen som kejser af Etiopien. Folkeforbundets sanktioner har ikke stoppet krigen. I felttoget er der brugt giftgas mod både soldater og civile, og kejser Haile Selassie anklager Italien i Genève.","hvis":{"findesIkke":"ETH"},"vigtig":1,"nyhed":"Italien har udråbt sit imperium i Østafrika. I Genève anklager kejser Haile Selassie Italien for at have brugt giftgas.",
-  "valg": [
+  "valg":[
    {"t":"Verden ser til","effekt":[{"stab":4},{"verdensmening":{"v":-15,"t":"Krigen i Etiopien"}},{"pk":20}],"hist":true}
   ]},
  {"id":"spanien","dato":"1936-07-17","hvem":"ESP","titel":"Oprøret i Marokko","tekst":"Generaler i Spansk Marokko har rejst sig mod folkefrontsregeringen. I løbet af få dage er landet delt i to. Arbejderne kræver våben.","vigtig":2,"nyhed":"Borgerkrig i Spanien. Generaler med Francisco Franco i spidsen har rejst sig mod republikken.",
-  "valg": [
+  "valg":[
    {"t":"Bevæbn folket og forsvar republikken","effekt":[{"borgerkrig":{"ide":"fasc","navn":"Nationalisterne","leder":"Francisco Franco","slut":"1939-04-01","vinder":"a","krig":"Den Spanske Borgerkrig","andel":0.5}},{"spænding":4},{"krigs":15}],"hist":true},
    {"t":"Forsøg at forhandle med generalerne","effekt":[{"stab":-12},{"chance":0.35,"held":[{"styre":{"id":"auto","leder":"En national samlingsregering"}},{"spænding":2}],"uheld":[{"borgerkrig":{"ide":"fasc","navn":"Nationalisterne","leder":"Francisco Franco","slut":"1939-04-01","vinder":"a","krig":"Den Spanske Borgerkrig","andel":0.6}}]}]}
   ]},
  {"id":"spanien_de","dato":"1936-07-28","hvem":"DEU","titel":"Legion Condor","tekst":"Franco beder om transportfly. Hjælper vi, får piloterne erfaring, men verden vil se os som part i borgerkrigen.","hvis":{"for":{"land":"ESP","hvis":{"krig":true}}},
-  "valg": [
+  "valg":[
    {"t":"Send fly og frivillige","effekt":[{"forsk":{"gren":"fly","dage":70}},{"rel":{"land":["ESP","SUN","FRA"],"v":-15,"t":"Indblanding i Spanien"}},{"ånd":{"id":"condor","navn":"Erfaring fra Spanien","effekt":{"luft":0.08},"dage":1800}}],"hist":true},
    {"t":"Hold os ude","effekt":[{"rel":{"land":["GBR","FRA"],"v":8,"t":"Neutral i Spanien"}},{"stab":-1}]}
   ]},
  {"id":"spanien_sov","dato":"1936-10-12","hvem":"SUN","titel":"Våben til republikken","tekst":"Den spanske republik beder om kampvogne og fly. Til gengæld vil den sende sin guldreserve til Moskva.","hvis":{"for":{"land":"ESP","hvis":{"krig":true}}},
-  "valg": [
+  "valg":[
    {"t":"Send våben mod guld","effekt":[{"kasse":0.02},{"for":{"land":"ESP","effekt":[{"udstyr":{"gevær":3000,"kanon":80,"kampvogn":60}}]}},{"rel":{"land":"ESP","v":40,"t":"Hjælp i borgerkrigen"}},{"forsk":{"gren":"panser","dage":60}}],"hist":true},
    {"t":"Nøjes med støttende ord","effekt":[{"pk":15}]}
   ]},
  {"id":"nonintervention","dato":"1936-09-09","hvem":"FRA","titel":"Ikke-indblanding i Spanien","tekst":"Folkefronten i Paris er splittet. Skal vi hjælpe den spanske republik eller følge briternes linje og holde os ude?","hvis":{"for":{"land":"ESP","hvis":{"krig":true}}},
-  "valg": [
+  "valg":[
    {"t":"Følg ikke-indblandingen","effekt":[{"stab":1},{"rel":{"land":"GBR","v":10,"t":"Fælles linje om Spanien"}}],"hist":true},
    {"t":"Åbn grænsen for våben","effekt":[{"stab":-6},{"for":{"land":"ESP","effekt":[{"udstyr":{"gevær":4000,"kanon":60}}]}},{"rel":{"land":["ITA","DEU"],"v":-20,"t":"Indblanding i Spanien"}}]}
   ]},
  {"id":"folkefront","dato":"1936-06-08","hvem":"FRA","titel":"Matignon-aftalen","tekst":"Efter måneder med strejker sidder fagforeninger og arbejdsgivere hos ministerpræsident Léon Blum. Arbejderne kræver 40 timers uge og ferie med løn.",
-  "valg": [
+  "valg":[
    {"t":"Underskriv aftalen","effekt":[{"stab":7},{"støtte":{"demo_v":5,"komm":-3}},{"ånd":{"id":"matignon","navn":"40 timers uge","effekt":{"prod":-0.06,"levevilkår":3},"dage":900}}],"hist":true},
    {"t":"Afvis kravene","effekt":[{"stab":-9},{"pk":25},{"støtte":{"komm":6}}]}
   ]},
  {"id":"berlinol","dato":"1936-08-01","hvem":"DEU","titel":"Olympiaden i Berlin","tekst":"Verden kommer til Berlin. Regimet skjuler de antijødiske skilte, mens legene varer. Den amerikanske sprinter Jesse Owens vinder fire guldmedaljer.","nyhed":"De Olympiske Lege er åbnet i Berlin. Jesse Owens fra USA bliver legenes stjerne med fire guldmedaljer.",
-  "valg": [
+  "valg":[
    {"t":"Legene begynder","effekt":[{"stab":2},{"verdensmening":{"v":5,"t":"De Olympiske Lege","h":500}},{"kasse":-0.004}],"hist":true}
   ]},
  {"id":"stalin_terror","dato":"1937-01-30","hvem":"SUN","titel":"Den store terror","tekst":"I 1937-38 bliver omkring 700.000 mennesker henrettet, og endnu flere sendes i lejre. Også hæren rammes: Tre af fem marskaller og tusindvis af officerer forsvinder. Det er en af århundredets store forbrydelser, og landet kommer til at mangle de mennesker, det mister.","nyhed":"Store skueprocesser i Moskva. Tusindvis af mennesker forsvinder, også officerer i Den Røde Hær.",
-  "valg": [
+  "valg":[
    {"t":"Frygten lægger sig over landet","effekt":[{"stab":-5},{"ånd":{"id":"terror","navn":"Hæren uden officerer","effekt":{"angreb":-0.12,"forsvar":-0.08,"org":-0.08},"dage":1700}},{"befolkning":-0.004},{"verdensmening":{"v":-8,"t":"Terroren"}}],"hist":true}
   ]},
  {"id":"edward","dato":"1936-12-10","hvem":"GBR","titel":"Kongen abdicerer","tekst":"Edward 8. vil giftes med Wallis Simpson, der er fraskilt. Regeringen siger, at det ikke kan forenes med tronen.","nyhed":"Edward 8. abdicerer. Hans bror bliver konge som George 6.",
-  "valg": [
+  "valg":[
    {"t":"Modtag abdikationen","effekt":[{"stab":-2},{"pk":20}],"hist":true},
    {"t":"Find et kompromis","effekt":[{"stab":-6},{"støtte":{"demo_h":-3}},{"pk":-20}]}
   ]},
  {"id":"xian","dato":"1936-12-12","hvem":"CHN","titel":"Xi’an-hændelsen","tekst":"Marskal Zhang Xueliang har taget Chiang Kai-shek til fange. Han kræver, at regeringen stopper kampen mod kommunisterne og samler landet mod Japan.","vigtig":1,"nyhed":"Chiang Kai-shek er løsladt efter Xi’an-hændelsen. Kinas nationalister og kommunister vil stå sammen mod Japan.",
-  "valg": [
+  "valg":[
    {"t":"Gå med til en enhedsfront","effekt":[{"stab":7},{"krigs":10},{"pagt":{"land":"PRC","til":"1946-06-30"}},{"rel":{"land":"PRC","v":40,"t":"Enhedsfronten"}}],"hist":true},
    {"t":"Hold fast i kampen mod kommunisterne","effekt":[{"stab":-9},{"pk":40},{"rel":{"land":"PRC","v":-40,"t":"Nægtede en enhedsfront"}}]}
   ]},
  {"id":"hindenburg","dato":"1937-05-06","hvem":"DEU","titel":"Hindenburg brænder","tekst":"Luftskibet Hindenburg bryder i brand ved Lakehurst i New Jersey. 36 mennesker dør på et halvt minut.","nyhed":"Luftskibet Hindenburg er brændt ved Lakehurst. 36 mennesker er døde.",
-  "valg": [
+  "valg":[
    {"t":"Luftskibenes tid er slut","effekt":[{"stab":-1},{"forsk":{"gren":"fly","dage":20}}],"hist":true}
   ]},
  {"id":"marcopolo","dato":"1937-07-07","hvem":"JPN","titel":"Skud ved Marco Polo-broen","tekst":"Japanske og kinesiske soldater har skudt på hinanden ved Beijing. Hæren i nord vil have krig. I Tokyo tror mange, at Kina falder på tre måneder.","hvis":{"findes":"CHN","ikke":{"krig":"CHN"}},"vigtig":3,"nyhed":"Kampe ved Marco Polo-broen har udløst krig mellem Japan og Kina.",
-  "valg": [
-   {"t":"Send forstærkninger. Det bliver krig","effekt":[{"krig":{"mål":"CHN","type":"marionet","navn":"Den Anden Kinesisk-Japanske Krig"}},{"krigs":10}],"hist":true},
+  "valg":[
+   {"t":"Send forstærkninger. Det bliver krig","effekt":[{"krig":{"mål":"CHN","type":"marionet","navn":"Den Anden Kinesisk-Japanske Krig"}},{"krigs":10},{"for":{"land":"CHN","effekt":[{"ånd":{"id":"udmattelse","navn":"Bytter jord for tid","effekt":{"forsvar":0.3,"indgravning":0.3,"mandskabMod":0.2,"krigsstøtte":15},"dage":3000}}]}}],"hist":true},
    {"t":"Aftal en lokal våbenhvile","effekt":[{"stab":-9},{"pk":-30},{"rel":{"land":"CHN","v":20,"t":"Våbenhvile"}},{"for":{"land":"CHN","effekt":[{"stab":5}]}}]}
   ]},
  {"id":"prc_kina","dato":"1937-09-22","hvem":"PRC","titel":"Den Ottende Rute-armé","tekst":"Kommunisternes hær bliver formelt en del af Kinas styrker i kampen mod Japan.","hvis":{"for":{"land":"CHN","hvis":{"krig":"JPN"}},"ikke":{"krig":"JPN"}},
-  "valg": [
+  "valg":[
    {"t":"Kæmp mod Japan fra landsbyerne","effekt":[{"medKrig":{"ven":"CHN","mod":"JPN"}},{"støtte":{"komm":3}},{"udstyr":{"gevær":600}}],"hist":true},
    {"t":"Hold kræfterne tilbage","effekt":[{"pk":30},{"rel":{"land":"CHN","v":-30,"t":"Holdt sig tilbage"}}]}
   ]},
  {"id":"nanjing","dato":"1937-12-13","hvem":"JPN","titel":"Nanjing","tekst":"Japanske tropper har indtaget Nanjing. I ugerne efter dræber de et meget stort antal fanger og civile og voldtager titusinder af kvinder. Tokyo-domstolen anslog senere over 200.000 dræbte. Udlændinge i byen redder mange i en sikkerhedszone. Det er en krigsforbrydelse.","hvis":{"krig":"CHN"},"vigtig":2,"nyhed":"Rapporter fra Nanjing beskriver massedrab på fanger og civile begået af japanske tropper. Verden er rystet.",
-  "valg": [
+  "valg":[
    {"t":"Forbrydelsen kan ikke gøres om","effekt":[{"stab":-4},{"verdensmening":{"v":-30,"t":"Massakren i Nanjing","h":9000}},{"for":{"land":"CHN","effekt":[{"krigs":15}]}},{"befolkning":0}],"hist":true}
   ]},
  {"id":"depression2","dato":"1937-10-19","hvem":"USA","titel":"Tilbageslaget","tekst":"Efter fire år med fremgang falder kurserne igen. Skal vi spare for at få balance på budgettet eller bruge flere penge?",
-  "valg": [
+  "valg":[
    {"t":"Brug flere penge på arbejde til alle","effekt":[{"kasse":-0.03},{"fab":{"civ":3}},{"stab":3}],"hist":true},
    {"t":"Spar og få balance","effekt":[{"kasse":0.03},{"stab":-5},{"bnp":-0.02}]}
   ]},
  {"id":"anschluss","dato":"1938-03-12","hvem":"DEU","titel":"Anschluss","tekst":"Østrigs kansler Schuschnigg har udskrevet en folkeafstemning om landets frihed. Vi kan nå at rykke ind først.","hvis":{"findes":"AUT","ikke":{"krig":"AUT"}},"vigtig":3,"nyhed":"Tyske tropper er rykket ind i Wien. Østrig er indlemmet i Tyskland.",
-  "valg": [
+  "valg":[
    {"t":"Ryk ind i Østrig","effekt":[{"annekter":"AUT"},{"stab":5},{"spænding":8},{"verdensmening":{"ide":"demo","v":-15,"t":"Annekterede Østrig"}}],"hist":true},
    {"t":"Lad østrigerne stemme","effekt":[{"stab":-4},{"rel":{"land":["AUT","GBR","FRA","ITA"],"v":20,"t":"Respekterede Østrig"}}]}
   ]},
  {"id":"evian","dato":"1938-07-06","hvem":["USA","GBR","FRA","DNK","SWE","NLD","CAN","AUS","ARG","BRA","CHE"],"titel":"Konferencen i Évian","tekst":"32 lande mødes om de jødiske flygtninge fra Tyskland og Østrig. Næsten alle beklager, og næsten ingen åbner dørene. Hvad siger vi?",
-  "valg": [
+  "valg":[
    {"t":"Vi beklager, men kan ikke tage flere","effekt":[{"pk":5}],"hist":true},
    {"t":"Vi tager imod dem, der kommer","effekt":[{"stab":-2},{"befolkning":0.001},{"forsk":{"dage":60}},{"verdensmening":{"ide":"demo","v":8,"t":"Tog imod flygtninge"}}],"ai":0.3}
   ]},
  {"id":"mynchen","dato":"1938-09-29","hvem":"GBR","titel":"München","tekst":"Hitler kræver Sudeterlandet i Tjekkoslovakiet. Chamberlain er i München med Daladier, Mussolini og Hitler. Tjekkoslovakiet er ikke inviteret.","hvis":{"findes":["CSK","DEU"],"ikkeVflag":"ww2"},"vigtig":3,"nyhed":"I München har stormagterne givet Sudeterlandet til Tyskland. Chamberlain taler om “fred i vor tid”.",
-  "valg": [
+  "valg":[
    {"t":"Giv efter for freden","effekt":[{"stab":5},{"for":{"land":"CSK","effekt":[{"ånd":{"id":"sudet","navn":"Tabet af Sudeterlandet","effekt":{"forsvar":-0.5,"stab":-20}}},{"svigt":"GBR","skjul":1}]}},{"for":{"land":"DEU","effekt":[{"fab":{"civ":2,"mil":2}},{"stab":5},{"flag":"mynchen"}]}},{"spænding":3}],"hist":true},
    {"t":"Stå fast på Tjekkoslovakiets side","effekt":[{"garanti":"CSK"},{"krigs":20},{"spænding":15},{"rel":{"land":["CSK","FRA"],"v":40,"t":"Stod fast"}},{"begivenhed":{"id":"mynchen_de","land":"DEU","dage":3}}],"ai":0.5}
   ]},
  {"id":"mynchen_de","hvem":"DEU","titel":"Storbritannien giver sig ikke","tekst":"London og Paris står fast. Generalerne advarer om, at vi ikke er klar til en stor krig.","kunKæde":true,"hvis":{"findes":"CSK"},
-  "valg": [
+  "valg":[
    {"t":"Træk kravet tilbage","effekt":[{"stab":-14},{"krigs":-5},{"pk":-40}],"ai":2},
    {"t":"Angrib alligevel","effekt":[{"krig":{"mål":"CSK","type":"annekter","navn":"Den Anden Verdenskrig"}},{"vflag":"ww2"}],"ai":1}
   ]},
  {"id":"wien1","dato":"1938-11-02","hvem":"HUN","titel":"Første Wien-kendelse","tekst":"Tyskland og Italien afgør grænsen mellem Ungarn og Tjekkoslovakiet. Vi kan få en del af det sydlige Slovakiet tilbage.","hvis":{"findes":"CSK","for":{"land":"DEU","hvis":{"flag":"mynchen"}}},
-  "valg": [
+  "valg":[
    {"t":"Tag imod området","effekt":[{"overtag":{"reg":["SVK_KOSICE"],"fra":"CSK"}},{"rel":{"land":["DEU","ITA"],"v":25,"t":"Wien-kendelsen"}},{"stab":5}],"hist":true},
    {"t":"Afvis gaven","effekt":[{"stab":-5},{"rel":{"land":"CSK","v":30,"t":"Afviste Wien-kendelsen"}}]}
   ]},
  {"id":"krystalnat","dato":"1938-11-09","hvem":"DEU","titel":"Krystalnatten","tekst":"Nazistiske grupper brænder synagoger, smadrer jødiske forretninger og dræber mindst 91 mennesker i pogromerne 9.-10. november. Omkring 30.000 jødiske mænd sendes i koncentrationslejr. Staten står bag. Forfølgelsen er en forbrydelse, og verden trækker sig væk.","hvis":{"ideologi":"fasc"},"vigtig":2,"nyhed":"Synagoger brænder i hele Tyskland. Jøder bliver dræbt og titusinder sendt i koncentrationslejre. USA kalder sin ambassadør hjem.",
-  "valg": [
+  "valg":[
    {"t":"Verden vender sig bort i afsky","effekt":[{"verdensmening":{"v":-25,"t":"Pogromerne i Tyskland","h":4000}},{"stab":-3},{"bnp":-0.005}],"hist":true}
   ]},
  {"id":"prag","dato":"1939-03-15","hvem":"DEU","titel":"Til Prag","tekst":"Tjekkoslovakiet er forsvarsløst efter München. Slovakiet vil løsrive sig. Hitler vil bryde sit løfte og tage resten.","hvis":{"findes":"CSK","flag":"mynchen","ikke":{"krig":"CSK"}},"vigtig":3,"nyhed":"Tyske tropper er i Prag. Hitler har brudt München-aftalen, og tilliden til Tyskland er væk.",
-  "valg": [
+  "valg":[
    {"t":"Besæt Bøhmen og Mähren","effekt":[{"for":{"land":"CSK","effekt":[{"frigiv":{"land":"SVK","reg":["SVK_BRATISLAVA"],"ideologi":"fasc","herre":"DEU","stille":true}}],"skjul":1}},{"for":{"land":"HUN","effekt":[{"overtag":{"reg":["UKR_KARPATO_UKRAINE"],"fra":"CSK"}}]}},{"annekter":"CSK"},{"udstyr":{"gevær":8000,"kampvogn":250,"kanon":400}},{"spænding":12},{"verdensmening":{"v":-25,"t":"Brød München-aftalen"}},{"fab":{"mil":2}}],"hist":true},
    {"t":"Hold aftalen fra München","effekt":[{"stab":-4},{"rel":{"land":["GBR","FRA","POL"],"v":25,"t":"Holdt sit ord"}}]}
   ]},
  {"id":"memel","dato":"1939-03-22","hvem":"DEU","titel":"Memel","tekst":"Litauen har fået et ultimatum om at aflevere Memelområdet.","hvis":{"findes":"LTU"},
-  "valg": [
+  "valg":[
    {"t":"Kræv området","effekt":[{"overtag":{"reg":["LTU_MEMEL"],"fra":"LTU"}},{"stab":2},{"spænding":3},{"rel":{"land":"LTU","v":-50,"t":"Tog Memel"}}],"hist":true},
    {"t":"Lad Litauen være","effekt":[{"rel":{"land":"LTU","v":25,"t":"Lod os være"}}]}
   ]},
  {"id":"garanti_pl","dato":"1939-03-31","hvem":"GBR","titel":"Løftet til Polen","tekst":"Efter Prag tror ingen længere på Hitlers ord. Skal vi garantere Polens selvstændighed? Så er næste angreb også vores krig.","hvis":{"findes":"POL","ikkeVflag":"ww2"},"vigtig":2,"nyhed":"Storbritannien og Frankrig garanterer Polens selvstændighed.",
-  "valg": [
+  "valg":[
    {"t":"Garantér Polen","effekt":[{"garanti":["POL","ROU","GRC"]},{"krigs":14},{"spænding":5},{"lov":{"værnepligt":"begrænset","økonomi":"tidlig"}},{"for":{"land":["FRA"],"effekt":[{"garanti":["POL","ROU","GRC"]},{"krigs":12},{"lov":{"økonomi":"tidlig"}}]}}],"hist":true},
    {"t":"Ingen løfter i Østeuropa","effekt":[{"stab":-4},{"spænding":-3},{"rel":{"land":["POL","FRA"],"v":-25,"t":"Ville ikke hjælpe"}}],"ai":0.5}
   ]},
  {"id":"franco","dato":"1939-04-02","hvem":"ESP","titel":"Francos Spanien","tekst":"Borgerkrigen er slut. Omkring en halv million mennesker er døde, og lige så mange er flygtet. Francos domstole lader titusinder af modstandere henrette.","hvis":{"ideologi":"fasc","fred":true},"vigtig":1,"nyhed":"Borgerkrigen i Spanien er slut. Franco hersker over et udpint land.",
-  "valg": [
+  "valg":[
    {"t":"Landet er træt af krig","effekt":[{"styre":{"id":"fasc","leder":"Francisco Franco","form":"Falangistisk diktatur"}},{"navn":"Spanien"},{"ånd":{"id":"efterkrig","navn":"Et udpint land","effekt":{"vækst":-0.6,"prod":-0.25,"krigsstøtte":-25},"dage":3600}},{"rel":{"land":["DEU","ITA"],"v":30,"t":"Hjalp i borgerkrigen"}},{"bnp":-0.12},{"befolkning":-0.02}],"hist":true}
   ]},
  {"id":"albanien","dato":"1939-04-07","hvem":"ITA","titel":"Albanien","tekst":"Mussolini vil ikke stå tilbage for Hitler. Albanien ligger lige over for Italiens hæl.","hvis":{"findes":"ALB"},"vigtig":1,"nyhed":"Italienske tropper har besat Albanien. Kong Zog er flygtet.",
-  "valg": [
+  "valg":[
    {"t":"Besæt Albanien","effekt":[{"annekter":"ALB"},{"stab":3},{"spænding":4},{"verdensmening":{"ide":"demo","v":-15,"t":"Tog Albanien"}},{"rel":{"land":["GRC","YUG"],"v":-30,"t":"Tog Albanien"}}],"hist":true},
    {"t":"Vent","effekt":[{"stab":-2},{"pk":20}]}
   ]},
  {"id":"stalpagt","dato":"1939-05-22","hvem":"DEU","titel":"Stålpagten","tekst":"Italien tilbyder en fuld militæralliance. Mussolini siger i fortrolighed, at han først er klar til krig om tre år.","hvis":{"findes":"ITA","iBlok":false},"vigtig":2,"nyhed":"Tyskland og Italien har underskrevet Stålpagten.",
-  "valg": [
+  "valg":[
    {"t":"Underskriv pagten","effekt":[{"nyBlok":{"navn":"Aksen"}},{"rel":{"land":"ITA","v":60,"t":"Stålpagten"}},{"for":{"land":"SVK","effekt":[{"indIBlok":"DEU"}]}},{"spænding":4}],"hist":true},
    {"t":"Stå alene","effekt":[{"pk":30},{"rel":{"land":"ITA","v":-20,"t":"Afviste alliancen"}}]}
   ]},
  {"id":"dk_pagt","dato":"1939-05-31","hvem":"DNK","titel":"Ikkeangrebspagten","tekst":"Tyskland tilbyder Danmark en ikkeangrebspagt på ti år. Norge, Sverige og Finland siger nej tak. Statsminister Stauning er bange for at fornærme naboen.","hvis":{"findes":"DEU","ideologi":"demo"},
-  "valg": [
+  "valg":[
    {"t":"Skriv under","effekt":[{"pagt":{"land":"DEU","til":"1949-05-31"}},{"rel":{"land":"DEU","v":15,"t":"Ikkeangrebspagt"}},{"stab":2}],"hist":true},
    {"t":"Sig nej sammen med Norden","effekt":[{"rel":{"land":["NOR","SWE","FIN"],"v":15,"t":"Nordisk sammenhold"}},{"rel":{"land":"DEU","v":-15,"t":"Afviste pagten"}},{"krigs":5}]},
    {"t":"Brug pengene på forsvaret","effekt":[{"kasse":-0.02},{"udstyr":{"gevær":1200,"luftværn":40}},{"krigs":10},{"stab":-3}]}
   ]},
  {"id":"khalkhin","dato":"1939-08-20","hvem":"SUN","titel":"Slaget ved Khalkhin Gol","tekst":"Ved grænsen mellem Mongoliet og Manchukuo har general Georgij Zjukov omringet en japansk division. Skal vi nøjes med sejren?","hvis":{"findes":["JPN","MNG"],"fred":["JPN"]},
-  "valg": [
+  "valg":[
    {"t":"Slut våbenhvile","effekt":[{"stab":3},{"pagt":{"land":"JPN","til":"1941-04-12"}},{"ånd":{"id":"zjukov","navn":"Zjukovs erfaring","effekt":{"gennembrud":0.05},"dage":2200}},{"for":{"land":"JPN","effekt":[{"stab":-2},{"krigs":-4}]}}],"hist":true},
    {"t":"Forfølg fjenden ind i Manchuriet","effekt":[{"krig":{"mål":"JPN","type":"regime"}}],"ai":0.15}
   ]},
  {"id":"molotov","dato":"1939-08-23","hvem":"DEU","titel":"Pagten i Moskva","tekst":"Ribbentrop er i Moskva. Stalin er parat til en ikkeangrebspagt. I en hemmelig tillægsaftale deles Østeuropa mellem de to lande.","hvis":{"findes":"SUN","ideologi":"fasc","ikke":{"krig":"SUN"}},"vigtig":3,"nyhed":"Tyskland og Sovjetunionen har skrevet under på en ikkeangrebspagt. Verden er chokeret.",
-  "valg": [
+  "valg":[
    {"t":"Skriv under","effekt":[{"pagt":{"land":"SUN","til":"1949-08-23"}},{"vflag":"mr"},{"spænding":6},{"rel":{"land":"SUN","v":50,"t":"Moskvapagten","h":700}},{"rel":{"land":["GBR","FRA","POL","JPN"],"v":-15,"t":"Moskvapagten"}}],"hist":true},
    {"t":"Ingen aftaler med kommunister","effekt":[{"stab":3},{"rel":{"land":"JPN","v":20,"t":"Holdt fast mod Moskva"}}],"ai":0.6}
   ]},
  {"id":"polen39","dato":"1939-09-01","hvem":"DEU","titel":"Angrebet på Polen","tekst":"Hæren står klar ved grænsen. Storbritannien og Frankrig har lovet Polen hjælp. Giver vi ordren, er det krig i Europa.","hvis":{"findes":"POL","ideologi":"fasc","ikkeVflag":"ww2","ikke":{"krig":"POL"}},"vigtig":3,"nyhed":"Tyskland har angrebet Polen. Den Anden Verdenskrig er begyndt.",
-  "valg": [
+  "valg":[
    {"t":"Giv ordren","effekt":[{"krig":{"mål":"POL","type":"annekter","navn":"Den Anden Verdenskrig"}},{"vflag":"ww2"},{"krigs":5}],"hist":true},
    {"t":"Stop angrebet","effekt":[{"stab":-10},{"spænding":-10},{"pk":-40},{"rel":{"land":["POL","GBR","FRA"],"v":15,"t":"Trak sig fra krigen"}}],"ai":0.6}
   ]},
  {"id":"ostpolen","dato":"1939-09-17","hvem":"SUN","titel":"Den hemmelige aftale","tekst":"Polens hær er ved at bryde sammen. Efter tillægsaftalen med Tyskland tilhører det østlige Polen os. Titusinder af polakker bliver senere deporteret, og i 1940 lader NKVD omkring 22.000 polske officerer og embedsfolk skyde, blandt andet i Katyn.","hvis":{"vflag":"mr","for":{"land":"POL","hvis":{"krig":"DEU"}}},"vigtig":2,"nyhed":"Den Røde Hær er rykket ind i det østlige Polen.",
-  "valg": [
+  "valg":[
    {"t":"Ryk ind i det østlige Polen","effekt":[{"overtag":{"reg":["UKR_RIVNE","UKR_TERNOPIL","UKR_L_VIV","BLR_BREST","BLR_GRODNO"],"fra":"POL","kerne":true}},{"for":{"land":"LTU","effekt":[{"overtag":{"reg":["LTU_VILNIUS"],"fra":"POL"}}]}},{"verdensmening":{"ide":"demo","v":-20,"t":"Angrebet på Polen"}},{"spænding":4},{"for":{"land":"POL","effekt":[{"krigs":-15},{"stab":-15}]}}],"hist":true},
    {"t":"Bliv på vores side af grænsen","effekt":[{"pk":20},{"rel":{"land":["POL","GBR","FRA"],"v":25,"t":"Holdt sig ude af Polen"}}],"ai":0.4}
   ]},
  {"id":"vinterkrig","dato":"1939-11-30","hvem":"SUN","titel":"Finland siger nej","tekst":"Finland vil ikke afstå områder ved Leningrad. Militæret lover en hurtig sejr.","hvis":{"findes":"FIN","vflag":"mr"},"vigtig":2,"nyhed":"Sovjetunionen har angrebet Finland. Folkeforbundet udelukker Sovjetunionen.",
-  "valg": [
-   {"t":"Angrib Finland","effekt":[{"krig":{"mål":"FIN","type":"erobr","reg":["FIN_LAHTI"],"navn":"Vinterkrigen","begr":{"dage":104,"type":"status"}}},{"verdensmening":{"v":-25,"t":"Angreb Finland"}},{"spænding":4}],"hist":true},
+  "valg":[
+   {"t":"Angrib Finland","effekt":[{"krig":{"mål":"FIN","type":"erobr","reg":["FIN_LAHTI"],"navn":"Vinterkrigen","begr":{"dage":104,"type":"status"}}},{"verdensmening":{"v":-25,"t":"Angreb Finland"}},{"spænding":4},{"for":{"land":"FIN","effekt":[{"ånd":{"id":"sisu","navn":"Vinterkrigens sisu","effekt":{"forsvar":0.7,"indgravning":0.4,"org":0.2},"dage":110}}]}}],"hist":true},
    {"t":"Forhandl videre","effekt":[{"stab":-2},{"rel":{"land":"FIN","v":10,"t":"Forhandlede"}}],"ai":0.7}
   ]},
  {"id":"vinterfred","dato":"1940-03-13","hvem":"FIN","titel":"Freden i Moskva","tekst":"I 105 dage har finnerne holdt stand i sneen. Nu er hæren udmattet, og freden koster land.","hvis":{"overlever":true},"vigtig":1,"nyhed":"Vinterkrigen er slut. Finland har bevaret sin frihed, men må afstå områder.",
-  "valg": [
+  "valg":[
    {"t":"Skriv under","effekt":[{"stab":5},{"krigs":15},{"rel":{"land":"SUN","v":-60,"t":"Vinterkrigen","h":7000}},{"mand":-0.6},{"verdensmening":{"v":20,"t":"Vinterkrigens helte"}}],"hist":true}
   ]},
  {"id":"weser","dato":"1940-04-09","hvem":"DEU","titel":"Weserübung","tekst":"Malmen fra Sverige sejler gennem Narvik. Flåden vil have baser i Norge, og vejen går gennem Danmark.","hvis":{"findes":["DNK","NOR"],"krig":"GBR","ikke":{"krig":"DNK"}},"vigtig":3,"nyhed":"Tyskland har angrebet Danmark og Norge tidligt om morgenen den 9. april.",
-  "valg": [
+  "valg":[
    {"t":"Angrib Danmark og Norge","effekt":[{"krig":{"mål":"DNK","type":"marionet"}},{"krig":{"mål":"NOR","type":"marionet"}},{"landsæt":{"reg":"NOR_OSLO","div":5}},{"landsæt":{"reg":"NOR_TRONDHEIM","div":3}},{"landsæt":{"reg":"NOR_BERGEN","div":3}},{"tabFlåde":0.12}],"hist":true},
    {"t":"Lad Norden være neutral","effekt":[{"rel":{"land":["DNK","NOR","SWE"],"v":20,"t":"Respekterede neutraliteten"}}],"ai":0.7}
   ]},
  {"id":"april9","dato":"1940-04-09","hvem":"DNK","titel":"Den 9. april","tekst":"Klokken 4.15 går tyske tropper over grænsen. Bombefly kredser over København. Kongen og regeringen er samlet på Amalienborg. Hærchefen vil kæmpe. Stauning ser ingen udvej.","hvis":{"krig":"DEU"},"vigtig":2,"nyhed":"Den danske regering har indstillet kampen efter få timer.",
-  "valg": [
+  "valg":[
    {"t":"Indstil modstanden under protest","effekt":[{"kapituler":"DEU"},{"flag":"samarbejde"}],"hist":true},
    {"t":"Kæmp, så længe vi kan","effekt":[{"krigs":30},{"stab":10},{"mand":1.5},{"flag":"kæmpede"},{"verdensmening":{"ide":"demo","v":20,"t":"Kæmpede mod overmagten"}},{"ånd":{"id":"aprilånd","navn":"Aldrig mere en 9. april","effekt":{"forsvar":0.2,"krigsstøtte":20},"dage":2000}}],"ai":0.6}
   ]},
  {"id":"vesten40","dato":"1940-05-10","hvem":"DEU","titel":"Angrebet i vest","tekst":"General von Manstein foreslår at sende panserdivisionerne gennem Ardennerne, hvor fjenden ikke venter dem. Vejen går gennem de neutrale lande.","hvis":{"findes":["BEL","NLD"],"krig":"FRA","ikke":{"krig":"BEL"}},"vigtig":3,"nyhed":"Tyskland har angrebet Holland, Belgien og Luxembourg. Winston Churchill er ny britisk premierminister.",
-  "valg": [
+  "valg":[
    {"t":"Angrib gennem Ardennerne og Holland","effekt":[{"krig":{"mål":"BEL","type":"marionet"}},{"krig":{"mål":"NLD","type":"marionet"}},{"krig":{"mål":"LUX","type":"annekter"}},{"ånd":{"id":"sichel","navn":"Seglsnittet","effekt":{"angreb":0.25,"bevægelse":0.2},"dage":60}}],"hist":true},
    {"t":"Bliv bag Vestvolden","effekt":[{"stab":2},{"krigs":-5}],"ai":0.4}
   ]},
  {"id":"churchill","dato":"1940-05-10","hvem":"GBR","titel":"Kun blod, slid, sved og tårer","tekst":"Chamberlain træder tilbage. Winston Churchill samler en regering med alle partier.","hvis":{"krig":"DEU"},
-  "valg": [
+  "valg":[
    {"t":"Vi kæmper videre","effekt":[{"krigs":20},{"stab":10},{"lov":{"økonomi":"krigs","værnepligt":"almen"}},{"leder":"Winston Churchill"}],"hist":true},
    {"t":"Undersøg mulighederne for fred","effekt":[{"stab":-12},{"krigs":-20},{"rel":{"land":"FRA","v":-40,"t":"Vaklede"}},{"chance":0.4,"held":[{"fredMed":"DEU"}]}],"ai":0.3}
   ]},
+ {"id":"holland40","dato":"1940-05-15","hvem":"NLD","titel":"Rotterdam brænder","tekst":"Tyske fly har bombet Rotterdams centrum, og flere byer er truet med det samme. Dronning Wilhelmina og regeringen er på vej til London. Hæren kan overgive sig eller kæmpe videre.","hvis":{"krig":"DEU"},"vigtig":2,
+  "valg":[
+   {"t":"Hæren lægger våbnene, regeringen fortsætter i London","effekt":[{"kapituler":"DEU"}],"hist":true},
+   {"t":"Kæmp videre bag vandlinjen","effekt":[{"krigs":20},{"stab":-8},{"skade":{"reg":["NLD_AMSTERDAM"],"n":0.25}}]}
+  ]},
+ {"id":"belgien40","dato":"1940-05-28","hvem":"BEL","titel":"Kong Leopolds valg","tekst":"Den belgiske hær er trængt op i et hjørne af landet, og flygtninge fylder vejene. Kong Leopold 3. vil overgive hæren. Regeringen vil fortsætte krigen fra udlandet.","hvis":{"krig":"DEU"},"vigtig":2,
+  "valg":[
+   {"t":"Overgiv hæren","effekt":[{"kapituler":"DEU"}],"hist":true},
+   {"t":"Følg regeringens linje og kæmp","effekt":[{"krigs":18},{"mand":-0.3},{"rel":{"land":["GBR","FRA"],"v":30,"t":"Kæmpede videre"}}]}
+  ]},
  {"id":"dunkerque","dato":"1940-05-26","hvem":"GBR","titel":"Dunkerque","tekst":"Hæren er presset sammen på strandene ved Dunkerque. Alt, hvad der kan sejle, bliver kaldt ud.","hvis":{"krig":"DEU","ikke":{"styrer":"BEL_BRUXELLES:BEL"}},"vigtig":1,"nyhed":"Over 330.000 allierede soldater er reddet fra Dunkerque.",
-  "valg": [
+  "valg":[
    {"t":"Hent dem hjem","effekt":[{"mand":0.4},{"krigs":10},{"konvoj":-30},{"udstyr":{"kanon":-150}},{"stab":4}],"hist":true},
    {"t":"Hold brohovedet","effekt":[{"krigs":4},{"ånd":{"id":"broho","navn":"Slaget om brohovedet","effekt":{"forsvar":0.15},"dage":60}},{"mand":-0.4}],"ai":0.3}
   ]},
  {"id":"italien40","dato":"1940-06-10","hvem":"ITA","titel":"Mussolinis chance","tekst":"Frankrig er ved at falde. Mussolini siger, at han kun behøver nogle få tusind døde for at sidde med ved fredsbordet.","hvis":{"findes":"DEU","for":{"land":"DEU","hvis":{"krig":"GBR"}},"ikke":{"krig":"GBR"},"ideologi":"fasc"},"vigtig":3,"nyhed":"Italien er gået ind i krigen på Tysklands side.",
-  "valg": [
+  "valg":[
    {"t":"Gå ind i krigen","effekt":[{"indIBlok":"DEU"},{"medKrig":{"ven":"DEU","mod":"FRA"}},{"krigs":-5}],"hist":true},
    {"t":"Bliv ude af krigen","effekt":[{"stab":5},{"rel":{"land":"DEU","v":-30,"t":"Svigtede Stålpagten"}},{"rel":{"land":["GBR","FRA"],"v":25,"t":"Holdt sig neutral"}}],"ai":0.8}
   ]},
  {"id":"baltikum","dato":"1940-06-15","hvem":"SUN","titel":"De baltiske lande","tekst":"Mens verden ser mod Paris, kan vi stille ultimatum til Estland, Letland og Litauen. Titusinder af baltere bliver siden deporteret.","hvis":{"vflag":"mr","findes":["EST","LVA","LTU"]},"vigtig":1,"nyhed":"Sovjetunionen har indlemmet Estland, Letland og Litauen.",
-  "valg": [
+  "valg":[
    {"t":"Indlem de tre lande","effekt":[{"annekter":["EST","LVA","LTU"]},{"verdensmening":{"ide":"demo","v":-15,"t":"Tog Baltikum"}},{"spænding":3}],"hist":true},
    {"t":"Nøjes med baser","effekt":[{"adgang":"LVA"},{"adgang":"EST"},{"pk":20}],"ai":0.5}
   ]},
  {"id":"compiegne","dato":"1940-06-22","hvem":"FRA","titel":"Våbenhvilen i Compiègne","tekst":"Marskal Pétain vil bede om våbenhvile. General de Gaulle er fløjet til London og kalder til kamp fra kolonierne.","hvis":{"krig":"DEU","eller":[{"ikke":{"styrer":"FRA_LILLE"}},{"hist":true}]},"vigtig":3,"nyhed":"Frankrig har sluttet våbenhvile. General de Gaulle opfordrer fra London til at kæmpe videre.",
-  "valg": [
+  "valg":[
    {"t":"Slut våbenhvile. De Gaulle fortsætter fra London","effekt":[{"kapituler":"DEU"},{"flag":"frie"}],"hist":true},
    {"t":"Flyt regeringen til Algier og kæmp videre","effekt":[{"stab":-10},{"krigs":15},{"flag":"algier"},{"mand":0.5}],"ai":0.6}
   ]},
  {"id":"bessarabien","dato":"1940-06-28","hvem":"SUN","titel":"Bessarabien","tekst":"Rumænien står alene. Vi kan kræve Bessarabien og det nordlige Bukovina.","hvis":{"vflag":"mr","findes":"ROU"},
-  "valg": [
+  "valg":[
    {"t":"Stil ultimatum","effekt":[{"overtag":{"reg":["MDA_CHISINAU","UKR_BUKOVINA"],"fra":"ROU","kerne":true}},{"rel":{"land":"ROU","v":-70,"t":"Tog Bessarabien","h":5000}}],"hist":true},
    {"t":"Lad det ligge","effekt":[{"rel":{"land":"ROU","v":15,"t":"Krævede intet"}}],"ai":0.4}
   ]},
  {"id":"island40","dato":"1940-05-11","hvem":"GBR","titel":"Island","tekst":"Tyske ubåde må ikke få baser i Nordatlanten. Danmark er besat. Skal vi sende tropper til Reykjavik?","hvis":{"krig":"DEU","findes":"ISL"},
-  "valg": [
+  "valg":[
    {"t":"Send tropper","effekt":[{"adgang":"ISL"},{"rel":{"land":"ISL","v":-5,"t":"Kom uden at spørge"}},{"ånd":{"id":"island","navn":"Baser på Island","effekt":{"konvojværn":0.1},"dage":2000}}],"hist":true},
    {"t":"Respektér Islands neutralitet","effekt":[{"rel":{"land":["ISL","DNK"],"v":20,"t":"Respekt for neutralitet"}}]}
   ]},
  {"id":"luftslag","dato":"1940-07-10","hvem":"GBR","titel":"Slaget om England","tekst":"Tyske fly angriber konvojer, flyvepladser og siden byer. Pilotskoler og fabrikker kører døgnet rundt.","hvis":{"krig":"DEU","for":{"land":"FRA","hvis":{"kapituleret":true}}},"vigtig":1,"nyhed":"Slaget om England er begyndt i luften over Kanalen.",
-  "valg": [
+  "valg":[
    {"t":"Sats alt på jagerfly","effekt":[{"udstyr":{"jager":160}},{"krigs":8},{"ånd":{"id":"radar","navn":"Radar og Spitfires","effekt":{"luftforsvar":0.3,"luft":0.15},"dage":500}}],"hist":true},
    {"t":"Bomb Berlin som svar","effekt":[{"udstyr":{"bomber":80}},{"krigs":12},{"stab":-3}],"ai":0.5}
   ]},
  {"id":"wien2","dato":"1940-08-30","hvem":"HUN","titel":"Anden Wien-kendelse","tekst":"Tyskland og Italien deler Transsylvanien. Den nordlige del kan blive ungarsk.","hvis":{"findes":"ROU","for":{"land":"DEU","hvis":{"krig":true}}},
-  "valg": [
+  "valg":[
    {"t":"Tag imod","effekt":[{"overtag":{"reg":["ROU_CLUJ_NAPOCA"],"fra":"ROU"}},{"rel":{"land":"DEU","v":40,"t":"Wien-kendelsen"}},{"rel":{"land":"ROU","v":-60,"t":"Transsylvanien"}},{"stab":5}],"hist":true},
    {"t":"Afvis","effekt":[{"rel":{"land":"ROU","v":30,"t":"Lod os beholde Transsylvanien"}},{"stab":-5}],"ai":0.2}
   ]},
  {"id":"tremagt","dato":"1940-09-27","hvem":"JPN","titel":"Tremagtspagten","tekst":"Tyskland og Italien tilbyder en pagt, der skal holde USA ude af krigen.","hvis":{"findes":["DEU","ITA"],"for":{"land":"DEU","hvis":{"krig":"GBR"}}},"vigtig":1,"nyhed":"Tyskland, Italien og Japan har underskrevet Tremagtspagten i Berlin.",
-  "valg": [
+  "valg":[
    {"t":"Skriv under","effekt":[{"rel":{"land":["DEU","ITA"],"v":50,"t":"Tremagtspagten"}},{"rel":{"land":["USA","GBR"],"v":-30,"t":"Tremagtspagten"}},{"spænding":6}],"hist":true},
    {"t":"Hold døren åben for USA","effekt":[{"rel":{"land":"USA","v":15,"t":"Sagde nej til Aksen"}},{"stab":-4}],"ai":0.4}
   ]},
  {"id":"graekenland","dato":"1940-10-28","hvem":"ITA","titel":"Grækenland siger nej","tekst":"Metaxas afviser Mussolinis ultimatum. I Rom regner man med en kort krig.","hvis":{"findes":"GRC","krig":"GBR","ikke":{"krig":"GRC"},"ideologi":"fasc"},"vigtig":2,"nyhed":"Italien har angrebet Grækenland.",
-  "valg": [
+  "valg":[
    {"t":"Angrib fra Albanien","effekt":[{"krig":{"mål":"GRC","type":"marionet"}}],"hist":true},
    {"t":"Vent til foråret","effekt":[{"stab":-2},{"pk":20}],"ai":0.5}
   ]},
  {"id":"hun_akse","dato":"1940-11-20","hvem":"HUN","titel":"Ungarn og Aksen","tekst":"Berlin forventer, at vi vælger side.","hvis":{"for":{"land":"DEU","hvis":{"krig":"GBR","iBlok":true}},"iBlok":false},
-  "valg": [
+  "valg":[
    {"t":"Slut os til Aksen","effekt":[{"indIBlok":"DEU"}],"hist":true},
    {"t":"Forbliv neutral","effekt":[{"rel":{"land":"DEU","v":-30,"t":"Ville ikke være med"}},{"stab":3}],"ai":0.5}
   ]},
  {"id":"rou_akse","dato":"1940-11-23","hvem":"ROU","titel":"Rumænien og Aksen","tekst":"General Antonescu har taget magten. Olien i Ploieşti er vigtig for Tyskland.","hvis":{"for":{"land":"DEU","hvis":{"krig":"GBR","iBlok":true}},"iBlok":false},
-  "valg": [
+  "valg":[
    {"t":"Slut os til Aksen","effekt":[{"indIBlok":"DEU"},{"leder":"Ion Antonescu"},{"styre":{"id":"fasc","leder":"Ion Antonescu"}}],"hist":true},
    {"t":"Sælg olie, men hold os ude","effekt":[{"kasse":0.03},{"rel":{"land":"DEU","v":10,"t":"Leverer olie"}}],"ai":0.5}
   ]},
  {"id":"bgr_akse","dato":"1941-03-01","hvem":"BGR","titel":"Bulgarien og Aksen","tekst":"Tyske tropper vil gennem landet på vej mod Grækenland.","hvis":{"for":{"land":"DEU","hvis":{"krig":"GBR","iBlok":true}},"iBlok":false},
-  "valg": [
+  "valg":[
    {"t":"Slut os til Aksen","effekt":[{"indIBlok":"DEU"}],"hist":true},
    {"t":"Nægt dem adgang","effekt":[{"rel":{"land":"DEU","v":-40,"t":"Nægtede passage"}},{"krigs":10}],"ai":0.4}
   ]},
  {"id":"lendlease","dato":"1941-03-11","hvem":"USA","titel":"Lend-Lease","tekst":"Storbritannien kan ikke længere betale. Præsident Roosevelt sammenligner det med at låne sin nabo en vandslange, når huset brænder.","hvis":{"for":{"land":"GBR","hvis":{"krig":"DEU"}}},"vigtig":2,"nyhed":"USA vil sende våben til Storbritannien med Lend-Lease-loven.",
-  "valg": [
+  "valg":[
    {"t":"Bliv demokratiets arsenal","effekt":[{"fab":{"mil":12,"dok":4}},{"krigs":12},{"spænding":4},{"lov":{"økonomi":"tidlig"}},{"for":{"land":["GBR"],"effekt":[{"udstyr":{"gevær":9000,"køretøj":1500,"kampvogn":400,"jager":250,"bomber":120}},{"konvoj":200},{"kasse":0.08}]}},{"rel":{"land":"GBR","v":40,"t":"Lend-Lease"}},{"flag":"lend"}],"hist":true},
    {"t":"Behold våbnene hjemme","effekt":[{"pk":30},{"stab":3},{"rel":{"land":"GBR","v":-25,"t":"Ville ikke hjælpe"}}],"ai":0.3}
   ]},
  {"id":"jugoslavien","dato":"1941-04-06","hvem":"DEU","titel":"Kuppet i Beograd","tekst":"Officerer i Beograd har væltet regeringen, der sagde ja til Aksen. Mussolini er kørt fast i Grækenland.","hvis":{"krig":"GBR","findes":"YUG","ikke":{"krig":"YUG"}},"vigtig":2,"nyhed":"Tyskland har angrebet Jugoslavien og Grækenland.",
-  "valg": [
+  "valg":[
    {"t":"Slå til på Balkan","effekt":[{"krig":{"mål":"YUG","type":"annekter"}},{"krig":{"mål":"GRC","type":"marionet"}},{"ånd":{"id":"balkan","navn":"Balkanfelttoget","effekt":{"angreb":0.15},"dage":60}}],"hist":true},
    {"t":"Hold kræfterne samlet","effekt":[{"pk":20}],"ai":0.5}
   ]},
  {"id":"jpn_sun","dato":"1941-04-13","hvem":"JPN","titel":"Neutralitet med Moskva","tekst":"Udenrigsminister Matsuoka er i Moskva. Skal vi sikre ryggen mod nord og se mod syd?","hvis":{"findes":"SUN","ikke":{"krig":"SUN"}},
-  "valg": [
+  "valg":[
    {"t":"Skriv under","effekt":[{"pagt":{"land":"SUN","til":"1945-08-08"}},{"rel":{"land":"SUN","v":20,"t":"Neutralitetspagt"}}],"hist":true},
    {"t":"Hold alle muligheder åbne","effekt":[{"pk":25}],"ai":0.5}
   ]},
  {"id":"barbarossa","dato":"1941-06-22","hvem":"DEU","titel":"Barbarossa","tekst":"Tre millioner soldater står ved grænsen. Bryder vi pagten, får vi en front på 3.000 kilometer. Angrebet bliver begyndelsen på den blodigste del af krigen og på massedrab bag fronten, som siden bliver dømt i Nürnberg.","hvis":{"findes":"SUN","ideologi":"fasc","ikke":{"krig":"SUN"}},"vigtig":3,"nyhed":"Tyskland har angrebet Sovjetunionen. Verdens største front er åbnet.",
-  "valg": [
+  "valg":[
    {"t":"Angrib Sovjetunionen","effekt":[{"krig":{"mål":"SUN","type":"regime"}},{"for":{"land":"SUN","effekt":[{"lov":{"økonomi":"krigs","værnepligt":"udvidet"}},{"krigs":25}]}}],"hist":true},
    {"t":"Hold pagten","effekt":[{"stab":-3},{"kasse":0.02},{"rel":{"land":"SUN","v":20,"t":"Holdt pagten"}}],"ai":0.7}
   ]},
  {"id":"fortsættelseskrig","dato":"1941-06-26","hvem":"FIN","titel":"Fortsættelseskrigen","tekst":"Sovjetiske fly har bombet finske byer. Vi kan tage de tabte områder tilbage, mens Tyskland angriber i syd.","hvis":{"findes":"SUN","ikke":{"krig":"SUN"},"for":{"land":"DEU","hvis":{"krig":"SUN"}}},
-  "valg": [
+  "valg":[
    {"t":"Gå i krig","effekt":[{"krig":{"mål":"SUN","type":"erobr","reg":["RUS_ST_PETERSBURG"],"navn":"Fortsættelseskrigen","begr":{"dage":1180,"type":"status"}}}],"hist":true},
    {"t":"Forbliv neutral","effekt":[{"stab":4},{"rel":{"land":["SUN","GBR"],"v":20,"t":"Neutral"}}],"ai":0.5}
   ]},
  {"id":"pagt4111","dato":"1941-11-25","hvem":"DNK","titel":"Antikominternpagten","tekst":"Berlin kræver, at det besatte Danmark skriver under. Studenter demonstrerer på Amalienborg Slotsplads.","hvis":{"kapituleret":true},"besat":true,
-  "valg": [
+  "valg":[
    {"t":"Skriv under med forbehold","effekt":[{"støtte":{"auto":2}},{"verdensmening":{"ide":"demo","v":-8,"t":"Antikominternpagten"}},{"stab":-4}],"hist":true},
    {"t":"Nægt","effekt":[{"stab":5},{"krigs":10},{"flag":"nej41"},{"verdensmening":{"ide":"demo","v":10,"t":"Sagde nej"}}],"ai":0.4}
   ]},
  {"id":"olieembargo","dato":"1941-07-26","hvem":"USA","titel":"Olie til Japan","tekst":"Japan har besat det sydlige Indokina. 80 procent af Japans olie kommer fra os.","hvis":{"for":{"land":"JPN","hvis":{"krig":"CHN"}}},"vigtig":1,"nyhed":"USA stopper alt salg af olie til Japan.",
-  "valg": [
+  "valg":[
    {"t":"Stop al olie","effekt":[{"sanktion":"JPN"},{"spænding":5},{"krigs":6},{"for":{"land":"JPN","effekt":[{"flag":"embargo"},{"krigs":10}]}}],"hist":true},
    {"t":"Fortsæt handlen","effekt":[{"kasse":0.01},{"rel":{"land":"CHN","v":-20,"t":"Solgte olie til Japan"}}],"ai":0.4}
   ]},
  {"id":"atlanten","dato":"1941-08-14","hvem":"USA","titel":"Atlanterhavserklæringen","tekst":"Roosevelt og Churchill mødes ud for Newfoundland. De beskriver en verden med fri handel, selvbestemmelse og fælles sikkerhed.","hvis":{"for":{"land":"GBR","hvis":{"krig":"DEU"}}},
-  "valg": [
+  "valg":[
    {"t":"Udsend erklæringen","effekt":[{"rel":{"land":"GBR","v":25,"t":"Atlanterhavserklæringen"}},{"krigs":4},{"verdensmening":{"ide":"demo","v":8,"t":"Atlanterhavserklæringen"}}],"hist":true},
    {"t":"Undgå store ord","effekt":[{"pk":15}]}
   ]},
  {"id":"pearl","dato":"1941-12-07","hvem":"JPN","titel":"Pearl Harbor","tekst":"Uden olie står flåden stille om et år. Admiral Yamamoto har en plan: ét stort slag mod USA’s stillehavsflåde og derefter olien i Hollandsk Ostindien.","hvis":{"findes":"USA","flag":"embargo","ikke":{"krig":"USA"},"krig":"CHN"},"vigtig":3,"nyhed":"Japan har angrebet Pearl Harbor. USA er i krig.",
-  "valg": [
+  "valg":[
    {"t":"Angrib Hawaii og Sydøstasien","effekt":[{"krig":{"mål":"USA","type":"erobr","reg":["GUM_GUAM","PHL_MANILA"]}},{"krig":{"mål":"GBR","type":"erobr","reg":["HKG_HONG_KONG","SGP_SINGAPORE","MYS_KUALA_LUMPUR"]}},{"krig":{"mål":"NLD","type":"erobr","reg":["IDN_BATAVIA","IDN_PALEMBANG"]}},{"for":{"land":"USA","effekt":[{"tabFlåde":0.22},{"krigs":55},{"stab":12},{"fjernÅnd":"isolation"},{"lov":{"økonomi":"krigs","værnepligt":"almen"}},{"fab":{"mil":12}}]}},{"adgang":"THA"},{"landsæt":{"reg":"MYS_GEORGE_TOWN","div":5}},{"landsæt":{"reg":"PHL_BAGUIO","div":4}}],"hist":true},
    {"t":"Søg et forlig med USA","effekt":[{"stab":-14},{"pk":-40},{"rel":{"land":"USA","v":40,"t":"Søgte fred"}},{"for":{"land":"USA","effekt":[{"ophævSanktion":"JPN"}]}}],"ai":0.5}
   ]},
  {"id":"usa_dk","dato":"1941-12-11","hvem":"DEU","titel":"Krig mod USA?","tekst":"Japan er i krig med USA. Vi er ikke forpligtet til at følge med, men ubådene vil have frit spil i Atlanten.","hvis":{"krig":"GBR","for":{"land":"USA","hvis":{"krig":"JPN"}},"ikke":{"krig":"USA"}},"vigtig":3,"nyhed":"Tyskland har erklæret USA krig.",
-  "valg": [
+  "valg":[
    {"t":"Erklær USA krig","effekt":[{"krig":{"mål":"USA","type":"regime"}},{"for":{"land":"USA","effekt":[{"indIBlok":"GBR"}]}}],"hist":true},
    {"t":"Lad USA vente","effekt":[{"pk":20},{"rel":{"land":"JPN","v":-30,"t":"Svigtede os"}}],"ai":0.6}
   ]},
  {"id":"holocaust","dato":"1942-12-17","hvem":"GBR","titel":"De Allieredes erklæring","tekst":"I parlamentet oplæser udenrigsminister Eden de allieredes fælles erklæring: Nazityskland er ved at udrydde Europas jøder. Ved krigens slutning er omkring seks millioner jøder myrdet, og med dem hundredtusinder af romaer, handicappede, krigsfanger og politiske modstandere. Parlamentet rejser sig og er tavst.","hvis":{"krig":"DEU"},"vigtig":3,"nyhed":"De Allierede erklærer, at Nazityskland er i gang med at udrydde Europas jøder. De skyldige skal dømmes.",
-  "valg": [
+  "valg":[
    {"t":"De skyldige skal stilles for retten","effekt":[{"krigs":6},{"vflag":"erklæring"}],"hist":true}
   ]},
  {"id":"de_forbrydelse","dato":"1942-01-20","hvem":"DEU","titel":"Folkedrabet","tekst":"Ved et møde i Wannsee samordner ledende nazister drabet på Europas jøder. Det er allerede i gang i øst. Omkring seks millioner jøder bliver myrdet i skydninger, ghettoer og udryddelseslejre. Spillet lader dig ikke styre det og gemmer det heller ikke væk. Det er et folkedrab uden undskyldning.","hvis":{"ideologi":"fasc","krig":"SUN"},
-  "valg": [
+  "valg":[
    {"t":"Historien dømmer","effekt":[{"stab":-6},{"verdensmening":{"v":-60,"t":"Folkedrabet på jøderne","h":20000}},{"befolkning":-0.004},{"ånd":{"id":"skyld","navn":"Forbrydelser mod menneskeheden","effekt":{"prod":-0.06,"forskning":-0.05,"stab":-4}}}],"hist":true}
   ]},
  {"id":"midway","dato":"1942-06-04","hvem":"USA","titel":"Midway","tekst":"Kodebryderne ved, hvor den japanske flåde vil slå til. Admiral Nimitz kan lægge en fælde.","hvis":{"krig":"JPN"},"vigtig":2,"nyhed":"Japan har mistet fire hangarskibe i slaget ved Midway.",
-  "valg": [
+  "valg":[
    {"t":"Læg fælden","effekt":[{"krigs":6},{"stab":3},{"skibe":{"hangarskib":-1}},{"for":{"land":"JPN","effekt":[{"skibe":{"hangarskib":-4,"krydser":-1}},{"krigs":-6}]}}],"hist":true},
    {"t":"Hold flåden tilbage","effekt":[{"skibe":{"destroyer":2}},{"for":{"land":"JPN","effekt":[{"krigs":4}]}}],"ai":0.2}
   ]},
  {"id":"stalingrad","dato":"1943-02-02","hvem":"SUN","titel":"Stalingrad","tekst":"Resterne af 6. armé overgiver sig. Slaget har kostet op mod to millioner døde, sårede og fangne.","hvis":{"krig":"DEU","styrer":"RUS_STALINGRAD"},"vigtig":2,"nyhed":"Den tyske 6. armé har overgivet sig ved Stalingrad.",
-  "valg": [
+  "valg":[
    {"t":"Nu går det mod vest","effekt":[{"krigs":12},{"stab":8},{"pk":40},{"for":{"land":"DEU","effekt":[{"krigs":-12},{"stab":-8},{"mand":-0.4}]}}],"hist":true}
   ]},
  {"id":"bengalen","dato":"1943-08-22","hvem":"GBR","titel":"Hungersnøden i Bengalen","tekst":"Høsten er slået fejl, risen fra Burma er væk, og priserne løber løbsk. Mellem to og tre millioner mennesker dør i 1943-44. Vicekongen beder London om skibe med korn.","hvis":{"for":{"land":"IND","hvis":{"herre":"GBR"}},"krig":true},"vigtig":1,"nyhed":"Hungersnød i Bengalen. Millioner er i nød.",
-  "valg": [
+  "valg":[
    {"t":"Send for lidt og for sent","effekt":[{"for":{"land":"IND","effekt":[{"stab":-12},{"rel":{"land":"GBR","v":-50,"t":"Hungersnøden i Bengalen","h":9000}}]}},{"befolkning":{"andel":-0.03,"reg":["IND_CALCUTTA","BGD_DHAKA"]}},{"verdensmening":{"v":-10,"t":"Bengalen"}}],"hist":true},
    {"t":"Send alle skibe, der kan undværes","effekt":[{"konvoj":-90},{"krigs":-3},{"for":{"land":"IND","effekt":[{"stab":4}]}},{"rel":{"land":"IND","v":30,"t":"Sendte korn"}}],"ai":0.5}
   ]},
  {"id":"mussolinifald","dato":"1943-07-25","hvem":"ITA","titel":"Det fascistiske storråd","tekst":"Efter nederlagene har storrådet vendt sig mod Mussolini. Kongen lader ham arrestere.","hvis":{"krig":["USA","GBR"],"ideologi":"fasc"},"vigtig":2,"nyhed":"Mussolini er væltet og arresteret.",
-  "valg": [
+  "valg":[
    {"t":"Lad Badoglio forhandle med De Allierede","effekt":[{"styre":{"id":"auto","leder":"Pietro Badoglio"}},{"krigs":-25},{"flag":"badoglio"},{"begivenhed":{"id":"italien43","dage":45}}],"hist":true},
    {"t":"Støt Mussolini","effekt":[{"stab":-15},{"krigs":5}],"ai":0.3}
   ]},
  {"id":"italien43","hvem":"ITA","titel":"Våbenhvilen i Cassibile","tekst":"De Allierede har sagt ja til en våbenhvile. Tyske divisioner er på vej ned gennem landet for at afvæbne vores hær.","kunKæde":true,"hvis":{"krig":"USA"},"vigtig":3,"nyhed":"Italien har overgivet sig. Tyske tropper besætter den nordlige del af landet.",
-  "valg": [
+  "valg":[
    {"t":"Overgiv landet til De Allierede","effekt":[{"kapituler":"USA"},{"besæt":{"af":"DEU","reg":["ITA_MILANO","ITA_TORINO","ITA_VERONA","ITA_BOLOGNA","ITA_GENOVA","ITA_FIRENZE","ITA_ROM"]}}],"hist":true},
    {"t":"Kæmp videre på Aksens side","effekt":[{"stab":-20},{"styre":"fasc"}],"ai":0.3}
   ]},
  {"id":"august43","dato":"1943-08-29","hvem":"DNK","titel":"Augustoprøret","tekst":"Strejker har lammet Odense, Esbjerg og Aalborg. Tyskerne kræver dødsstraf for sabotage. Regeringen skal svare.","hvis":{"kapituleret":true},"besat":true,"nyhed":"Den danske regering siger nej til tyskernes krav. Flåden sænker sine egne skibe.",
-  "valg": [
+  "valg":[
    {"t":"Sig nej og træd tilbage","effekt":[{"stab":12},{"krigs":25},{"flag":"modstand"},{"verdensmening":{"ide":"demo","v":20,"t":"Augustoprøret"}},{"tabFlåde":0.8}],"hist":true},
    {"t":"Bøj os en sidste gang","effekt":[{"stab":-15},{"støtte":{"komm":6}},{"verdensmening":{"ide":"demo","v":-10,"t":"Samarbejdede"}}],"ai":0.3}
   ]},
  {"id":"oktober43","dato":"1943-10-01","hvem":"DNK","titel":"Flugten over Øresund","tekst":"Tyskerne er begyndt at arrestere danske jøder. En advarsel er sluppet ud. Fiskere, læger, præster og naboer hjælper.","hvis":{"kapituleret":true},"besat":true,"vigtig":1,"nyhed":"Over 7.000 danske jøder er bragt i sikkerhed i Sverige.",
-  "valg": [
+  "valg":[
    {"t":"Sejl dem til Sverige i nat","effekt":[{"stab":10},{"pk":30},{"rel":{"land":"SWE","v":25,"t":"Redningen af jøderne"}},{"verdensmening":{"v":20,"t":"Redningen i oktober 1943","h":20000}}],"hist":true},
    {"t":"Skjul dem på hospitaler og gårde først","effekt":[{"stab":8},{"krigs":5},{"verdensmening":{"v":15,"t":"Redningen i oktober 1943","h":20000}}]}
   ]},
  {"id":"dday","dato":"1944-06-06","hvem":"USA","titel":"D-dag","tekst":"156.000 soldater, 7.000 skibe og 11.000 fly venter. Vejret er dårligt, men i morgen kan være det eneste hul i skyerne.","hvis":{"krig":"DEU","for":{"land":"FRA","hvis":{"kapituleret":true}},"blokMed":"GBR","ikke":{"styrer":"FRA_ROUEN"}},"vigtig":3,"nyhed":"De Allierede er gået i land i Normandiet.",
-  "valg": [
+  "valg":[
    {"t":"Afsted","effekt":[{"landsæt":{"reg":"FRA_ROUEN","div":12}},{"for":{"land":"GBR","effekt":[{"landsæt":{"reg":"FRA_RENNES","div":8}}]}},{"krigs":8},{"ånd":{"id":"overlord","navn":"Operation Overlord","effekt":{"angreb":0.2,"forsyning":-0.2},"dage":300}}],"hist":true},
    {"t":"Vent på bedre vejr","effekt":[{"stab":-4},{"begivenhed":{"id":"dday2","dage":14}}],"ai":0.2}
   ]},
  {"id":"dday2","hvem":"USA","titel":"Invasionen kan ikke vente","tekst":"Hver uge gør fjenden stærkere ved kysten.","kunKæde":true,"hvis":{"krig":"DEU"},
-  "valg": [
+  "valg":[
    {"t":"Gå i land nu","effekt":[{"landsæt":{"reg":"FRA_ROUEN","div":9}}],"hist":true},
    {"t":"Aflys","effekt":[{"stab":-6}]}
   ]},
  {"id":"juli44","dato":"1944-07-20","hvem":"DEU","titel":"20. juli","tekst":"Oberst von Stauffenberg har stillet en bombe under Hitlers kortbord. Berlin er fuld af rygter.","hvis":{"ideologi":"fasc","krig":"SUN"},"vigtig":1,"nyhed":"Hitler har overlevet et attentat. Hundreder henrettes i ugerne efter.",
-  "valg": [
+  "valg":[
    {"t":"Attentatet slår fejl","effekt":[{"stab":-8},{"ånd":{"id":"juli","navn":"Mistillid i officerskorpset","effekt":{"org":-0.05,"planlægning":-0.1},"dage":400}}],"hist":true},
    {"t":"Officererne tager magten","effekt":[{"styre":{"id":"auto","leder":"Ludwig Beck","form":"Militærregering"}},{"krigs":-25},{"rel":{"land":["GBR","USA"],"v":30,"t":"Væltede Hitler"}}],"ai":0.15}
   ]},
  {"id":"warszawa44","dato":"1944-08-01","hvem":"POL","titel":"Opstanden i Warszawa","tekst":"Hjemmehæren rejser sig mod besættelsen. Den Røde Hær er lige på den anden side af Wisła. Omkring 200.000 civile dør i de 63 dage, opstanden varer.","hvis":{"kapituleret":true,"krig":"DEU"},"besat":true,"nyhed":"Den polske hjemmehær har rejst sig i Warszawa.",
-  "valg": [
+  "valg":[
    {"t":"Kæmp om byen","effekt":[{"krigs":20},{"stab":5},{"befolkning":{"andel":-0.05,"reg":["POL_WARSZAWA"]}},{"verdensmening":{"v":20,"t":"Opstanden i Warszawa"}},{"skade":{"reg":["POL_WARSZAWA"],"n":0.6}}],"hist":true},
    {"t":"Vent på et bedre tidspunkt","effekt":[{"stab":-5},{"pk":30}]}
   ]},
  {"id":"rou_skift","dato":"1944-08-23","hvem":"ROU","titel":"Kong Michael griber ind","tekst":"Den Røde Hær er ved grænsen. Kongen har arresteret Antonescu.","hvis":{"krig":"SUN","blokMed":"DEU"},"nyhed":"Rumænien har skiftet side.",
-  "valg": [
+  "valg":[
    {"t":"Skift side","effekt":[{"udAfBlok":1},{"udAfKrig":1},{"styre":{"id":"auto","leder":"Kong Michael 1."}},{"medKrig":{"ven":"SUN","mod":"DEU"}}],"hist":true},
    {"t":"Bliv hos Tyskland","effekt":[{"stab":-15}],"ai":0.2}
   ]},
  {"id":"bgr_skift","dato":"1944-09-09","hvem":"BGR","titel":"Bulgarien skifter side","tekst":"Fædrelandsfronten har taget magten i Sofia.","hvis":{"blokMed":"DEU","krig":true},
-  "valg": [
+  "valg":[
    {"t":"Skift side","effekt":[{"udAfBlok":1},{"udAfKrig":1},{"styre":"komm"},{"medKrig":{"ven":"SUN","mod":"DEU"}}],"hist":true},
    {"t":"Bliv i alliancen","effekt":[{"stab":-12}],"ai":0.2}
   ]},
  {"id":"jalta","dato":"1945-02-04","hvem":"SUN","titel":"Jalta","tekst":"Stalin, Roosevelt og Churchill tegner verden efter krigen. Vesten vil have frie valg i Polen. Vi vil have venlige naboer.","hvis":{"krig":"DEU","findes":["USA","GBR"]},"vigtig":2,"nyhed":"De tre store har mødtes i Jalta for at aftale verden efter krigen.",
-  "valg": [
+  "valg":[
    {"t":"Lov valg, men styr naboerne","effekt":[{"stab":4},{"pk":50},{"rel":{"land":["USA","GBR"],"v":-10,"t":"Jalta"}},{"flag":"jalta"}],"hist":true},
    {"t":"Hold ord og tillad frie valg","effekt":[{"rel":{"land":["USA","GBR","POL"],"v":50,"t":"Frie valg"}},{"stab":-5},{"spænding":-5}],"ai":0.3}
   ]},
  {"id":"auschwitz","dato":"1945-01-27","hvem":"SUN","titel":"Auschwitz","tekst":"Soldater fra Den Røde Hær når Auschwitz. Omkring 7.000 syge fanger er tilbage. Over en million mennesker, de fleste jøder, er blevet myrdet her.","hvis":{"krig":"DEU"},"vigtig":2,"nyhed":"Sovjetiske soldater har befriet Auschwitz. Det, de finder, ændrer verdens syn på, hvad mennesker kan gøre.",
-  "valg": [
+  "valg":[
    {"t":"Verden skal vide det","effekt":[{"krigs":5},{"vflag":"befriet"}],"hist":true}
   ]},
  {"id":"deutslut","dato":"1945-05-08","hvem":"DEU","titel":"Betingelsesløs overgivelse","tekst":"Hitler er død. Berlin er i ruiner. Generalerne skriver under i Reims og Berlin.","hvis":{"krig":"SUN","spiller":false,"trængt":0.75},"vigtig":3,"vent":true,"nyhed":"Tyskland har overgivet sig. Krigen i Europa er slut.",
-  "valg": [
+  "valg":[
    {"t":"Krigen i Europa er slut","effekt":[{"kapituler":"SUN"},{"bnp":-0.25}],"hist":true}
   ]},
  {"id":"befrielse","dato":"1945-05-05","hvem":"DNK","titel":"Befrielsen","tekst":"“I dette øjeblik meddeles det, at Montgomery har oplyst ...” Lys i vinduerne i hele landet.","besat":true,"hvis":{"flag":"samarbejde"},"vent":true,
-  "valg": [
+  "valg":[
    {"t":"Danmark er frit","effekt":[{"stab":20},{"krigs":-10},{"pk":80},{"verdensmening":{"ide":"demo","v":15,"t":"Befriet"}},{"støtte":{"fasc":-10,"auto":-5,"demo_v":6}}],"hist":true}
   ]},
  {"id":"fn","dato":"1945-06-26","hvem":"USA","titel":"De Forenede Nationer","tekst":"50 lande underskriver FN-pagten i San Francisco. Fem stormagter får vetoret.","vigtig":2,"vent":true,"nyhed":"De Forenede Nationer er grundlagt i San Francisco.",
-  "valg": [
+  "valg":[
    {"t":"Skriv under","effekt":[{"fnGrundlagt":1},{"verdensmening":{"v":10,"t":"FN"}},{"spænding":-8}],"hist":true},
    {"t":"Bliv udenfor","effekt":[{"pk":40},{"stab":-4},{"fnGrundlagt":1},{"verdensmening":{"v":-15,"t":"Ville ikke være med i FN"}}],"ai":0.1}
   ]},
  {"id":"hiroshima","dato":"1945-08-06","hvem":"USA","titel":"Den nye bombe","tekst":"Prøven i New Mexicos ørken lykkedes. Præsident Truman skal beslutte, om bomben skal bruges mod Japan. En invasion kan koste hundredtusinder af liv. Bomben vil dræbe titusinder af civile på et øjeblik.","hvis":{"krig":"JPN","tek":"reaktor"},"vigtig":3,"vent":true,
-  "valg": [
+  "valg":[
    {"t":"Brug bomben","effekt":[{"tek":"bombe"},{"atom":3},{"atomMod":{"reg":"JPN_HIROSHIMA"}},{"for":{"land":"JPN","effekt":[{"krigs":-30},{"stab":-15}]}},{"begivenhed":{"id":"nagasaki","dage":3}}],"hist":true},
    {"t":"Vis den over havet først","effekt":[{"tek":"bombe"},{"atom":2},{"verdensmening":{"v":15,"t":"Skånede civile"}},{"for":{"land":"JPN","effekt":[{"krigs":-15}]}},{"chance":0.45,"held":[{"begivenhed":{"id":"japanslut","land":"JPN","dage":12}}]}],"ai":0.4},
    {"t":"Forbered invasionen i stedet","effekt":[{"tek":"bombe"},{"mand":0.5},{"krigs":-5},{"stab":-4}],"ai":0.2}
   ]},
  {"id":"nagasaki","hvem":"USA","titel":"Nagasaki","tekst":"Tokyo har ikke svaret. Det andet mål er valgt.","kunKæde":true,"hvis":{"krig":"JPN"},
-  "valg": [
+  "valg":[
    {"t":"Kast den anden bombe","effekt":[{"atomMod":{"reg":"JPN_FUKUOKA"}},{"begivenhed":{"id":"japanslut","land":"JPN","dage":6}}],"hist":true},
    {"t":"Giv Japan mere tid","effekt":[{"verdensmening":{"v":8,"t":"Stoppede efter den første"}},{"begivenhed":{"id":"japanslut","land":"JPN","dage":25}}],"ai":0.5}
   ]},
  {"id":"sov_japan","dato":"1945-08-08","hvem":"SUN","titel":"Krig mod Japan","tekst":"I Jalta lovede vi at gå i krig mod Japan tre måneder efter sejren i Europa.","hvis":{"findes":"JPN","for":{"land":"JPN","hvis":{"krig":"USA"}},"fred":"DEU","ikke":{"krig":"JPN"}},"vigtig":2,"nyhed":"Sovjetunionen har angrebet de japanske styrker i Manchuriet.",
-  "valg": [
+  "valg":[
    {"t":"Ryk ind i Manchuriet","effekt":[{"krig":{"mål":"JPN","type":"regime"}},{"ånd":{"id":"august","navn":"Auguststormen","effekt":{"angreb":0.3,"bevægelse":0.4},"dage":40}}],"hist":true},
    {"t":"Hvil hæren","effekt":[{"stab":3},{"rel":{"land":"USA","v":-20,"t":"Holdt ikke løftet"}}],"ai":0.3}
   ]},
  {"id":"japanslut","hvem":"JPN","titel":"Kejserens stemme","tekst":"For første gang hører japanerne kejserens stemme i radioen: Folket må “bære det ubærlige”.","kunKæde":true,"hvis":{"krig":"USA"},"vigtig":3,"nyhed":"Japan har overgivet sig. Den Anden Verdenskrig er slut. Over 60 millioner mennesker er døde.",
-  "valg": [
+  "valg":[
    {"t":"Overgiv os","effekt":[{"kapituler":"USA"},{"bnp":-0.2}],"hist":true},
    {"t":"Kæmp til det sidste","effekt":[{"stab":-20},{"krigs":10},{"befolkning":-0.01}],"ai":0.1}
   ]},
  {"id":"japanslut2","dato":"1945-08-15","hvem":"JPN","titel":"Kejserens stemme","tekst":"Flåden er væk, byerne brænder, og folket sulter. Kejseren vil tale i radioen.","kunHist":true,"hvis":{"krig":"USA","spiller":false,"trængt":0.8},"vigtig":3,"vent":true,"nyhed":"Japan har overgivet sig. Den Anden Verdenskrig er slut.",
-  "valg": [
+  "valg":[
    {"t":"Overgiv os","effekt":[{"kapituler":"USA"},{"bnp":-0.2}],"hist":true},
    {"t":"Kæmp til det sidste","effekt":[{"stab":-20},{"krigs":10}],"ai":0.1}
   ]},
  {"id":"nurnberg","dato":"1945-11-20","hvem":"USA","titel":"Nürnberg","tekst":"22 ledende nazister er stillet for retten. For første gang dømmes ledere for forbrydelser mod menneskeheden.","hvis":{"vflag":"fred45"},"vigtig":1,"nyhed":"Retssagen mod de ledende nazister er begyndt i Nürnberg.",
-  "valg": [
+  "valg":[
    {"t":"Lad retten tale","effekt":[{"pk":30},{"verdensmening":{"v":12,"t":"Nürnbergprocessen"}},{"vflag":"nurnberg"}],"hist":true}
   ]}
 ]

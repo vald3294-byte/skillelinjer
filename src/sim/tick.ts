@@ -22,9 +22,9 @@ export function døgn(w: Verden) {
   if (w.slut || w.fred) return; w.dag++; const d = w.dag; forholdTjek(w); begDag(w); if (w.krige.length) { for (const k of w.krige) if (d - k.sidst === 1 && k.slut === undefined) void 0; }
   hærDag(w); flådeDag(w); luftDag(w); if (w.tabt) oprørVandt(w);
   const l = Object.values(w.L); for (let i = 0; i < l.length; i++) {
-    const c = l[i]; if (!c.findes) continue; const t = c.id, spil = t === w.spiller, a = c.ai; const dt = spil ? 1 : krig0(w, t) ? 2 : 4; if ((d + i) % dt === 0) økonomiDag(w, t, dt); if (c.træner.length) træningDag(w, t); forskDag(w, t); const f = (d + i) % 7, krig = iKrig(w, t);
-    if (f === 0) { politikUge(w, t); målUge(w, t); koldUge(w, t); luftForsyning(w, t); if (!spil || a.autoForsk) forskAI(w, t); if (!spil || a.autoByg) byggeAI(w, t); if (!spil || a.autoHær) hærstørrelseAI(w, t); }
-    if ((d + i) % 14 === 3) { if (!spil || a.autoProd) produktionAI(w, t); if (!spil || a.autoLove) loveAI(w, t); if (!spil) udenrigsAI(w, t); else a.trussel = 0; } if ((d + i) % 30 === 5) { if (!spil || a.autoHandel) handelAI(w, t); nedlov(w, t); økonomiMåned(w, t); }
+    const c = l[i]; if (!c.findes) continue; const t = c.id, spil = t === w.spiller, a = c.ai; const dt = spil ? 1 : krig0(w, t) ? 2 : 4; if ((d + i) % dt === 0) økonomiDag(w, t, dt); if (c.træner.length) træningDag(w, t); forskDag(w, t); const f = (d + i) % 7, krig = iKrig(w, t), rolig = !spil && !krig && !c.stormagt, uge2 = !rolig || (d + i) % 14 === 0;
+    if (f === 0) { politikUge(w, t); målUge(w, t); koldUge(w, t); luftForsyning(w, t); if (uge2) { if (!spil || a.autoForsk) forskAI(w, t); if (!spil || a.autoByg) byggeAI(w, t); if (!spil || a.autoHær) hærstørrelseAI(w, t); } }
+    if ((d + i) % (rolig ? 28 : 14) === 3) { if (!spil || a.autoProd) produktionAI(w, t); if (!spil || a.autoLove) loveAI(w, t); if (!spil) udenrigsAI(w, t); else a.trussel = 0; } if ((d + i) % 30 === 5) { if (!spil || a.autoHandel) handelAI(w, t); nedlov(w, t); økonomiMåned(w, t); }
     if (krig ? (d + i) % 6 === 1 : (d + i) % 45 === 1) { if (!spil || a.autoGeneral) hærAI(w, t); } if (krig ? (d + i) % 10 === 2 : (d + i) % 60 === 2) { if (!spil || a.autoFlåde) flådeAI(w, t); if (!spil || a.autoFly) luftAI(w, t); }
   }
   for (const h of w.H) if ((d + h.id) % (iKrig(w, h.c) ? (h.c === w.spiller ? 2 : 3) : h.c === w.spiller ? 6 : 25) === 0) hærPlan(w, h);

@@ -7,7 +7,9 @@ export function rnd(w: Verden) { w.rng = (w.rng + 0x6d2b79f5) | 0; let t = Math.
 export const vælgTilf = <T>(w: Verden, l: T[]): T => l[Math.floor(rnd(w) * l.length)];
 export const nyId = (w: Verden) => ++w.id;
 export const land = (w: Verden, t: string): Land | undefined => { const c = w.L[t]; return c && c.findes ? c : undefined; };
-export const alle = (w: Verden) => Object.values(w.L).filter((c) => c.findes);
+const alC = new WeakMap<Verden, { dag: number; l: Land[] }>();
+export const alleSnavs = (w: Verden) => { alC.delete(w); };
+export const alle = (w: Verden): Land[] => { let a = alC.get(w); if (!a || a.dag !== w.dag) alC.set(w, (a = { dag: w.dag, l: Object.values(w.L).filter((c) => c.findes) })); return a.l.slice(); };
 
 // ---------- midlertidige opslag (gemmes ikke) ----------
 export interface Cache { regAf: Map<string, number[]>; ctrlAf: Map<string, number[]>; divI: Division[][]; divAf: Map<string, Division[]>; fjender: Map<string, Set<string>>; mods: Map<string, Mods>; modDag: Map<string, number>; regDirty: boolean; krigDirty: boolean; forsyn: Map<string, Float32Array>; luft: Map<string, Float32Array>; hav: Map<string, Float32Array>; fh: Uint8Array | null; ix: Map<string, number>; tags: string[]; rf: Map<string, Uint8Array>; front: Map<string, number[]>; nab: Map<string, Set<string>>; gen: Map<string, number> }
@@ -16,7 +18,7 @@ export function cache(w: Verden): Cache { let c = caches.get(w); if (!c) { c = {
 export function regAf(w: Verden, t: string): number[] { const c = cache(w); if (c.regDirty) friskReg(w, c); return c.regAf.get(t) || []; }
 export function ctrlAf(w: Verden, t: string): number[] { const c = cache(w); if (c.regDirty) friskReg(w, c); return c.ctrlAf.get(t) || []; }
 function friskReg(w: Verden, c: Cache) { c.regAf.clear(); c.ctrlAf.clear(); w.R.forEach((r, i) => { let l = c.regAf.get(r.ejer); if (!l) c.regAf.set(r.ejer, (l = [])); l.push(i); l = c.ctrlAf.get(r.ctrl); if (!l) c.ctrlAf.set(r.ctrl, (l = [])); l.push(i); }); c.regDirty = false; }
-export const snavset = (w: Verden) => { const c = cache(w); c.regDirty = true; c.rf.clear(); c.front.clear(); c.nab.clear(); };
+export const snavset = (w: Verden) => { alleSnavs(w); const c = cache(w); c.regDirty = true; c.rf.clear(); c.front.clear(); c.nab.clear(); };
 export function opdatérDiv(w: Verden) { const c = cache(w); c.divI = w.R.map(() => []); c.divAf.clear(); for (const d of w.D) { if (!d.hav) c.divI[d.reg].push(d); let l = c.divAf.get(d.c); if (!l) c.divAf.set(d.c, (l = [])); l.push(d); } }
 /** En division er flyttet: ret kun de to regioner */
 export function flytDiv(w: Verden, d: Division, til: number) { const c = cache(w); c.divI[d.reg] = c.divI[d.reg].filter((x) => x !== d); d.reg = til; c.divI[til] = [...c.divI[til], d]; }
@@ -28,7 +30,7 @@ export function fjender(w: Verden, t: string): Set<string> {
 }
 const TOM = new Set<string>();
 export const iKrig = (w: Verden, a: string, b?: string): boolean => { const f = fjender(w, a); return f.size > 0 && (b === undefined || f.has(b)); };
-export const krigSnavs = (w: Verden) => { const c = cache(w); c.krigDirty = true; c.fh = null; c.rf.clear(); c.front.clear(); };
+export const krigSnavs = (w: Verden) => { alleSnavs(w); const c = cache(w); c.krigDirty = true; c.fh = null; c.rf.clear(); c.front.clear(); };
 export const herreAf = (w: Verden, t: string): string => { const h = w.L[t]?.herre; return h && w.L[h]?.findes ? h : t; };
 export const blokAf = (w: Verden, t: string) => { const b = w.L[t]?.blok; return b == null ? undefined : w.blokke.find((x) => x.id === b); };
 /** Er a og b på samme side (eget land, over-/undersåt, samme alliance, medkrigsførende)? */
@@ -69,12 +71,17 @@ const IDEOMOD: Record<string, { navn: string; e: Mods }> = {
   demo: { navn: 'Demokrati', e: { forskning: 0.05, vækst: 0.25, stab: 4, kravtid: 0.5, levevilkår: 8 } }, komm: { navn: 'Kommunisme', e: { byg: 0.08, mandskab: 1, vækst: -0.35, kontraspion: 0.15, levevilkår: -6 } },
   fasc: { navn: 'Fascisme', e: { krigsstøtte: 12, kravtid: -0.3, prod: 0.05, vækst: -0.3, kontraspion: 0.1, levevilkår: -12 } }, auto: { navn: 'Autoritært styre', e: { stab: 2, vækst: -0.12, levevilkår: -4 } },
 };
-export function modKilder(w: Verden, c: Land, ud: (navn: string, e: Mods) => void) {
+const TEKMOD: Record<string, string[]> = {}, TEKGEN: Record<string, [string, number][]> = {}, TEKLÅS: Record<string, string[]> = {};
+for (const id in TEKID) { const T = TEKID[id]; for (const k in T.effekt || {}) (TEKMOD[k] ||= []).push(id); for (const k in T.gen || {}) (TEKGEN[k] ||= []).push([id, (T.gen as any)[k]]); for (const k of T.lås || []) (TEKLÅS[k] ||= []).push(id); }
+const tekC = new WeakMap<Land, { n: number; m: Mods }>();
+function tekSum(c: Land): Mods { let n = 0; for (const k in c.tek) if (k) n++; const g = tekC.get(c); if (g && g.n === n) return g.m; const m: Mods = {}; for (const t in c.tek) { const e = TEKID[t]?.effekt; for (const k in e) m[k] = (m[k] || 0) + e[k]; } tekC.set(c, { n, m }); return m; }
+/** nøgle: kun kilder til én modifikator, eller '*' for alt med teknologien lagt sammen */
+export function modKilder(w: Verden, c: Land, ud: (navn: string, e: Mods) => void, nøgle?: string) {
   const im = IDEOMOD[c.ideologi]; ud(im.navn, im.e);
   for (const k in c.love) { const l = LOV[k + ':' + c.love[k]]; if (l) ud(LOVE[k].navn + ': ' + l.navn, l.effekt); }
   for (const p in c.ministre) { const m = c.ministre[p]; if (m && MINTYPE[m.type]) ud(m.navn + ' (' + MINTYPE[m.type].navn + ')', MINTYPE[m.type].effekt); }
   for (const å of c.ånder) ud(å.navn, å.effekt);
-  for (const t in c.tek) { const e = TEKID[t]?.effekt; if (e) ud(TEKID[t].navn, e); }
+  if (nøgle === '*') ud('Teknologi', tekSum(c)); else if (nøgle) { for (const t of TEKMOD[nøgle] || []) if (c.tek[t]) ud(TEKID[t].navn, TEKID[t].effekt!); } else for (const t in c.tek) { const e = TEKID[t]?.effekt; if (e) ud(TEKID[t].navn, e); }
   if (w.historisk && c.id !== w.spiller) for (const k of HISTORIE.kurs) if (k.land === c.id && w.dag >= dagAf(k.fra) && w.dag <= dagAf(k.til) && !modSpiller(w, c.id)) ud('Historisk kurs: ' + k.navn, k.effekt);
   if (c.id === w.spiller && w.svær !== 1) ud(w.svær === 0 ? 'Let sværhedsgrad' : 'Svær sværhedsgrad', w.svær === 0 ? { prod: 0.15, byg: 0.15, stab: 8, angreb: 0.1, forsvar: 0.1 } : { prod: -0.1, byg: -0.1, stab: -6, angreb: -0.05, forsvar: -0.05 });
   if (w.klima > 1) ud('Klimaforandringer', { vækst: -0.05 * (w.klima - 1), levevilkår: -(w.klima - 1) });
@@ -83,15 +90,15 @@ export function modKilder(w: Verden, c: Land, ud: (navn: string, e: Mods) => voi
 const modSpiller = (w: Verden, t: string) => iKrig(w, t, w.spiller);
 export function mods(w: Verden, t: string): Mods {
   const ch = cache(w); const d = ch.modDag.get(t); const m0 = ch.mods.get(t); if (m0 && d !== undefined && w.dag - d < 15 && w.dag >= d) return m0;
-  const m: Mods = {}; modKilder(w, w.L[t], (_, e) => { for (const k in e) m[k] = (m[k] || 0) + e[k]; }); ch.mods.set(t, m); ch.modDag.set(t, w.dag); return m;
+  const m: Mods = {}; modKilder(w, w.L[t], (_, e) => { for (const k in e) m[k] = (m[k] || 0) + e[k]; }, '*'); ch.mods.set(t, m); ch.modDag.set(t, w.dag); return m;
 }
 export const M = (w: Verden, t: string, k: string) => mods(w, t)[k] || 0;
 export const modSnavs = (w: Verden, t: string) => { const c = cache(w); c.modDag.delete(t); c.gen.clear(); };
-export const forklarMod = (w: Verden, t: string, k: string): Linje[] => { const l: Linje[] = []; modKilder(w, w.L[t], (n, e) => { if (e[k]) l.push([n, e[k]]); }); return l; };
+export const forklarMod = (w: Verden, t: string, k: string): Linje[] => { const l: Linje[] = []; modKilder(w, w.L[t], (n, e) => { if (e[k]) l.push([n, e[k]]); }, k); return l; };
 /** Udstyrets årgang, dvs. hvor moderne det landet bygger lige nu er */
-export function gen(w: Verden, t: string, type: string): number { const cg = cache(w).gen, nø = t + type; const f = cg.get(nø); if (f !== undefined) return f; let g = 1934; const tk = w.L[t].tek; for (const id in tk) { const e = TEKID[id]?.gen; if (e && e[type] > g) g = e[type]; } cg.set(nø, g); return g; }
+export function gen(w: Verden, t: string, type: string): number { const cg = cache(w).gen, nø = t + type; const f = cg.get(nø); if (f !== undefined) return f; let g = 1934; const tk = w.L[t].tek; for (const [id, v] of TEKGEN[type] || []) if (v > g && tk[id]) g = v; cg.set(nø, g); return g; }
 export const kvalFaktor = (år: number) => Math.max(0.6, 1 + (år - 1936) * 0.035);
-export const harLås = (w: Verden, t: string, lås?: string) => { if (!lås) return true; const tk = w.L[t].tek; if (tk[lås]) return true; for (const id in tk) if (TEKID[id]?.lås?.includes(lås)) return true; return false; };
+export const harLås = (w: Verden, t: string, lås?: string) => { if (!lås) return true; const tk = w.L[t].tek; if (tk[lås]) return true; for (const id of TEKLÅS[lås] || []) if (tk[id]) return true; return false; };
 
 // ---------- relationer ----------
 export const nøgle = (a: string, b: string) => a + '>' + b;

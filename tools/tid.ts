@@ -1,2 +1,3 @@
-import { nyVerden } from '../src/sim/verden'; import { døgn } from '../src/sim/tick';
-const w = nyVerden({ seed: 1, spiller: 'BTN', historisk: true }); const til = +(process.argv[2] || 2000); const t0 = performance.now(); let s = t0; for (let i = 0; i < til; i++) { døgn(w); if (i % 500 === 499) { console.log(i, ((performance.now() - s) / 500).toFixed(2)); s = performance.now(); } }
+// Måler farten: node tid.mjs <dage> [gemt.json]   ·   GEM=<fil> gemmer verden til sidst
+import { readFileSync, writeFileSync } from 'node:fs'; import { nyVerden } from '../src/sim/verden'; import { døgn } from '../src/sim/tick';
+const w = process.argv[3] ? JSON.parse(readFileSync(process.argv[3], 'utf8')) : nyVerden({ seed: +(process.env.SEED || 1), spiller: 'BTN', historisk: process.env.H !== '0' }); const N = +process.argv[2]; let t = performance.now(); for (let i = 1; i <= N; i++) { døgn(w); if (i % 500 === 0) { console.log(i, ((performance.now() - t) / 500).toFixed(2), 'div', w.D.length, 'krige', w.krige.length, 'lande', Object.values(w.L).filter((c: any) => c.findes).length); t = performance.now(); } } if (process.env.GEM) writeFileSync(process.env.GEM, JSON.stringify(w));
