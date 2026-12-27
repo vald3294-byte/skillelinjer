@@ -79,7 +79,9 @@ function koldAI(w: Verden, t: string, år: number) {
   if (c.stormagt && år > 1946 && rnd(w) < 0.03) for (const k of w.krige) if (k.a.length + k.d.length < 6 && !k.a.includes(t) && !k.d.includes(t)) { const s = [...k.a, ...k.d].filter((x) => w.L[x].ideologi === c.ideologi && w.L[x].bnp < c.bnp * 0.2)[0]; const m = s && (k.a.includes(s) ? k.d : k.a).some((x) => w.L[x].ideologi !== c.ideologi); if (s && m) { våbenhjælp(w, t, s, 'gevær', Math.min(1500, (c.lager['gevær'] || 0) * 0.15)); våbenhjælp(w, t, s, 'kanon', Math.min(60, (c.lager['kanon'] || 0) * 0.1)); } }
 }
 export function våbenhjælp(w: Verden, a: string, b: string, k: string, n: number) { const A = w.L[a], B = w.L[b]; n = Math.min(n, A.lager[k] || 0); if (n < 1) return 'Intet på lager'; A.lager[k] -= n; B.kval[k] = ((B.kval[k] || 1936) * (B.lager[k] || 0) + A.kval[k] * n) / ((B.lager[k] || 0) + n); B.lager[k] = (B.lager[k] || 0) + n; mening(w, b, a, 'Sendte os våben', Math.min(30, n * 0.02 + 5), 2500); return null; }
-export function verdenUge(w: Verden) { fnUge(w); if (w.atomvinter > 0) w.atomvinter = Math.max(0, w.atomvinter - 0.0016); w.spænding = Math.max(årAf(w.dag) < 1946 ? 5 : 8, w.spænding - (w.krige.length > 2 ? 0.05 : 0.14)); oprørVandt(w); }
+/** Kold krig og ny stormagtsrivalisering holder verden på vagt */
+function uroBund(w: Verden) { const å = årAf(w.dag); if (å < 1946) return 5; const s = alle(w).filter((c) => c.stormagt && c.atom >= 1); const kold = s.some((a) => a.ideologi === 'demo') && s.some((a) => a.ideologi !== 'demo'); return kold ? (å < 1970 ? 26 : å < 1990 ? 20 : å < 2012 ? 10 : 18) : 8; }
+export function verdenUge(w: Verden) { fnUge(w); if (w.atomvinter > 0) w.atomvinter = Math.max(0, w.atomvinter - 0.0016); w.spænding = Math.max(uroBund(w), w.spænding - (w.krige.length > 2 ? 0.05 : 0.14)); oprørVandt(w); }
 void forklarMod; void tilslut;
 
 sætBorgerKrog((w, t, v) => { for (const k of [...w.krige]) if (iKrig(w, t) && k.begr) void k; borgerkrig(w, t, v.ide, undefined, v.andel ?? 0.4, { navn: v.navn, leder: v.leder, dage: v.slut ? dagAf(v.slut) - w.dag : v.dage, vinder: v.vinder, krig: v.krig }); });

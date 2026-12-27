@@ -1,0 +1,11 @@
+// Gemte spil i browserens database (IndexedDB), pakket med gzip
+export interface GemInfo { id: string; navn: string; land: string; landnavn: string; dag: number; dato: string; tid: number; hist: boolean }
+let db: Promise<IDBDatabase> | null = null;
+const åbn = () => (db ||= new Promise((ok, nej) => { const r = indexedDB.open('skillelinjer', 1); r.onupgradeneeded = () => { r.result.createObjectStore('info', { keyPath: 'id' }); r.result.createObjectStore('data'); }; r.onsuccess = () => ok(r.result); r.onerror = () => { db = null; nej(new Error('Browseren tillader ikke gemte spil her')); }; }));
+const vent = <T>(r: IDBRequest<T>) => new Promise<T>((ok, nej) => { r.onsuccess = () => ok(r.result); r.onerror = () => nej(r.error); });
+export async function pak(s: string): Promise<ArrayBuffer> { return new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer(); }
+export async function pakUd(b: ArrayBuffer): Promise<string> { const u = new Uint8Array(b); if (u[0] === 0x1f && u[1] === 0x8b) return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); return new TextDecoder().decode(b); }
+export async function gemSpil(i: GemInfo, s: string) { const data = await pak(s), d = await åbn(); await new Promise<void>((ok, nej) => { const t = d.transaction(['info', 'data'], 'readwrite'); t.objectStore('info').put(i); t.objectStore('data').put(data, i.id); t.oncomplete = () => ok(); t.onerror = t.onabort = () => nej(t.error || new Error('Der er ikke plads til at gemme')); }); }
+export async function hentSpil(id: string) { const d = await åbn(); const b = await vent(d.transaction('data').objectStore('data').get(id)); if (!b) throw new Error('Det gemte spil findes ikke'); return pakUd(b); }
+export async function listeSpil(): Promise<GemInfo[]> { const d = await åbn(); return (await vent(d.transaction('info').objectStore('info').getAll())).sort((a, b) => b.tid - a.tid); }
+export async function sletSpil(id: string) { const d = await åbn(); await new Promise<void>((ok, nej) => { const t = d.transaction(['info', 'data'], 'readwrite'); t.objectStore('info').delete(id); t.objectStore('data').delete(id); t.oncomplete = () => ok(); t.onerror = () => nej(t.error); }); return true; }

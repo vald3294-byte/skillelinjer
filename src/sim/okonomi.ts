@@ -45,10 +45,12 @@ export function budget(w: Verden, t: string): { ind: Linje[]; ud: Linje[] } {
 }
 export const råPris = (w: Verden, r: string) => (w.pris[r] || 1) * ({ kul: 0.015, jern: 0.03, olie: 0.04, gummi: 0.05, bauxit: 0.04, metal: 0.06, uran: 0.12 } as Record<string, number>)[r] * (1 + Math.max(0, årAf(w.dag) - 1936) * 0.05);
 
+/** Hvor tæt på de rigeste et land kan komme: startpunkt, styre, størrelse og lidt held pr. land */
+function potentiale(w: Verden, t: string, nu: number, pop: number): number { const c = w.L[t]; if (c.ai.relStart === undefined) c.ai.relStart = nu; let x = w.seed * 31 + 7; for (let i = 0; i < t.length; i++) x = Math.imul(x ^ t.charCodeAt(i), 16777619); x = Math.imul(x ^ (x >>> 13), 1274126177); const held = ((x ^ (x >>> 16)) >>> 0) / 4294967296; return klem(Math.max(0.24 + held * 0.5 + (c.ideologi === 'demo' ? 0.12 : 0) - (pop > 250000 ? 0.16 : 0), Math.min(1, (c.ai.relStart as number) * 1.05)), 0.2, 1); }
 /** Årlig vækst i procent, linje for linje */
 export function vækstLinjer(w: Verden, t: string): Linje[] {
   const c = w.L[t], s = sum(w, t), l: Linje[] = []; const år = årAf(w.dag); const front = 6.2 * Math.pow(1.0195, år - 1936); l.push(['Almindelig fremgang', 0.95]); const teknologi = Object.keys(c.tek).length; const vm = M(w, t, 'vækst'); let tv = 0; for (const id in c.tek) tv += TEKV(id); if (tv) l.push([`Teknologi (${teknologi} opfindelser)`, tv * 0.3]); l.push(['Love, ministre og nationale forhold', vm - tv]);
-  const ind = klem((c.stab - 32) / 45, 0, 1.15); const h = klem(1 - s.dev / front, 0, 1) * 3.6 * ind * (s.dev / (s.dev + 1.9)) * (år < 1946 ? 0.35 : år < 1980 ? 0.8 : 1.05); if (h > 0.02) l.push(['Indhentning af de rigeste lande', h]); if (s.dev > front * 1.15) l.push(['Allerede blandt de rigeste', -(s.dev / front - 1.15) * 3]);
+  const ind = klem((c.stab - 32) / 45, 0, 1.15); const pot = potentiale(w, t, s.dev / front, s.pop); const h = klem(1 - s.dev / (front * pot), 0, 1) * 3.6 * ind * (s.dev / (s.dev + 1.9)) * (år < 1946 ? 0.35 : år < 1980 ? 0.8 : 1.05); if (h > 0.02) l.push(['Indhentning af de rigeste lande', h]); if (s.dev > front * 1.15) l.push(['Allerede blandt de rigeste', -(s.dev / front - 1.15) * 3]);
   if (s.pop > 250000) l.push(['Svært at styre så stort et land', -Math.min(1.3, Math.log(s.pop / 250000) * 0.62)]); if (år >= 1946) { const q = Math.floor((år - 1946) / 9); let x = w.seed * 7 + q * 131; for (let i = 0; i < t.length; i++) x = Math.imul(x ^ t.charCodeAt(i), 16777619); x = Math.imul(x ^ (x >>> 13), 1274126177); const v = (((x ^ (x >>> 16)) >>> 0) / 4294967296 - 0.5) * 1.5; l.push([v > 0 ? 'Medvind i verdensøkonomien' : 'Modvind i verdensøkonomien', v]); }
   if (c.stab < 35) l.push(['Uro og lav stabilitet', (c.stab - 35) * 0.06]); if (år < 1946) { const op = klem((s.mil / Math.max(5, s.civ + s.mil) - 0.12) * 9, 0, 3.2); if (op > 0.05) l.push(['Oprustning giver arbejde til alle', op]); } if (iKrig(w, t)) l.push(['Krig', s.mil > 20 || c.stormagt ? -0.6 : -1.5]); if (c.kasse < -c.bnp * 0.7) l.push(['Gældskrise', -Math.min(2, (-c.kasse / c.bnp - 0.7) * 2)]);
   let hb = 0; for (const x of handelAf(w).get(t) || INGEN) hb += x.n; if (hb) l.push(['Udenrigshandel', Math.min(0.4, hb * 0.004)]); for (const o of alleSanktioner(w, t)) { const v = -0.02 * Math.sqrt(w.L[o]?.bnp || 0); if (v < -0.02) l.push([`Sanktioner fra ${w.L[o].navn}`, Math.max(-0.7, v)]); }
@@ -56,6 +58,7 @@ export function vækstLinjer(w: Verden, t: string): Linje[] {
 }
 import { TEKID } from './data2'; const TEKV = (id: string) => TEKID[id]?.effekt?.vækst || 0;
 export const alleSanktioner = (w: Verden, t: string) => { const l: string[] = []; for (const o in w.L) if (w.L[o].findes && w.rel[o + '>' + t]?.sanktion) l.push(o); return l.slice(0, 12); };
+export function klarStart(w: Verden) { for (const c of alle(w)) { c.mand = Math.max(0, mandMax(w, c.id) - c.mandBrugt - c.tab * 0.35); c.lev = levLinjer(w, c.id).reduce((s, x) => s + x[1], 0); } }
 export const folkevækst = (dev: number, år: number) => { let v = klem(2.45 - 0.86 * Math.log(Math.max(0.5, dev) / 0.8), -0.15, 2.5); v *= år < 1946 ? 0.5 : år < 1972 ? 1.1 : år < 1995 ? 0.98 : år < 2010 ? 0.82 : 0.7; return v; };
 
 export function økonomiMåned(w: Verden, t: string) {
