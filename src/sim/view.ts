@@ -1,8 +1,8 @@
 // Det, skærmen får at se. Hver visning er ren data med forklaringer (linjer), så alle tal kan slås op.
 import type { Verden, Linje, Division, Land } from './typer';
-import { REG, UD, RES, BYG, TERRÆN, LUFT, HAV, LUFTAF, LOVE, MIN, TEK, TEKID, MÅLID, NABO, IDEONAVN, årAf, dagAf, datoAf, km } from './data2';
+import { LAND, REG, UD, RES, BYG, TERRÆN, LUFT, HAV, LUFTAF, LOVE, MIN, TEK, TEKID, MÅLID, NABO, IDEONAVN, årAf, dagAf, datoAf, km } from './data2';
 import { alle, land, M, holdning, meningLinjer, iKrig, venner, fjender, medKrig, blokAf, divAf, divI, regAf, ctrlAf, forklarMod, hærstyrke, flådestyrke, magt, erHjem, gen, harLås, modKilder, klem } from './verden';
-import { sum, budget, vækstLinjer, levLinjer, forbrugLinjer, byggeFab, byggeFart, fabUd, udstyrPris, byggepris, kanBygge, pladser, brugtPlads, mandMax, råPris, overskud, handelMulig, handelSø, folkevækst, behov } from './okonomi';
+import { sum, budget, vækstLinjer, levLinjer, forbrugLinjer, byggeFab, byggeFart, fabUd, udstyrPris, byggepris, kanBygge, pladser, brugtPlads, mandMax, varigeTab, råPris, overskud, handelMulig, handelSø, folkevækst, behov } from './okonomi';
 import { stats, beregnStats, vejr, forsyningLinjer, forsyning, kapacitet, kampe, regnKamp, kapLinjer, mandskabUd } from './haer';
 import { frontRegioner, landgangStatus } from './plan';
 import { havKontrol, havLinjer, iRækkevidde } from './flaade';
@@ -40,7 +40,7 @@ export function top(w: Verden) {
   return {
     dag: w.dag, t, navn: c.navn, ide: c.ideologi, leder: c.leder, form: c.form, herre: c.herre ? w.L[c.herre]?.navn : null, findes: c.findes, tabt: w.tabt || !c.findes, eksil: c.eksil, slut: w.slut, fred: !!w.fred, historisk: w.historisk, adv,
     stab: c.stab, stabL: stabLinjer(w, t), krigs: c.krigs, krigsL: krigsLinjer(w, t), pk: c.pk, pkL: pkLinjer(w, t), kasse: c.kasse, bud: { ind: b.ind, ud: b.ud }, bnp: c.bnp, vækst: S(vækstLinjer(w, t)), vækstL: vækstLinjer(w, t), pop: s.pop,
-    mand: c.mand, mandL: [['Kan højst udskrives (love og befolkning)', mx], ['Er i hæren, flåden og flyvevåbnet', -c.mandBrugt], ['Varige tab', -c.tab * 0.35]] as Linje[], civ: s.civ, mil: s.mil, dok: s.dok, konvoj: c.konvoj, div: divAf(w, t).length, spænd: w.spænding, spændL: w.spændLog.slice(-9).map((x) => [x.t, x.v] as Linje), krige: medKrig(w, t).map((k) => ({ id: k.id, navn: k.navn })), atom: Math.floor(c.atom), auto: Object.keys(c.ai).filter((k) => k.startsWith('auto') && c.ai[k]),
+    mand: c.mand, mandL: [['Kan højst udskrives (love og befolkning)', mx], ['Er i hæren, flåden og flyvevåbnet', -c.mandBrugt], ['Varige tab', -varigeTab(c)]] as Linje[], civ: s.civ, mil: s.mil, dok: s.dok, konvoj: c.konvoj, div: divAf(w, t).length, spænd: w.spænding, spændL: w.spændLog.slice(-9).map((x) => [x.t, x.v] as Linje), krige: medKrig(w, t).map((k) => ({ id: k.id, navn: k.navn })), atom: Math.floor(c.atom), auto: Object.keys(c.ai).filter((k) => k.startsWith('auto') && c.ai[k]),
     beg: w.begivenheder.length, krigIgang: iKrig(w, t), rang: alle(w).filter((x) => x.bnp > c.bnp).length + 1, antal: alle(w).length,
   };
 }
@@ -146,7 +146,7 @@ export function kortFarver(w: Verden, vis: string, om?: string) {
   else if (vis === 'ideologi') { tone = ctrl.map((c) => IDF[w.L[c]?.ideologi] || '#666'); for (const k in IDF) nbl.push({ farve: IDF[k], t: IDEONAVN[k] }); w.R.forEach((r, i) => { if (r.ctrl !== r.ejer) stribe[i] = IDF[w.L[r.ejer]?.ideologi] || null; }); ton = 0.55; graa = 0.3; }
   else if (vis === 'forhold') { const m = new Map<string, string>(); const c0 = (id: string) => { let v = m.get(id); if (!v) { v = id === t ? '#d8b04c' : iKrig(w, t, id) ? '#c2312b' : venner(w, t, id) ? '#3f7fc4' : skala(['#a3552f', '#6b6f73', '#4f9b62'], (holdning(w, id, t) + 80) / 160); m.set(id, v); } return v; }; tone = ctrl.map(c0); for (const [c, x] of [['#d8b04c', 'Os'], ['#3f7fc4', 'Allieret'], ['#4f9b62', 'Venlig'], ['#6b6f73', 'Neutral'], ['#a3552f', 'Fjendtlig'], ['#c2312b', 'I krig med os']] as const) nbl.push({ farve: c, t: x }); ton = 0.55; graa = 0.3; }
   else { tone = ctrl.map(f); w.R.forEach((r, i) => { if (r.ctrl !== r.ejer) stribe[i] = f(r.ejer); }); }
-  const ids = [...new Set([...ctrl, ...ejer])]; const navne: Record<string, string> = {}, farver: Record<string, string> = {}; for (const id of ids) { navne[id] = w.L[id]?.navn || id; farver[id] = f(id); } return { tone, stribe, ctrl, ejer, navne, farver, ton, graa, nbl, vis };
+  const ids = [...new Set([...ctrl, ...ejer])]; const navne: Record<string, string> = {}, farver: Record<string, string> = {}; for (const id of ids) { navne[id] = w.L[id]?.navn || id; farver[id] = f(id); } return { tone, stribe, ctrl, ejer, navne, farver, ton, graa, nbl, vis, senere: ids.filter((id) => { const q = LAND[id]?.senere, c = w.L[id]; return !!q && !!c && (q.når === 'fri' ? !c.herre : c.ideologi !== 'fasc'); }) };
 }
 export function kortEnheder(w: Verden) {
   const t = w.spiller, ser = synlig(w); const m = new Map<string, any>(); const ks = kampe(w); const kamp = new Map<number, number>(); const pr = new Map<string, number>(); for (const [k, l] of ks) { const reg = +k.split('|')[0]; const u = regnKamp(w, reg, l).udsigt; kamp.set(reg, u); for (const d of l) pr.set(d.c + d.reg, u); }

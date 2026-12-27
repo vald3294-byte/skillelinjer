@@ -3,7 +3,7 @@ export type Mods = Record<string, number>;
 export type Linje = [string, number];
 
 export interface RegionData { id: string; navn: string; mod: string; areal: number; terræn: string; x: number; y: number; lat: number; lon: number; bv: number; byer: [string, number, number, number, number][]; nabo: [number, number, number][]; hav: number[] }
-export interface LandData { id: string; navn: string; farve: string; flag: string; ideologi: Ideologi; leder: string; form: string; stabilitet: number; krigsstøtte: number; hovedstad: string; start1936?: boolean; fabrikker?: number[]; divisioner?: number; flåde?: Record<string, number>; fly?: Record<string, number>; støtter?: Record<string, number>; stormagt?: boolean; slots?: number; valgår?: number; fløj?: 'v' | 'h'; herre?: string; neutral?: boolean }
+export interface LandData { senere?: { når: 'fri' | 'ikke-fasc'; flag: string; navn?: string; leder?: string; form?: string }; id: string; navn: string; farve: string; flag: string; ideologi: Ideologi; leder: string; form: string; stabilitet: number; krigsstøtte: number; hovedstad: string; start1936?: boolean; fabrikker?: number[]; divisioner?: number; flåde?: Record<string, number>; fly?: Record<string, number>; støtter?: Record<string, number>; stormagt?: boolean; slots?: number; valgår?: number; fløj?: 'v' | 'h'; herre?: string; neutral?: boolean }
 
 export interface Region {
   ejer: string; ctrl: string; pop: number; dev: number;

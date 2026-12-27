@@ -2,8 +2,10 @@
 import { LAND } from '../sim/data';
 const c = new Map<string, string>(); const S = (cx: number, cy: number, r: number, f: string, rot = 0) => { let p = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + rot + (i * Math.PI) / 5, q = i % 2 ? r * 0.4 : r; p += `${i ? 'L' : 'M'}${(cx + Math.cos(a) * q).toFixed(1)} ${(cy + Math.sin(a) * q).toFixed(1)}`; } return `<path d="${p}Z" fill="${f}"/>`; };
 const R = (x: number, y: number, w: number, h: number, f: string) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+/** Lande, der har fået nyt flag undervejs. Sættes, når kortet opdateres. */
+export const senere = new Set<string>();
 export function flagSvg(id: string, farve = '#8d6b52'): string {
-  const n = id + farve; const g = c.get(n); if (g) return g; const k = LAND[id]?.flag; let s = ''; if (!k) s = R(0, 0, 30, 20, farve) + `<path d="M0 20L30 0" stroke="#0008" stroke-width="4"/>`; else {
+  const ny = senere.has(id); const n = id + farve + ny; const g = c.get(n); if (g) return g; const k = (ny && LAND[id]?.senere?.flag) || LAND[id]?.flag; let s = ''; if (!k) s = R(0, 0, 30, 20, farve) + `<path d="M0 20L30 0" stroke="#0008" stroke-width="4"/>`; else {
     const [t, q] = k.split(':'); const f = q.split(',').map((x) => '#' + x); const a = f[0], b = f[1] || '#fff', d = f[2] || b;
     if (t === 'h') s = f.map((x, i) => R(0, (20 / f.length) * i, 30, 20 / f.length + 0.2, x)).join(''); else if (t === 'v') s = f.map((x, i) => R((30 / f.length) * i, 0, 30 / f.length + 0.2, 20, x)).join('');
     else if (t === 'u') s = R(0, 0, 30, 20, a) + `<path d="M0 0L30 20M30 0L0 20" stroke="${d}" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="${b}" stroke-width="1.6"/><path d="M15 0V20M0 10H30" stroke="${d}" stroke-width="6.5"/><path d="M15 0V20M0 10H30" stroke="${b}" stroke-width="3.8"/>`;
