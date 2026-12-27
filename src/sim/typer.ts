@@ -26,7 +26,7 @@ export interface Land {
   hist: { år: number; bnp: number; pop: number; mil: number; stab: number; lev: number }[]; tidslinje: { d: number; t: string; k: string }[];
   indtægt: number; udgift: number; svigt: Record<string, number>; ai: Record<string, number>; stormagt: boolean; startPop: number; kravTæller: number; krigstræt: number; lev: number; sidstValg: string; fuldKap: number;
 }
-export interface Division { id: number; c: string; tpl: number; reg: number; org: number; str: number; xp: number; hær: number; til: number; frem: number; angriber: number; navn: string; hav?: { til: number; dage: number; zoner: number[]; angreb: boolean }; mål: number; ind: number; fs: number; afs?: boolean }
+export interface Division { id: number; c: string; tpl: number; reg: number; org: number; str: number; xp: number; hær: number; til: number; frem: number; angriber: number; navn: string; hav?: { til: number; dage: number; zoner: number[]; angreb: boolean }; mål: number; ind: number; fs: number; afs?: boolean; manuel?: number }
 export interface Hær { id: number; c: string; navn: string; general: string; dygtighed: number; træk: string; div: number[]; ordre: Ordre; plan: number; udfør: boolean; stil: 'forsigtig' | 'normal' | 'hård'; xp: number }
 export interface Ordre { type: 'ingen' | 'front' | 'garnison' | 'landgang'; front: number[]; mod?: string; mål: number[]; område?: number[]; fra?: number; dage?: number }
 export interface Flåde { id: number; c: string; navn: string; base: number; mission: string; zoner: number[]; skibe: Record<string, number>; kval: number; org: number; i: number }
