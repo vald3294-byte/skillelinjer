@@ -64,7 +64,7 @@ export class Kort {
     for (const s of FLODER) { flod.moveTo(s[0], s[1]); for (let i = 2; i < s.length; i += 2) flod.lineTo(s[i], s[i + 1]); } flod.stroke({ color: 0x2f6285, width: 0.75, alpha: 0.75 });
     for (const k of [-1, 0, 1]) {
       const c = new Container(); c.x = k * BREDDE; const hav = new Sprite(tex); hav.x = -BREDDE / 2; hav.y = TOP; hav.width = BREDDE; hav.height = BUND - TOP;
-      const m = new Mesh({ geometry: gl, shader: sL as any }), g = new Mesh({ geometry: gg, shader: sG as any }), s = new Mesh({ geometry: gg, shader: sS as any }); g.blendMode = 'max'; g.visible = !lav; this.glød.push(g);
+      const m = new Mesh({ geometry: gl, shader: sL as any }), g = new Mesh({ geometry: gg, shader: sG as any }), s = new Mesh({ geometry: gg, shader: sS as any }); g.blendMode = 'max'; g.visible = !lav; this.glød.push(g as any);
       c.addChild(hav, m, new Graphics(flod.context), new Graphics(vand.context), g, s); this.verden.addChild(c);
     }
     this.app.stage.addChild(this.verden, this.navne, this.byer, this.pile, this.mærker, this.enheder, this.tegning);
@@ -175,7 +175,7 @@ export class Kort {
       for (let i = this.enhBoks.length - 1; i >= 0; i--) { const b = this.enhBoks[i]; if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) return this.enhedKlik(b.e, e); } this.klik(r, e, w); });
     cv.addEventListener('wheel', (e) => { e.preventDefault(); this.mål = null; const [x, y] = pos(e), w = this.tilVerden(x, y); const f = Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? 0.012 : 0.0042)); this.z = Math.min(7, Math.max(this.minZ(), this.z * f)); this.cx = w.x - (x - this.app.screen.width / 2) / this.z; this.cy = w.y - (y - this.app.screen.height / 2) / this.z; this.beskidt = true; }, { passive: false });
     const skriver = () => /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '');
-    addEventListener('keydown', (e) => { if (!skriver() && !e.ctrlKey && !e.metaKey) this.taster.add(e.key.length === 1 ? e.key.toLowerCase() : e.key); }); addEventListener('keyup', (e) => this.taster.delete(e.key.length === 1 ? e.key.toLowerCase() : e.key)); addEventListener('blur', () => this.taster.clear());
+    window.addEventListener('keydown', (e: KeyboardEvent) => { if (!skriver() && !e.ctrlKey && !e.metaKey) this.taster.add(e.key.length === 1 ? e.key.toLowerCase() : e.key); }); window.addEventListener('keyup', (e: KeyboardEvent) => this.taster.delete(e.key.length === 1 ? e.key.toLowerCase() : e.key)); addEventListener('blur', () => this.taster.clear());
     void el; void Rectangle;
   }
   sætLav(l: boolean) { this.lav = l; this.glød.forEach((g) => (g.visible = !l)); this.app.renderer.resolution = l ? 1 : Math.min(2, devicePixelRatio); this.app.resize(); this.beskidt = true; }

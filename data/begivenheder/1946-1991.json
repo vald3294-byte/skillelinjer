@@ -1,1 +1,505 @@
-[]
+[
+ {"id":"jerntæppe","dato":"1946-03-05","hvem":"GBR","titel":"Jerntæppet","tekst":"I Fulton, Missouri, siger Winston Churchill, at et jerntæppe har sænket sig over Europa fra Stettin til Trieste.","hvis":{"ideologi":"demo","findes":"SUN"},"nyhed":"Churchill advarer om et jerntæppe ned gennem Europa. Den kolde krig er ved at begynde.",
+  "valg": [
+   {"t":"Bak op om advarslen","effekt":[{"spænding":4},{"rel":{"land":"SUN","v":-20,"t":"Jerntæppet"}},{"rel":{"land":"USA","v":10,"t":"Fælles kurs"}}],"hist":true},
+   {"t":"Læg afstand til talen","effekt":[{"rel":{"land":"SUN","v":10,"t":"Afdæmpet tone"}},{"stab":-2}]}
+  ]},
+ {"id":"kinakrig","dato":"1946-06-26","hvem":"CHN","titel":"Borgerkrigen vender tilbage","tekst":"Forhandlingerne med Mao er brudt sammen. Hæren er større end kommunisternes, men soldaterne er trætte og priserne løber løbsk.","hvis":{"findes":"PRC","ikke":{"krig":"PRC"},"krig":false},"vigtig":2,"nyhed":"Borgerkrigen i Kina er blusset op igen.",
+  "valg": [
+   {"t":"Slå kommunisterne nu","effekt":[{"krig":{"mål":"PRC","type":"annekter","navn":"Den Kinesiske Borgerkrig"}},{"krigs":10}],"hist":true},
+   {"t":"Prøv en koalitionsregering","effekt":[{"stab":-5},{"pk":-30},{"pagt":{"land":"PRC","til":"1950-01-01"}},{"rel":{"land":"PRC","v":25,"t":"Forhandlede"}}],"ai":0.4}
+  ]},
+ {"id":"truman","dato":"1947-03-12","hvem":"USA","titel":"Trumandoktrinen","tekst":"Grækenland er i borgerkrig, og Storbritannien har ikke råd til at hjælpe længere. Præsident Truman vil støtte “frie folk”.","hvis":{"findes":"SUN","ideologi":"demo"},"vigtig":1,"nyhed":"USA vil støtte lande, der er truet af kommunismen.",
+  "valg": [
+   {"t":"Støt Grækenland og Tyrkiet","effekt":[{"kasse":-0.004},{"for":{"land":["GRC","TUR"],"effekt":[{"kasse":0.06},{"stab":8},{"udstyr":{"gevær":1500,"kanon":40}}]}},{"rel":{"land":["GRC","TUR"],"v":40,"t":"Trumandoktrinen"}},{"spænding":4}],"hist":true},
+   {"t":"Træk os hjem fra Europa","effekt":[{"pk":40},{"stab":3},{"for":{"land":"GRC","effekt":[{"stab":-12},{"støtte":{"komm":12}}]}}],"ai":0.2}
+  ]},
+ {"id":"marshall","dato":"1947-06-05","hvem":"USA","titel":"Marshallplanen","tekst":"Europas byer ligger i ruiner. Udenrigsminister Marshall foreslår 13 milliarder dollars til genopbygning.","hvis":{"ideologi":"demo"},"vigtig":2,"nyhed":"USA sender milliarder til genopbygningen af Europa med Marshallplanen.",
+  "valg": [
+   {"t":"Hjælp Europa på benene","effekt":[{"kasse":-0.03},{"verdensmening":{"ide":"demo","v":20,"t":"Marshallhjælpen","h":6000}},{"alle":{"hvis":{"ideologi":"demo","land":["GBR","FRA","DEU","ITA","NLD","BEL","LUX","DNK","NOR","ISL","AUT","GRC","TUR","IRL","PRT","SWE","CHE"]},"effekt":[{"kasse":0.05},{"ånd":{"id":"marshall","navn":"Marshallhjælpen","effekt":{"vækst":1.6,"byg":0.15},"dage":1600}},{"støtte":{"komm":-4}}]}},{"ånd":{"id":"eksport47","navn":"Eksport til Europa","effekt":{"vækst":0.3},"dage":1600}}],"hist":true},
+   {"t":"Pengene bliver hjemme","effekt":[{"kasse":0.01},{"verdensmening":{"ide":"demo","v":-10,"t":"Ingen hjælp"}},{"alle":{"hvis":{"land":["FRA","ITA"]},"effekt":[{"støtte":{"komm":12}},{"stab":-8}]}}],"ai":0.1}
+  ]},
+ {"id":"deling_indien","dato":"1947-08-16","hvem":"IND","titel":"Delingen","tekst":"Indien og Pakistan er frie, men grænsen skærer gennem Punjab og Bengalen. Op mod 15 millioner flygter, og mindst flere hundrede tusinde bliver dræbt.","hvis":{"findes":"PAK"},"vigtig":1,"nyhed":"Indien og Pakistan er selvstændige. Millioner er på flugt over den nye grænse.",
+  "valg": [
+   {"t":"Send tog og tropper for at beskytte flygtningene","effekt":[{"kasse":-0.02},{"stab":-4},{"befolkning":-0.002}],"hist":true},
+   {"t":"Appellér til ro sammen med Gandhi","effekt":[{"stab":-7},{"pk":30},{"rel":{"land":"PAK","v":10,"t":"Bad om ro"}}]}
+  ]},
+ {"id":"kashmir","dato":"1947-10-22","hvem":"PAK","titel":"Kashmir","tekst":"Maharajaen i Kashmir tøver med at vælge land. Pashtunske krigere er på vej mod Srinagar.","hvis":{"findes":"IND","ikke":{"krig":"IND"}},"vigtig":1,"nyhed":"Indien og Pakistan er i krig om Kashmir.",
+  "valg": [
+   {"t":"Støt krigerne","effekt":[{"krig":{"mål":"IND","type":"erobr","reg":["IND_SRINAGAR"],"navn":"Den Første Kashmirkrig","begr":{"dage":430,"type":"status"}}}],"hist":true},
+   {"t":"Lad en folkeafstemning afgøre det","effekt":[{"rel":{"land":"IND","v":20,"t":"Kashmir"}},{"stab":-4}],"ai":0.4}
+  ]},
+ {"id":"praha48","dato":"1948-02-25","hvem":"CSK","titel":"Februarkuppet","tekst":"De ikke-kommunistiske ministre har trukket sig i protest. Ministerpræsident Gottwald har politiet og arbejdermilitserne.","hvis":{"findes":"SUN","ideologi":["demo","auto"]},"vigtig":1,"nyhed":"Kommunisterne har taget magten i Tjekkoslovakiet.",
+  "valg": [
+   {"t":"Præsidenten giver efter","effekt":[{"styre":{"id":"komm","leder":"Klement Gottwald"}},{"rel":{"land":"SUN","v":30,"t":"Februar 1948"}},{"indIBlok":"SUN"}],"hist":true},
+   {"t":"Udskriv valg","effekt":[{"stab":-10},{"støtte":{"demo_v":8,"demo_h":5}},{"rel":{"land":"SUN","v":-40,"t":"Afviste kommunisterne"}}],"ai":0.3}
+  ]},
+ {"id":"israelkrig","dato":"1948-05-15","hvem":"EGY","titel":"Krigen i Palæstina","tekst":"Israel er udråbt, og de arabiske naboer afviser delingen. Omkring 700.000 palæstinensere flygter eller fordrives under krigen, og siden må hundredtusinder af jøder forlade de arabiske lande.","hvis":{"findes":"ISR","ikke":{"krig":"ISR"}},"vigtig":2,"nyhed":"Israel er udråbt. De arabiske nabolande går i krig.",
+  "valg": [
+   {"t":"Send hæren","effekt":[{"krig":{"mål":"ISR","type":"erobr","reg":["PSE_GAZA_CITY"],"navn":"Den Arabisk-Israelske Krig","begr":{"dage":290,"type":"status"}}},{"for":{"land":"ISR","effekt":[{"div":4},{"udstyr":{"gevær":1500,"kanon":40}},{"krigs":40}]}}],"hist":true},
+   {"t":"Støt FN’s delingsplan","effekt":[{"rel":{"land":["ISR","USA"],"v":30,"t":"Støttede FN"}},{"stab":-10}],"ai":0.2}
+  ]},
+ {"id":"blokade","dato":"1948-06-24","hvem":"SUN","titel":"Berlin","tekst":"De vestlige zoner har fået en ny mark. Vestberlin ligger midt i vores zone og lever af det, der kommer ad vej og bane.","hvis":{"findes":["DDR","DEU","USA"],"ideologi":"komm"},"vigtig":2,"nyhed":"Vestberlin er afspærret. Vesten flyver mad og kul ind med en luftbro.",
+  "valg": [
+   {"t":"Luk vejene til Vestberlin","effekt":[{"spænding":9},{"verdensmening":{"ide":"demo","v":-20,"t":"Blokaden af Berlin"}},{"for":{"land":"USA","effekt":[{"ånd":{"id":"luftbro","navn":"Luftbroen til Berlin","effekt":{"luft":0.05,"stab":4},"dage":700}}]}}],"hist":true},
+   {"t":"Lad trafikken køre","effekt":[{"spænding":-4},{"rel":{"land":["USA","GBR","FRA"],"v":15,"t":"Holdt Berlin åben"}},{"stab":-3}],"ai":0.3}
+  ]},
+ {"id":"menneskeret","dato":"1948-12-10","hvem":"FRA","titel":"Menneskerettighederne","tekst":"FN’s generalforsamling samles i Paris for at stemme om en verdenserklæring om menneskerettigheder.","hvis":{"fn":true},"nyhed":"FN har vedtaget Verdenserklæringen om Menneskerettighederne.",
+  "valg": [
+   {"t":"Stem for","effekt":[{"verdensmening":{"v":8,"t":"Menneskerettighederne"}},{"stab":2},{"vflag":"menneskeret"}],"hist":true},
+   {"t":"Undlad at stemme","effekt":[{"pk":15},{"verdensmening":{"v":-5,"t":"Undlod at stemme"}}]}
+  ]},
+ {"id":"nato","dato":"1949-04-04","hvem":"USA","titel":"Atlantpagten","tekst":"Tolv lande vil love, at et angreb på én er et angreb på alle.","hvis":{"findes":"SUN","ideologi":"demo","ikke":{"krig":"SUN"}},"vigtig":2,"nyhed":"NATO er grundlagt i Washington.",
+  "valg": [
+   {"t":"Underskriv traktaten","effekt":[{"opløsBlok":"De Allierede"},{"nyBlok":{"navn":"NATO","medl":["GBR","FRA","CAN","BEL","NLD","LUX","DNK","NOR","ISL","PRT","ITA"]}},{"spænding":3},{"for":{"land":["GBR","FRA","CAN","BEL","NLD","LUX","DNK","NOR","ISL","PRT","ITA"],"effekt":[{"flag":"nato"}],"skjul":1}},{"begivenhed":{"id":"nato_dk","land":"DNK","dage":1}}],"hist":true},
+   {"t":"Kun løse aftaler","effekt":[{"pk":30},{"rel":{"land":["GBR","FRA"],"v":-15,"t":"Ingen garanti"}}],"ai":0.1}
+  ]},
+ {"id":"nato_dk","hvem":"DNK","titel":"Danmark og NATO","tekst":"Et nordisk forsvarsforbund er strandet. Aldrig mere en 9. april, siger mange. Andre vil være neutrale.","kunKæde":true,"hvis":{"ideologi":"demo"},
+  "valg": [
+   {"t":"Skriv under i Washington","effekt":[{"indIBlok":"USA"},{"stab":3},{"krigs":5},{"flag":"nato"},{"rel":{"land":"USA","v":20,"t":"NATO"}}],"hist":true},
+   {"t":"Forbliv neutral som Sverige","effekt":[{"udAfBlok":1},{"rel":{"land":"SWE","v":20,"t":"Neutrale sammen"}},{"rel":{"land":"USA","v":-15,"t":"Sagde nej til NATO"}},{"stab":1}]}
+  ]},
+ {"id":"folkerepublik","dato":"1949-10-01","hvem":"PRC","titel":"Folkerepublikken Kina","tekst":"Fra balkonen på Den Himmelske Freds Plads vil Mao udråbe folkerepublikken. Chiang Kai-shek trækker sig tilbage til Taiwan.","hvis":{"krig":"CHN"},"vigtig":3,"nyhed":"Mao Zedong har udråbt Folkerepublikken Kina. Chiang Kai-shek er flygtet til Taiwan.",
+  "valg": [
+   {"t":"Udråb folkerepublikken","effekt":[{"for":{"land":"CHN","effekt":[{"frigiv":{"land":"TWN","reg":["TWN_TAIPEI"],"div":12,"stille":true}}],"skjul":1}},{"sejrOver":"CHN"},{"stab":20},{"hovedstad":"CHN_BEIJING"},{"fab":{"civ":2}},{"ånd":{"id":"nykina","navn":"Det Nye Kina","effekt":{"stab":10,"byg":0.1,"mandskab":0.5},"dage":3600}},{"verdensmening":{"ide":"komm","v":30,"t":"Folkerepublikken"}},{"flag":"stormagt"}],"hist":true}
+  ]},
+ {"id":"sovbombe","dato":"1949-08-29","hvem":"SUN","titel":"Første Lyn","tekst":"I Kasakhstans steppe står alt klart til prøven. USA har haft bomben alene i fire år.","hvis":{"ideologi":"komm"},"vigtig":2,"nyhed":"Sovjetunionen har sprængt sin første atombombe. USA er ikke længere alene.",
+  "valg": [
+   {"t":"Tryk på knappen","effekt":[{"tek":["fysik","reaktor","bombe"]},{"atom":2},{"stab":6},{"spænding":8},{"pk":40}],"hist":true}
+  ]},
+ {"id":"prcsun","dato":"1950-02-14","hvem":"PRC","titel":"Venskabspagten","tekst":"Efter to måneder i Moskva er Mao og Stalin enige om en pagt om venskab og hjælp.","hvis":{"findes":"SUN","ideologi":"komm"},"nyhed":"Kina og Sovjetunionen har indgået en venskabspagt.",
+  "valg": [
+   {"t":"Underskriv","effekt":[{"rel":{"land":"SUN","v":50,"t":"Venskabspagten","h":3500}},{"ånd":{"id":"sovhj","navn":"Sovjetiske eksperter","effekt":{"byg":0.12,"forskning":0.1},"dage":3700}},{"indIBlok":"SUN"}],"hist":true},
+   {"t":"Gå vores egen vej","effekt":[{"pk":40},{"rel":{"land":"SUN","v":-15,"t":"Egen vej"}}],"ai":0.3}
+  ]},
+ {"id":"korea","dato":"1950-06-25","hvem":"PRK","titel":"Den 38. breddegrad","tekst":"Kim Il-sung har fået Stalins ja. Den sydkoreanske hær er svag.","hvis":{"findes":"KOR","ideologi":"komm"},"vigtig":3,"nyhed":"Nordkoreanske tropper er gået over den 38. breddegrad. Der er krig i Korea.",
+  "valg": [
+   {"t":"Angrib Syden","effekt":[{"div":9},{"udstyr":{"gevær":5000,"kanon":150,"kampvogn":200}},{"krigs":35},{"krig":{"mål":"KOR","type":"annekter","navn":"Koreakrigen","begr":{"dage":1128,"type":"status"}}},{"spænding":12},{"begivenhed":{"id":"korea_usa","land":"USA","dage":2}}],"hist":true},
+   {"t":"Hold grænsen","effekt":[{"stab":-4},{"rel":{"land":"KOR","v":10,"t":"Holdt fred"}}],"ai":0.3}
+  ]},
+ {"id":"korea_usa","hvem":"USA","titel":"Korea","tekst":"Sovjetunionen boykotter Sikkerhedsrådet, så der er ikke noget veto. FN beder medlemmerne hjælpe Sydkorea.","kunKæde":true,"hvis":{"for":{"land":"KOR","hvis":{"krig":"PRK"}}},
+  "valg": [
+   {"t":"Send tropper under FN’s flag","effekt":[{"medKrig":{"ven":"KOR"}},{"landsæt":{"reg":"KOR_BUSAN","div":6}},{"krigs":12},{"ånd":{"id":"korea","navn":"Krig i Korea","effekt":{"prod":0.1,"vækst":0.2},"dage":1100}},{"for":{"land":["GBR","TUR","AUS","CAN"],"effekt":[{"medKrig":{"ven":"KOR"}}]}},{"begivenhed":{"id":"korea_prc","land":"PRC","dage":115}}],"hist":true},
+   {"t":"Hold os ude","effekt":[{"stab":-4},{"verdensmening":{"ide":"demo","v":-20,"t":"Svigtede Korea"}}],"ai":0.2}
+  ]},
+ {"id":"korea_prc","hvem":"PRC","titel":"Yalu-floden","tekst":"FN-styrken nærmer sig Kinas grænse. Mao vil sende “frivillige”.","kunKæde":true,"hvis":{"for":{"land":"PRK","hvis":{"krig":"USA"}}},"vigtig":2,"nyhed":"Hundredtusinder af kinesiske soldater kæmper nu i Korea.",
+  "valg": [
+   {"t":"Gå over Yalu","effekt":[{"medKrig":{"ven":"PRK"}},{"krigs":20},{"spænding":6},{"verdensmening":{"ide":"demo","v":-20,"t":"Koreakrigen"}}],"hist":true},
+   {"t":"Bliv på vores side","effekt":[{"stab":-4},{"rel":{"land":"PRK","v":-30,"t":"Hjalp ikke"}}],"ai":0.3}
+  ]},
+ {"id":"tibet","dato":"1950-10-07","hvem":"PRC","titel":"Tibet","tekst":"Hæren står ved Tibets grænse. Lhasa beder FN om hjælp.","hvis":{"findes":"TIB"},"nyhed":"Kinesiske tropper er rykket ind i Tibet.",
+  "valg": [
+   {"t":"Tag Tibet","effekt":[{"annekter":"TIB"},{"verdensmening":{"ide":"demo","v":-12,"t":"Tibet"}},{"rel":{"land":"IND","v":-15,"t":"Tibet"}}],"hist":true},
+   {"t":"Aftal selvstyre","effekt":[{"rel":{"land":["IND","GBR"],"v":15,"t":"Lod Tibet være"}},{"stab":-2}],"ai":0.3}
+  ]},
+ {"id":"egypt52","dato":"1952-07-23","hvem":"EGY","titel":"De Frie Officerer","tekst":"Unge officerer med Gamal Abdel Nasser har omringet paladset i Kairo.","nyhed":"Kong Farouk er væltet i Egypten.",
+  "valg": [
+   {"t":"Kongen må gå","effekt":[{"løsriv":1},{"styre":{"id":"auto","leder":"Gamal Abdel Nasser","form":"Republik"}},{"stab":12},{"rel":{"land":"GBR","v":-30,"t":"Revolutionen i Egypten"}},{"pk":50}],"hist":true},
+   {"t":"Kongen beholder tronen","effekt":[{"stab":-15},{"rel":{"land":"GBR","v":20,"t":"Støttede kongen"}}],"ai":0.2}
+  ]},
+ {"id":"brintbombe","dato":"1952-11-01","hvem":"USA","titel":"Ivy Mike","tekst":"En ø i Stillehavet er væk. Brintbomben er hundredvis af gange stærkere end den over Hiroshima.","hvis":{"tek":"bombe"},"vigtig":1,"nyhed":"USA har sprængt den første brintbombe.",
+  "valg": [
+   {"t":"En ny tid er begyndt","effekt":[{"tek":"brint"},{"spænding":6},{"pk":25},{"atom":8}],"hist":true},
+   {"t":"Foreslå et stop for prøverne","effekt":[{"spænding":-8},{"stab":-3},{"verdensmening":{"v":12,"t":"Ville stoppe prøverne"}}],"ai":0.2}
+  ]},
+ {"id":"stalindød","dato":"1953-03-05","hvem":"SUN","titel":"Stalin er død","tekst":"Diktatoren, der styrede i næsten 30 år, er død. Lejrene er fulde, og efterfølgerne holder øje med hinanden.","hvis":{"ideologi":"komm"},"vigtig":2,"nyhed":"Josef Stalin er død.",
+  "valg": [
+   {"t":"Luk lejrene lidt op","effekt":[{"stab":8},{"leder":"Nikita Khrusjtjov"},{"støtte":{"komm":3}},{"spænding":-5},{"lov":{"frihed":"censur"}},{"fjernÅnd":"terror"}],"hist":true},
+   {"t":"Hold den hårde linje","effekt":[{"stab":-6},{"pk":40},{"spænding":4}],"ai":0.3}
+  ]},
+ {"id":"ddr53","dato":"1953-06-17","hvem":"DDR","titel":"17. juni","tekst":"Bygningsarbejdere i Østberlin nedlægger arbejdet. Kravene breder sig til 700 byer.","hvis":{"ideologi":"komm"},"nyhed":"Sovjetiske kampvogne slår opstanden i Østtyskland ned.",
+  "valg": [
+   {"t":"Bed om sovjetiske kampvogne","effekt":[{"stab":6},{"støtte":{"komm":-5}},{"rel":{"land":"DEU","v":-25,"t":"17. juni"}},{"verdensmening":{"ide":"demo","v":-10,"t":"17. juni"}}],"hist":true},
+   {"t":"Sæt normerne ned og forhandl","effekt":[{"stab":-6},{"støtte":{"demo_v":6}},{"kasse":-0.02}],"ai":0.3}
+  ]},
+ {"id":"iran53","dato":"1953-08-19","hvem":"IRN","titel":"Olien og Mossadegh","tekst":"Premierminister Mossadegh har nationaliseret olien. Britiske og amerikanske agenter arbejder for at vælte ham.","nyhed":"Irans premierminister Mossadegh er væltet ved et kup med hjælp fra CIA og MI6.",
+  "valg": [
+   {"t":"Shahen vender tilbage","effekt":[{"styre":{"id":"auto","leder":"Mohammad Reza Pahlavi"}},{"rel":{"land":["USA","GBR"],"v":40,"t":"Kuppet i 1953"}},{"støtte":{"fasc":0,"auto":10}},{"stab":-5},{"kasse":0.03}],"hist":true},
+   {"t":"Hold fast i nationaliseringen","effekt":[{"styre":{"id":"demo","leder":"Mohammad Mossadegh"}},{"rel":{"land":["USA","GBR"],"v":-45,"t":"Nationaliserede olien"}},{"stab":5},{"kasse":0.05}],"ai":0.3}
+  ]},
+ {"id":"guatemala","dato":"1954-06-27","hvem":"GTM","titel":"Bananer og jord","tekst":"Præsident Árbenz har givet jord til fattige bønder. En del tilhørte United Fruit Company. Nu falder der bomber fra umærkede fly.","nyhed":"Guatemalas valgte præsident er væltet ved et kup med støtte fra CIA.",
+  "valg": [
+   {"t":"Præsidenten træder tilbage","effekt":[{"styre":{"id":"auto","leder":"Carlos Castillo Armas"}},{"rel":{"land":"USA","v":25,"t":"Kuppet i 1954"}},{"stab":-14}],"hist":true},
+   {"t":"Bevæbn bønderne","effekt":[{"stab":-6},{"krigs":20},{"rel":{"land":"USA","v":-50,"t":"Jordreformen"}},{"udstyr":{"gevær":300}}],"ai":0.3}
+  ]},
+ {"id":"dienbienphu","dato":"1954-05-07","hvem":"FRA","titel":"Dien Bien Phu","tekst":"Efter 56 dages belejring har Viet Minh taget den franske base. Syv års krig i Indokina er tabt.","hvis":{"koloni":true},"vigtig":1,"nyhed":"Den franske base Dien Bien Phu er faldet. Vietnam bliver delt.",
+  "valg": [
+   {"t":"Forhandl i Genève","effekt":[{"stab":-5},{"krigs":-10},{"pk":-10},{"flag":"geneve"}],"hist":true},
+   {"t":"Send flere soldater","effekt":[{"stab":-10},{"kasse":-0.03},{"mand":-0.2}],"ai":0.2}
+  ]},
+ {"id":"algeriet","dato":"1954-11-01","hvem":"FRA","titel":"Allehelgensdag i Algeriet","tekst":"Befrielsesfronten FLN har angrebet over hele Algeriet. En million mennesker med europæisk baggrund bor i landet. Krigen bliver ført med tortur og terror og koster hundredtusinder af liv.","hvis":{"findesIkke":"DZA","ejer":"DZA_ALGIER"},"vigtig":1,"nyhed":"Oprør mod Frankrig i Algeriet.",
+  "valg": [
+   {"t":"Send værnepligtige","effekt":[{"stab":-8},{"ånd":{"id":"algkrig","navn":"Krigen i Algeriet","effekt":{"stab":-10,"vækst":-0.3},"dage":2700}}],"hist":true},
+   {"t":"Tilbyd selvstændighed med det samme","effekt":[{"frigiv":{"land":"DZA"}},{"stab":-10},{"verdensmening":{"v":15,"t":"Gav Algeriet fri"}}],"ai":0.2}
+  ]},
+ {"id":"bandung","dato":"1955-04-18","hvem":"IND","titel":"Bandung","tekst":"29 lande fra Asien og Afrika mødes i Indonesien. De vil ikke vælge mellem Washington og Moskva.","hvis":{"fri":true},"nyhed":"Lande fra Asien og Afrika mødes i Bandung.",
+  "valg": [
+   {"t":"Gå forrest i den alliancefri bevægelse","effekt":[{"verdensmening":{"v":12,"t":"Den alliancefri bevægelse"}},{"pk":40},{"flag":"alliancefri"}],"hist":true},
+   {"t":"Søg tættere bånd til Moskva","effekt":[{"rel":{"land":"SUN","v":35,"t":"Tætte bånd"}},{"rel":{"land":"USA","v":-15,"t":"Tætte bånd til Moskva"}}],"ai":0.4},
+   {"t":"Søg tættere bånd til Washington","effekt":[{"rel":{"land":"USA","v":35,"t":"Tætte bånd"}},{"kasse":0.02}],"ai":0.3}
+  ]},
+ {"id":"ddr_nato","dato":"1955-05-09","hvem":"DEU","titel":"Vesttyskland i NATO","tekst":"Ti år efter krigen inviteres vi med i NATO. En ny hær skal opbygges under demokratisk kontrol.","hvis":{"findes":["USA","DDR"],"ideologi":"demo"},"nyhed":"Vesttyskland er blevet medlem af NATO.",
+  "valg": [
+   {"t":"Bliv medlem","effekt":[{"indIBlok":"USA"},{"lov":{"værnepligt":"begrænset"}},{"fab":{"mil":4}},{"rel":{"land":"SUN","v":-20,"t":"Gik med i NATO"}},{"rel":{"land":"FRA","v":20,"t":"Forsoning"}}],"hist":true},
+   {"t":"Neutral og genforenet?","effekt":[{"rel":{"land":"SUN","v":30,"t":"Neutralitet"}},{"rel":{"land":"USA","v":-30,"t":"Neutralitet"}},{"chance":0.2,"held":[{"annekter":"DDR"},{"navn":"Tyskland"}]}],"ai":0.2}
+  ]},
+ {"id":"warszawapagt","dato":"1955-05-14","hvem":"SUN","titel":"Warszawapagten","tekst":"Svaret på Vesttyskland i NATO er en fælles kommando i øst.","hvis":{"blokleder":true,"ideologi":"komm"},"vigtig":1,"nyhed":"Østblokken har dannet Warszawapagten.",
+  "valg": [
+   {"t":"Underskriv i Warszawa","effekt":[{"omdøbBlok":"Warszawapagten"},{"spænding":3},{"stab":2}],"hist":true},
+   {"t":"Foreslå fælles sikkerhed for hele Europa","effekt":[{"spænding":-8},{"verdensmening":{"v":10,"t":"Fredsplan"}},{"stab":-3}],"ai":0.2}
+  ]},
+ {"id":"ungarn56","dato":"1956-10-23","hvem":"HUN","titel":"Budapest","tekst":"Studenter vælter Stalins statue. Imre Nagy lover frie valg og vil ud af Warszawapagten.","hvis":{"ideologi":"komm","blokMed":"SUN"},"vigtig":2,"nyhed":"Opstand i Ungarn. Folk i Budapest kræver frihed.",
+  "valg": [
+   {"t":"Støt reformerne","effekt":[{"støtte":{"demo_v":15}},{"stab":8},{"begivenhed":{"id":"ungarn_sov","land":"SUN","dage":12}}],"hist":true},
+   {"t":"Kald sovjetiske tropper ind","effekt":[{"stab":-8},{"pk":30},{"rel":{"land":"SUN","v":30,"t":"Tro mod Moskva"}}],"ai":0.2}
+  ]},
+ {"id":"ungarn_sov","hvem":"SUN","titel":"Ungarn vil ud","tekst":"Giver vi slip på Ungarn, kan resten følge efter. Vesten har travlt med Suez.","kunKæde":true,"hvis":{"ideologi":"komm"},"vigtig":2,"nyhed":"Sovjetiske kampvogne har knust opstanden i Ungarn. 200.000 er flygtet.",
+  "valg": [
+   {"t":"Send kampvognene ind","effekt":[{"for":{"land":"HUN","effekt":[{"styre":{"id":"komm","leder":"János Kádár"}},{"stab":-12},{"befolkning":-0.02}]}},{"verdensmening":{"v":-20,"t":"Slog Ungarn ned"}},{"stab":3},{"spænding":4}],"hist":true},
+   {"t":"Lad dem gå","effekt":[{"for":{"land":"HUN","effekt":[{"udAfBlok":1},{"styre":"demo"}]}},{"stab":-10},{"verdensmening":{"v":20,"t":"Lod Ungarn gå"}},{"spænding":-8}],"ai":0.2}
+  ]},
+ {"id":"suez","dato":"1956-10-29","hvem":"GBR","titel":"Suez","tekst":"Nasser har nationaliseret Suezkanalen. Frankrig og Israel har en hemmelig plan og spørger, om vi er med.","hvis":{"findes":"EGY"},"vigtig":2,"nyhed":"Storbritannien, Frankrig og Israel har angrebet Egypten om Suezkanalen. USA kræver, at de trækker sig.",
+  "valg": [
+   {"t":"Angrib sammen med Frankrig og Israel","effekt":[{"kasse":-0.02},{"stab":-9},{"verdensmening":{"v":-20,"t":"Suezkrisen"}},{"rel":{"land":["EGY","USA"],"v":-30,"t":"Suezkrisen"}},{"for":{"land":"EGY","effekt":[{"stab":12},{"krigs":10}]}},{"for":{"land":"FRA","effekt":[{"stab":-4}]}},{"pk":-40}],"hist":true},
+   {"t":"Forhandl om afgifterne","effekt":[{"kasse":-0.005},{"rel":{"land":["EGY","USA"],"v":15,"t":"Forhandlede om Suez"}},{"stab":-2}],"ai":0.4}
+  ]},
+ {"id":"rom57","dato":"1957-03-25","hvem":"FRA","titel":"Romtraktaten","tekst":"Seks lande vil have fælles marked, så krig mellem dem bliver umulig.","hvis":{"findes":["DEU","ITA"],"ideologi":"demo"},"vigtig":1,"nyhed":"Seks lande grundlægger det europæiske fællesmarked i Rom.",
+  "valg": [
+   {"t":"Underskriv","effekt":[{"ånd":{"id":"ef","navn":"Det Fælles Marked","effekt":{"vækst":0.45}}},{"rel":{"land":["DEU","ITA","BEL","NLD","LUX"],"v":40,"t":"Det Fælles Marked","h":20000}},{"for":{"land":["DEU","ITA","BEL","NLD","LUX"],"effekt":[{"ånd":{"id":"ef","navn":"Det Fælles Marked","effekt":{"vækst":0.45}}}]}},{"vflag":"ef"}],"hist":true},
+   {"t":"Beskyt vores egne markeder","effekt":[{"pk":30},{"stab":3},{"rel":{"land":["DEU","ITA","BEL","NLD"],"v":-10,"t":"Sagde nej til fællesmarkedet"}}],"ai":0.1}
+  ]},
+ {"id":"sputnik","dato":"1957-10-04","hvem":"SUN","titel":"Sputnik","tekst":"En kugle på 83 kilo er klar på rampen i Kasakhstan.","hvis":{"hist":true},"vigtig":2,"nyhed":"Sovjetunionen har sendt den første satellit i kredsløb. Hele verden kan høre dens bip.",
+  "valg": [
+   {"t":"Send den op","effekt":[{"tek":["raket0","raket1","raket2","satellit"]},{"rum":"satellit"},{"stab":8},{"pk":50},{"verdensmening":{"v":10,"t":"Sputnik"}},{"for":{"land":"USA","effekt":[{"stab":-4},{"ånd":{"id":"sputnikchok","navn":"Sputnikchokket","effekt":{"forskning":0.12},"dage":3600}}]}}],"hist":true}
+  ]},
+ {"id":"spring58","dato":"1958-05-05","hvem":"PRC","titel":"Det Store Spring","tekst":"Mao vil indhente Storbritannien på 15 år. Bønderne skal lave stål i baghaven og aflevere korn, der ikke findes.","hvis":{"ideologi":"komm"},"vigtig":1,"nyhed":"Kinas Store Spring fører til en af historiens værste hungersnøde. Mindst 15-30 millioner dør frem til 1961.",
+  "valg": [
+   {"t":"Gennemfør planen","effekt":[{"ånd":{"id":"spring","navn":"Hungersnøden","effekt":{"vækst":-4,"stab":-10},"dage":1300}},{"befolkning":-0.035},{"fab":{"civ":3}}],"hist":true},
+   {"t":"Lyt til økonomerne","effekt":[{"ånd":{"id":"jordnær","navn":"Jordnære planer","effekt":{"vækst":0.8,"stab":3},"dage":1800}},{"pk":-50}],"ai":0.4}
+  ]},
+ {"id":"cuba59","dato":"1959-01-01","hvem":"CUB","titel":"Batista er flygtet","tekst":"Fidel Castro og hans skæggede oprørere kører ind i Havana.","vigtig":2,"nyhed":"Fidel Castro har taget magten på Cuba.",
+  "valg": [
+   {"t":"Revolutionen sejrer","effekt":[{"styre":{"id":"komm","leder":"Fidel Castro","form":"Revolutionsregering"}},{"stab":15},{"rel":{"land":"USA","v":-50,"t":"Revolutionen på Cuba","h":9000}},{"rel":{"land":"SUN","v":45,"t":"Revolutionen på Cuba","h":9000}},{"fjernGaranti":"USA"}],"hist":true},
+   {"t":"En bred regering uden kommunister","effekt":[{"styre":{"id":"demo","leder":"Manuel Urrutia"}},{"rel":{"land":"USA","v":20,"t":"Ny start"}},{"stab":-5}],"ai":0.4}
+  ]},
+ {"id":"afrikaår","dato":"1960-02-03","hvem":"GBR","titel":"Forandringens vind","tekst":"Premierminister Macmillan taler i Kapstaden: En forandringens vind blæser over Afrika.","hvis":{"koloni":true},"nyhed":"17 lande i Afrika bliver selvstændige i 1960.",
+  "valg": [
+   {"t":"Følg med tiden","effekt":[{"verdensmening":{"v":12,"t":"Forandringens vind"}},{"stab":-1},{"pk":20}],"hist":true},
+   {"t":"Hold fast i imperiet","effekt":[{"stab":-6},{"verdensmening":{"v":-15,"t":"Holder fast i kolonier"}},{"pk":20}],"ai":0.1}
+  ]},
+ {"id":"kongo","dato":"1960-07-11","hvem":"COD","titel":"Krisen i Congo","tekst":"Få dage efter friheden erklærer det rige Katanga sig selvstændigt. Premierminister Lumumba beder FN og siden Moskva om hjælp.","nyhed":"Congo er i kaos kort efter selvstændigheden. FN sender soldater.",
+  "valg": [
+   {"t":"Mobutu tager magten","effekt":[{"styre":{"id":"auto","leder":"Joseph Mobutu"}},{"stab":-10},{"rel":{"land":["USA","BEL"],"v":25,"t":"Mobutu"}},{"ånd":{"id":"kongokrise","navn":"Kongokrisen","effekt":{"vækst":-1.5,"stab":-8},"dage":1800}}],"hist":true},
+   {"t":"Hold sammen på landet med FN","effekt":[{"stab":-5},{"ånd":{"id":"fnkongo","navn":"FN i Congo","effekt":{"stab":5},"dage":1400}},{"rel":{"land":"BEL","v":-25,"t":"Congo"}}],"ai":0.4}
+  ]},
+ {"id":"gagarin","dato":"1961-04-12","hvem":"SUN","titel":"Jurij Gagarin","tekst":"“Pojekhali!” En smedesøn fra Smolensk skal være det første menneske i rummet.","hvis":{"hist":true},"vigtig":2,"nyhed":"Jurij Gagarin er det første menneske i rummet.",
+  "valg": [
+   {"t":"Afsted","effekt":[{"tek":"bemandet"},{"rum":"menneske"},{"stab":8},{"pk":40},{"verdensmening":{"v":12,"t":"Gagarin"}},{"begivenhed":{"id":"månetale","land":"USA","dage":43}}],"hist":true}
+  ]},
+ {"id":"månetale","hvem":"USA","titel":"Før årtiet er omme","tekst":"Præsident Kennedy vil sende et menneske til Månen og sikkert hjem igen inden 1970.","kunKæde":true,
+  "valg": [
+   {"t":"Vi vælger at tage til Månen","effekt":[{"kasse":-0.02},{"ånd":{"id":"apollo","navn":"Apolloprogrammet","effekt":{"forskning":0.12,"vækst":0.05},"dage":3300}},{"flag":"apollo"},{"stab":4}],"hist":true},
+   {"t":"Brug pengene på Jorden","effekt":[{"ånd":{"id":"jorden","navn":"Kampen mod fattigdom","effekt":{"stab":6,"levevilkår":4},"dage":3000}}],"ai":0.2}
+  ]},
+ {"id":"svinebugten","dato":"1961-04-17","hvem":"USA","titel":"Svinebugten","tekst":"CIA har trænet 1.400 eksilcubanere. De venter på et ja.","hvis":{"for":{"land":"CUB","hvis":{"ideologi":"komm"}}},"nyhed":"En invasion af eksilcubanere i Svinebugten er slået fejl.",
+  "valg": [
+   {"t":"Giv grønt lys","effekt":[{"rel":{"land":["CUB","SUN"],"v":-30,"t":"Svinebugten"}},{"stab":-5},{"pk":-25},{"for":{"land":"CUB","effekt":[{"stab":10},{"krigs":20}]}},{"verdensmening":{"v":-8,"t":"Svinebugten"}}],"hist":true},
+   {"t":"Aflys","effekt":[{"pk":-10},{"stab":1}],"ai":0.5}
+  ]},
+ {"id":"mur","dato":"1961-08-13","hvem":"DDR","titel":"Muren","tekst":"To millioner mennesker er flygtet gennem Berlin. Læger og ingeniører først. Pigtråden ligger klar på lastbiler.","hvis":{"ideologi":"komm","findes":"DEU"},"vigtig":2,"nyhed":"Østtyskland bygger en mur gennem Berlin.",
+  "valg": [
+   {"t":"Luk grænsen","effekt":[{"stab":8},{"bnp":0.01},{"verdensmening":{"ide":"demo","v":-20,"t":"Berlinmuren","h":9000}},{"spænding":6},{"flag":"mur"},{"ånd":{"id":"mur","navn":"Berlinmuren","effekt":{"vækst":0.2,"levevilkår":-8}}}],"hist":true},
+   {"t":"Hold grænsen åben","effekt":[{"befolkning":-0.05},{"stab":-6},{"verdensmening":{"ide":"demo","v":15,"t":"Åben grænse"}}],"ai":0.1}
+  ]},
+ {"id":"cubakrise","dato":"1962-10-16","hvem":"USA","titel":"Missiler på Cuba","tekst":"Fotos fra et U-2-fly viser sovjetiske atommissiler på Cuba. Militæret vil bombe. Præsidentens bror foreslår en blokade.","hvis":{"for":{"land":"SUN","hvis":{"ideologi":"komm","atom":true}},"atom":true,"findes":"CUB"},"vigtig":3,"nyhed":"Sovjetiske atommissiler på Cuba. USA indfører en blokade. Verden holder vejret.",
+  "valg": [
+   {"t":"Indfør en blokade","effekt":[{"spænding":22},{"begivenhed":{"id":"cuba_sov","land":"SUN","dage":8}}],"hist":true},
+   {"t":"Bomb baserne","effekt":[{"spænding":35},{"for":{"land":"CUB","effekt":[{"stab":-15},{"skade":{"reg":["CUB_HAVANA"],"n":0.4}}]}},{"begivenhed":{"id":"cuba_sov2","land":"SUN","dage":2}}],"ai":0.1},
+   {"t":"Byt med missilerne i Tyrkiet med det samme","effekt":[{"spænding":5},{"stab":-6},{"rel":{"land":"SUN","v":20,"t":"Forlig om Cuba"}},{"rel":{"land":"TUR","v":-20,"t":"Fjernede missilerne"}}],"ai":0.3}
+  ]},
+ {"id":"cuba_sov","hvem":"SUN","titel":"Tretten dage","tekst":"Vores skibe nærmer sig blokaden. En ubådsofficer, Vasilij Arkhipov, nægter at affyre en atomtorpedo. Khrusjtjov skriver et brev til Kennedy.","kunKæde":true,"vigtig":3,"nyhed":"Sovjetunionen trækker missilerne væk fra Cuba. Krisen er ovre.",
+  "valg": [
+   {"t":"Træk missilerne hjem mod et løfte om Cuba","effekt":[{"spænding":-25},{"stab":-3},{"rel":{"land":"USA","v":20,"t":"Løste Cubakrisen"}},{"for":{"land":"USA","effekt":[{"stab":6}]}},{"begivenhed":{"id":"hotline","land":"USA","dage":240}}],"hist":true},
+   {"t":"Bryd blokaden","effekt":[{"spænding":25},{"chance":0.12,"held":[{"krig":{"mål":"USA","type":"regime","navn":"Den Tredje Verdenskrig"}}],"uheld":[{"stab":-8},{"spænding":-15}]}],"ai":0.03}
+  ]},
+ {"id":"cuba_sov2","hvem":"SUN","titel":"Bomber over Cuba","tekst":"Sovjetiske soldater er blandt de døde. Generalerne vil svare igen i Berlin.","kunKæde":true,
+  "valg": [
+   {"t":"Sig fra i FN og undgå krig","effekt":[{"spænding":-10},{"stab":-10},{"verdensmening":{"v":15,"t":"Viste mådehold"}}],"ai":3,"hist":true},
+   {"t":"Svar igen","effekt":[{"krig":{"mål":"USA","type":"regime","navn":"Den Tredje Verdenskrig"}}],"ai":0.1}
+  ]},
+ {"id":"hotline","hvem":"USA","titel":"Den røde telefon","tekst":"Kennedy og Khrusjtjov vil aldrig så tæt på igen. En direkte linje og et stop for atomprøver i luften ligger klar.","kunKæde":true,"nyhed":"USA og Sovjetunionen får en direkte linje og stopper atomprøver i luften.",
+  "valg": [
+   {"t":"Skriv under på begge dele","effekt":[{"spænding":-10},{"rel":{"land":"SUN","v":15,"t":"Prøvestop"}},{"verdensmening":{"v":10,"t":"Prøvestop"}}],"hist":true},
+   {"t":"Kun telefonen","effekt":[{"spænding":-4}]}
+  ]},
+ {"id":"indkina62","dato":"1962-10-20","hvem":"PRC","titel":"Grænsen i Himalaya","tekst":"Indien og Kina er uenige om grænsen i 4.000 meters højde.","hvis":{"findes":"IND","ideologi":"komm"},"nyhed":"Kina og Indien er i krig om grænsen i Himalaya.",
+  "valg": [
+   {"t":"Angrib og træk os så tilbage","effekt":[{"krig":{"mål":"IND","type":"erobr","reg":["IND_GUWAHATI"],"navn":"Den Kinesisk-Indiske Grænsekrig","begr":{"dage":32,"type":"status"}}},{"rel":{"land":"IND","v":-50,"t":"Krigen i 1962","h":9000}}],"hist":true},
+   {"t":"Forhandl","effekt":[{"rel":{"land":"IND","v":15,"t":"Forhandlede"}},{"pk":15}],"ai":0.5}
+  ]},
+ {"id":"dallas","dato":"1963-11-22","hvem":"USA","titel":"Skud i Dallas","tekst":"Præsident Kennedy er skudt og dræbt i en åben bil. Lyndon B. Johnson tages i ed i flyet.","hvis":{"hist":true,"ideologi":"demo"},"vigtig":2,"nyhed":"Præsident Kennedy er myrdet i Dallas.",
+  "valg": [
+   {"t":"Landet er i sorg","effekt":[{"stab":-6},{"leder":"Lyndon B. Johnson"},{"pk":60}],"hist":true}
+  ]},
+ {"id":"borgerret","dato":"1964-07-02","hvem":"USA","titel":"Borgerrettighederne","tekst":"Martin Luther King har talt for en kvart million mennesker i Washington. Loven mod adskillelse ligger på skrivebordet.","hvis":{"ideologi":"demo"},"nyhed":"USA forbyder adskillelse efter hudfarve.",
+  "valg": [
+   {"t":"Underskriv loven","effekt":[{"stab":5},{"verdensmening":{"v":10,"t":"Borgerrettigheder"}},{"støtte":{"demo_v":5}},{"ånd":{"id":"borgerret","navn":"Lige rettigheder","effekt":{"levevilkår":4,"vækst":0.05}}}],"hist":true},
+   {"t":"Udskyd den","effekt":[{"stab":-12},{"verdensmening":{"v":-10,"t":"Udskød borgerrettigheder"}},{"pk":20}],"ai":0.1}
+  ]},
+ {"id":"tonkin","dato":"1964-08-05","hvem":"VNM","titel":"Krigen om Syden","tekst":"Regeringen i Saigon er svag. Ho Chi Minh vil samle landet.","hvis":{"findes":"VNS","ideologi":"komm"},"vigtig":2,"nyhed":"Krigen i Vietnam trapper op.",
+  "valg": [
+   {"t":"Sæt alt ind for at samle Vietnam","effekt":[{"div":8},{"udstyr":{"gevær":5000,"kanon":120}},{"krigs":45},{"krig":{"mål":"VNS","type":"annekter","navn":"Vietnamkrigen","begr":{"dage":3920,"type":"a"}}},{"begivenhed":{"id":"vietnam_usa","land":"USA","dage":4}}],"hist":true},
+   {"t":"Kæmp politisk","effekt":[{"pk":40},{"for":{"land":"VNS","effekt":[{"støtte":{"komm":15}},{"stab":-10}]}}],"ai":0.3}
+  ]},
+ {"id":"vietnam_usa","hvem":"USA","titel":"Tonkinbugten","tekst":"Meldingerne om et angreb på vores skibe er usikre. Kongressen er klar til at give frie hænder.","kunKæde":true,"hvis":{"for":{"land":"VNS","hvis":{"krig":"VNM"}}},
+  "valg": [
+   {"t":"Send soldater til Sydvietnam","effekt":[{"medKrig":{"ven":"VNS"}},{"landsæt":{"reg":"VNM_SAIGON","div":8}},{"ånd":{"id":"vietnam","navn":"Vietnamkrigen","effekt":{"stab":-14,"vækst":-0.1,"prod":0.05},"dage":3100}},{"for":{"land":["SUN","PRC"],"effekt":[{"for":{"land":"VNM","effekt":[{"udstyr":{"gevær":6000,"kanon":150,"luftværn":150}}]}}]}}],"hist":true},
+   {"t":"Kun våben og rådgivere","effekt":[{"for":{"land":"VNS","effekt":[{"udstyr":{"gevær":5000,"kanon":120}}]}},{"stab":2}],"ai":0.6}
+  ]},
+ {"id":"indpak65","dato":"1965-09-06","hvem":"IND","titel":"Lahore","tekst":"Pakistanske soldater er gået ind i Kashmir. Hæren vil svare ved Lahore.","hvis":{"findes":"PAK","ikke":{"krig":"PAK"}},"nyhed":"Kort krig mellem Indien og Pakistan.",
+  "valg": [
+   {"t":"Gå over grænsen","effekt":[{"krig":{"mål":"PAK","type":"erobr","reg":["PAK_LAHORE"],"navn":"Den Anden Kashmirkrig","begr":{"dage":17,"type":"status"}}}],"hist":true},
+   {"t":"Hold kampene i Kashmir","effekt":[{"stab":-3},{"pk":10}],"ai":0.4}
+  ]},
+ {"id":"kultur","dato":"1966-05-16","hvem":"PRC","titel":"Kulturrevolutionen","tekst":"Unge rødgardister med Maos lille røde bog angriber lærere, templer og partifolk. Hundredtusinder, måske over en million, mister livet.","hvis":{"ideologi":"komm"},"vigtig":1,"nyhed":"Kulturrevolutionen har kastet Kina ud i kaos.",
+  "valg": [
+   {"t":"Landet går i stå","effekt":[{"stab":-14},{"ånd":{"id":"kultur","navn":"Kulturrevolutionen","effekt":{"forskning":-0.35,"vækst":-1,"stab":-8},"dage":3600}},{"befolkning":-0.002}],"hist":true},
+   {"t":"Partiet stopper det","effekt":[{"pk":-80},{"stab":-4},{"leder":"Liu Shaoqi"}],"ai":0.3}
+  ]},
+ {"id":"seksdage","dato":"1967-06-05","hvem":"ISR","titel":"Seksdageskrigen","tekst":"Nasser har lukket Tiranstrædet og samlet hæren i Sinai. Flyene står klar med motoren tændt.","hvis":{"findes":"EGY"},"vigtig":2,"nyhed":"Israel har på seks dage besejret Egypten, Jordan og Syrien og besat Vestbredden, Gaza, Sinai og Golan.",
+  "valg": [
+   {"t":"Slå til først","effekt":[{"overtag":{"reg":["PSE_GAZA_CITY"]}},{"stab":10},{"krigs":15},{"rel":{"land":["EGY","SYR","JOR"],"v":-60,"t":"Seksdageskrigen","h":12000}},{"for":{"land":["EGY","SYR","JOR"],"effekt":[{"stab":-12},{"udstyr":{"kampvogn":-300}}]}},{"flag":"67"},{"spænding":5}],"hist":true},
+   {"t":"Vent på stormagterne","effekt":[{"stab":-8},{"rel":{"land":["USA","FRA"],"v":20,"t":"Ventede"}}],"ai":0.2}
+  ]},
+ {"id":"paris68","dato":"1968-05-13","hvem":"FRA","titel":"Maj 68","tekst":"Studenterne har bygget barrikader i Latinerkvarteret. Ti millioner arbejdere strejker.","hvis":{"ideologi":"demo"},"nyhed":"Studenter og arbejdere lammer Frankrig.",
+  "valg": [
+   {"t":"Hæv lønnen og udskriv valg","effekt":[{"kasse":-0.02},{"stab":4},{"støtte":{"demo_h":4}},{"ånd":{"id":"68","navn":"Et friere samfund","effekt":{"levevilkår":4},"dage":7000}}],"hist":true},
+   {"t":"Ryd gaderne","effekt":[{"stab":-12},{"støtte":{"komm":8}}],"ai":0.2}
+  ]},
+ {"id":"prag68","dato":"1968-08-20","hvem":"SUN","titel":"Foråret i Prag","tekst":"Alexander Dubček vil have “socialisme med et menneskeligt ansigt”. Pressen er fri. Naboerne er bekymrede.","hvis":{"for":{"land":"CSK","hvis":{"ideologi":"komm","blokMed":"SUN"}},"ideologi":"komm"},"vigtig":1,"nyhed":"Warszawapagtens tropper har stoppet foråret i Prag.",
+  "valg": [
+   {"t":"Send tropper","effekt":[{"for":{"land":"CSK","effekt":[{"stab":-12},{"styre":{"id":"komm","leder":"Gustáv Husák"}}]}},{"verdensmening":{"v":-18,"t":"Slog Prag ned"}},{"stab":2},{"spænding":4}],"hist":true},
+   {"t":"Lad forsøget fortsætte","effekt":[{"for":{"land":"CSK","effekt":[{"stab":12},{"støtte":{"demo_v":15}}]}},{"stab":-6},{"verdensmening":{"v":15,"t":"Lod Prag være"}},{"spænding":-5}],"ai":0.3}
+  ]},
+ {"id":"npt","dato":"1968-07-01","hvem":"GBR","titel":"Ikkespredning","tekst":"En traktat skal holde antallet af atommagter nede. De, der har bomben, lover at ruste ned engang.","nyhed":"Ikkespredningstraktaten om atomvåben er klar til underskrift.",
+  "valg": [
+   {"t":"Skriv under","effekt":[{"spænding":-6},{"verdensmening":{"v":8,"t":"Ikkespredning"}},{"vflag":"npt"}],"hist":true},
+   {"t":"Hold muligheden åben","effekt":[{"pk":20},{"verdensmening":{"v":-8,"t":"Ville ikke skrive under"}}],"ai":0.1}
+  ]},
+ {"id":"apollo11","dato":"1969-07-20","hvem":"USA","titel":"Ørnen er landet","tekst":"Neil Armstrong og Buzz Aldrin er 384.000 kilometer hjemmefra. 600 millioner mennesker ser med.","hvis":{"flag":"apollo"},"vigtig":3,"nyhed":"Mennesker har gået på Månen. Neil Armstrong tog det første skridt.",
+  "valg": [
+   {"t":"Et lille skridt","effekt":[{"tek":["raket0","raket1","raket2","satellit","bemandet","måne"]},{"rum":"måne"},{"stab":10},{"pk":80},{"verdensmening":{"v":20,"t":"Månelandingen"}}],"hist":true}
+  ]},
+ {"id":"ostpolitik","dato":"1970-12-07","hvem":"DEU","titel":"Knæfaldet i Warszawa","tekst":"Willy Brandt står foran mindesmærket for ghettoen. Han knæler.","hvis":{"ideologi":"demo","findes":"POL"},"nyhed":"Willy Brandt knælede ved mindesmærket i Warszawa.",
+  "valg": [
+   {"t":"Forsoning med øst","effekt":[{"rel":{"land":["POL","DDR","SUN","CSK"],"v":35,"t":"Østpolitikken"}},{"spænding":-7},{"stab":2}],"hist":true},
+   {"t":"Hold fast i de gamle grænser","effekt":[{"støtte":{"demo_h":4}},{"rel":{"land":["POL","SUN"],"v":-15,"t":"Anerkendte ikke grænsen"}}],"ai":0.1}
+  ]},
+ {"id":"prcfn","dato":"1971-10-25","hvem":"PRC","titel":"Pladsen i FN","tekst":"FN stemmer om, hvem der taler for Kina: Beijing eller Taipei.","hvis":{"fn":true},"vigtig":1,"nyhed":"Folkerepublikken Kina har overtaget Kinas plads i FN.",
+  "valg": [
+   {"t":"Tag pladsen","effekt":[{"stab":5},{"pk":40},{"verdensmening":{"v":10,"t":"Med i FN"}},{"for":{"land":"TWN","effekt":[{"stab":-5}]}},{"rel":{"land":"USA","v":25,"t":"Tøvejr"}}],"hist":true}
+  ]},
+ {"id":"bangladesh","dato":"1971-12-03","hvem":"IND","titel":"Bangladesh","tekst":"I marts slog Pakistans hær til mod Østpakistan. Hundredtusinder af civile er dræbt, og ti millioner er flygtet til Indien. Mange historikere kalder det et folkedrab.","hvis":{"findes":"PAK","findesIkke":"BGD"},"vigtig":2,"nyhed":"Bangladesh er blevet selvstændigt efter 13 dages krig mellem Indien og Pakistan.",
+  "valg": [
+   {"t":"Grib ind","effekt":[{"for":{"land":"PAK","effekt":[{"frigiv":{"land":"BGD","div":4}},{"stab":-18},{"krigs":-15}]}},{"verdensmening":{"v":8,"t":"Hjalp Bangladesh"}},{"rel":{"land":["BGD"],"v":70,"t":"Befrielsen"}},{"rel":{"land":"PAK","v":-50,"t":"Krigen i 1971","h":9000}},{"stab":8}],"hist":true},
+   {"t":"Nøjes med nødhjælp","effekt":[{"kasse":-0.02},{"stab":-5}],"ai":0.2}
+  ]},
+ {"id":"nixonkina","dato":"1972-02-21","hvem":"USA","titel":"Nixon i Beijing","tekst":"Præsidenten, der byggede sin karriere på at bekæmpe kommunister, giver Mao hånden.","hvis":{"for":{"land":"PRC","hvis":{"ideologi":"komm"}}},"nyhed":"Præsident Nixon har besøgt Mao i Beijing.",
+  "valg": [
+   {"t":"Åbn døren til Kina","effekt":[{"rel":{"land":"PRC","v":50,"t":"Nixons besøg","h":5000}},{"rel":{"land":"SUN","v":-10,"t":"Nixons besøg"}},{"spænding":-6},{"rel":{"land":"TWN","v":-20,"t":"Nixons besøg"}}],"hist":true},
+   {"t":"Hold fast ved Taiwan","effekt":[{"rel":{"land":"TWN","v":30,"t":"Loyal"}},{"pk":15}],"ai":0.2}
+  ]},
+ {"id":"salt","dato":"1972-05-26","hvem":"SUN","titel":"SALT","tekst":"To atommagter er enige om et loft over raketterne. Ikke færre, bare ikke flere.","hvis":{"atom":true,"findes":"USA"},"nyhed":"USA og Sovjetunionen har sat et loft over deres atomraketter.",
+  "valg": [
+   {"t":"Underskriv","effekt":[{"spænding":-9},{"rel":{"land":"USA","v":20,"t":"SALT"}},{"kasse":0.01}],"hist":true},
+   {"t":"Byg videre","effekt":[{"atom":60},{"spænding":5}],"ai":0.2}
+  ]},
+ {"id":"dk_ef","dato":"1972-10-02","hvem":"DNK","titel":"Folkeafstemningen om EF","tekst":"Landmændene vil have adgang til markederne. Andre frygter for velfærd og selvbestemmelse. 90 procent stemmer.","hvis":{"vflag":"ef","ideologi":"demo"},"nyhed":"Danmark har stemt ja til EF.",
+  "valg": [
+   {"t":"Ja til EF","effekt":[{"ånd":{"id":"ef","navn":"Det Fælles Marked","effekt":{"vækst":0.45}}},{"rel":{"land":["DEU","FRA","GBR","NLD"],"v":20,"t":"EF","h":9000}},{"stab":-2},{"flag":"ef"}],"hist":true},
+   {"t":"Nej til EF","effekt":[{"stab":2},{"rel":{"land":["NOR","SWE"],"v":20,"t":"Nordisk samarbejde"}},{"ånd":{"id":"norden","navn":"Nordisk samarbejde","effekt":{"vækst":0.15,"stab":3},"dage":9000}}]}
+  ]},
+ {"id":"gbr_ef","dato":"1973-01-01","hvem":"GBR","titel":"Ind i Europa","tekst":"Efter to franske nej er døren åben.","hvis":{"vflag":"ef","ideologi":"demo"},"nyhed":"Storbritannien, Irland og Danmark er blevet medlemmer af EF.",
+  "valg": [
+   {"t":"Bliv medlem af EF","effekt":[{"ånd":{"id":"ef","navn":"Det Fælles Marked","effekt":{"vækst":0.4}}},{"rel":{"land":["FRA","DEU","DNK","IRL"],"v":20,"t":"EF","h":9000}},{"for":{"land":"IRL","effekt":[{"ånd":{"id":"ef","navn":"Det Fælles Marked","effekt":{"vækst":0.7}}}]}},{"flag":"ef"}],"hist":true},
+   {"t":"Hold fast i Commonwealth","effekt":[{"rel":{"land":["CAN","AUS","NZL","IND"],"v":25,"t":"Commonwealth"}},{"stab":2}],"ai":0.2}
+  ]},
+ {"id":"parisfred","dato":"1973-01-27","hvem":"USA","titel":"Vejen ud af Vietnam","tekst":"58.000 amerikanere og et sted mellem en og tre millioner vietnamesere er døde, når krigen slutter. Folk går på gaden.","hvis":{"krig":"VNM"},"vigtig":2,"nyhed":"USA trækker sine soldater ud af Vietnam.",
+  "valg": [
+   {"t":"Træk tropperne hjem","effekt":[{"fredMed":"VNM"},{"fjernÅnd":"vietnam"},{"stab":6},{"krigs":-20},{"ånd":{"id":"vietnamtraume","navn":"Aldrig mere et Vietnam","effekt":{"krigsstøtte":-15},"dage":3600}}],"hist":true},
+   {"t":"Bliv til sejren er vundet","effekt":[{"stab":-14},{"kasse":-0.02}],"ai":0.1}
+  ]},
+ {"id":"chile73","dato":"1973-09-11","hvem":"CHL","titel":"La Moneda","tekst":"Kampfly bomber præsidentpaladset. Salvador Allende taler i radioen en sidste gang. Under Pinochet bliver over 3.000 mennesker dræbt eller forsvinder.","hvis":{"ideologi":"demo"},"nyhed":"Militæret har væltet Chiles valgte præsident Allende.",
+  "valg": [
+   {"t":"General Pinochet tager magten","effekt":[{"styre":{"id":"auto","leder":"Augusto Pinochet","form":"Militærdiktatur"}},{"rel":{"land":"USA","v":20,"t":"Kuppet i 1973"}},{"verdensmening":{"v":-15,"t":"Kuppet i Chile"}},{"stab":-10}],"hist":true},
+   {"t":"Hæren deler sig, og kuppet slår fejl","effekt":[{"stab":-15},{"støtte":{"demo_v":10}}],"ai":0.3}
+  ]},
+ {"id":"yomkippur","dato":"1973-10-06","hvem":"EGY","titel":"Oktoberkrigen","tekst":"Hæren har øvet sig i to år på at krydse Suezkanalen. I dag er det Yom Kippur i Israel.","hvis":{"for":{"land":"ISR","hvis":{"flag":"67"}}},"vigtig":1,"nyhed":"Egypten og Syrien har angrebet Israel på Yom Kippur.",
+  "valg": [
+   {"t":"Angrib over kanalen","effekt":[{"stab":9},{"krigs":-5},{"udstyr":{"kampvogn":-250}},{"for":{"land":"ISR","effekt":[{"stab":-6},{"udstyr":{"kampvogn":-200}}]}},{"spænding":6},{"flag":"73"}],"hist":true},
+   {"t":"Forhandl om Sinai","effekt":[{"rel":{"land":["ISR","USA"],"v":20,"t":"Forhandlede"}},{"stab":-6}],"ai":0.2}
+  ]},
+ {"id":"oliekrise","dato":"1973-10-17","hvem":"alle","titel":"Oliekrisen","tekst":"De arabiske olielande skærer ned og hæver prisen fire gange. Bilfrie søndage og kø ved tanken.","hvis":{"devOver":5,"ikkeLand":["SAU","KWT","IRN","IRQ","LBY","QAT","ARE","VEN","SUN","NOR"]},"vigtig":2,"nyhed":"Olieprisen er firedoblet. Verdensøkonomien rystes.",
+  "valg": [
+   {"t":"Spar på energien og invester i nyt","effekt":[{"ånd":{"id":"olie73","navn":"Oliekrisen","effekt":{"vækst":-1.6},"dage":700}},{"ånd":{"id":"spar","navn":"Energibesparelser","effekt":{"ressource":0.05,"vækst":0.05},"dage":7000}},{"kasse":-0.01}],"hist":true},
+   {"t":"Lån penge og hold hjulene i gang","effekt":[{"ånd":{"id":"olie73","navn":"Oliekrisen","effekt":{"vækst":-1},"dage":700}},{"kasse":-0.05},{"stab":2}]},
+   {"t":"Lad markedet klare det","effekt":[{"ånd":{"id":"olie73","navn":"Oliekrisen","effekt":{"vækst":-1.9},"dage":600}},{"stab":-5},{"kasse":0.01}]}
+  ]},
+ {"id":"oliepenge","dato":"1973-10-17","hvem":["SAU","KWT","IRN","IRQ","LBY","QAT","ARE","VEN"],"titel":"Oliepenge","tekst":"Prisen på en tønde er firedoblet. Pengene strømmer ind.",
+  "valg": [
+   {"t":"Byg landet op","effekt":[{"kasse":0.12},{"fab":{"civ":2}},{"ånd":{"id":"oliepenge","navn":"Oliepenge","effekt":{"vækst":2.2,"levevilkår":3},"dage":3000}}],"hist":true},
+   {"t":"Køb våben","effekt":[{"kasse":0.05},{"udstyr":{"jager":80,"kampvogn":300}},{"ånd":{"id":"oliepenge","navn":"Oliepenge","effekt":{"vækst":1.4},"dage":3000}}],"ai":0.5}
+  ]},
+ {"id":"nelliker","dato":"1974-04-25","hvem":"PRT","titel":"Nellikerevolutionen","tekst":"Soldater, der er trætte af kolonikrige, vælter diktaturet. Folk sætter nelliker i geværerne.","hvis":{"ideologi":["auto","fasc"]},"nyhed":"Diktaturet i Portugal er faldet uden kamp.",
+  "valg": [
+   {"t":"Demokrati og frihed til kolonierne","effekt":[{"styre":{"id":"demo","leder":"Mário Soares"}},{"stab":10},{"verdensmening":{"v":20,"t":"Nellikerevolutionen"}},{"støtte":{"demo_v":12}}],"hist":true},
+   {"t":"Hold orden og hold kolonierne","effekt":[{"stab":-12},{"kasse":-0.03}],"ai":0.1}
+  ]},
+ {"id":"cypern","dato":"1974-07-20","hvem":"TUR","titel":"Cypern","tekst":"Militærjuntaen i Athen har støttet et kup på Cypern. En femtedel af øen er tyrkisktalende.","hvis":{"findes":["CYP","GRC"]},"nyhed":"Tyrkiet er gået i land på Cypern. Øen bliver delt.",
+  "valg": [
+   {"t":"Send tropper til den nordlige del","effekt":[{"rel":{"land":["GRC","CYP"],"v":-60,"t":"Cypern","h":9000}},{"stab":5},{"for":{"land":"GRC","effekt":[{"stab":-10},{"styre":{"id":"demo","leder":"Konstantinos Karamanlis"}}]}},{"for":{"land":"CYP","effekt":[{"stab":-15},{"bnp":-0.2}]}}],"hist":true},
+   {"t":"Forlang forhandling","effekt":[{"rel":{"land":["GRC","USA"],"v":15,"t":"Cypern"}},{"stab":-4}],"ai":0.3}
+  ]},
+ {"id":"helsinki","dato":"1975-08-01","hvem":"FIN","titel":"Helsinki","tekst":"35 lande fra øst og vest anerkender Europas grænser og lover at respektere menneskerettigheder.","nyhed":"35 lande har underskrevet Helsinkiaftalen.",
+  "valg": [
+   {"t":"Vær vært for freden","effekt":[{"verdensmening":{"v":15,"t":"Helsinki"}},{"spænding":-8},{"stab":2},{"vflag":"helsinki"}],"hist":true}
+  ]},
+ {"id":"khmer","dato":"1975-04-17","hvem":"KHM","titel":"Folkedrabet i Cambodja","tekst":"De Røde Khmerer tømmer Phnom Penh. På knap fire år dør 1,5 til 2 millioner mennesker, omkring en fjerdedel af befolkningen, ved sult, tvangsarbejde og henrettelser. Lederne dømmes først årtier senere.","vigtig":1,"nyhed":"De Røde Khmerer har taget Phnom Penh og driver folk ud på landet. Det bliver til et folkedrab.",
+  "valg": [
+   {"t":"Landet lukkes for omverdenen","effekt":[{"styre":{"id":"komm","leder":"Pol Pot","form":"Demokratisk Kampuchea"}},{"befolkning":-0.22},{"bnp":-0.4},{"stab":-15},{"verdensmening":{"v":-40,"t":"Folkedrabet i Cambodja","h":12000}}],"hist":true}
+  ]},
+ {"id":"khmerfald","dato":"1978-12-25","hvem":"VNM","titel":"Phnom Penh","tekst":"Flygtninge fortæller om massegrave på den anden side af grænsen. De Røde Khmerer angriber også vores landsbyer.","hvis":{"for":{"land":"KHM","hvis":{"ideologi":"komm"}}},"nyhed":"Vietnam har væltet De Røde Khmerer. Verden ser massegravene.",
+  "valg": [
+   {"t":"Vælt De Røde Khmerer","effekt":[{"for":{"land":"KHM","effekt":[{"styre":{"id":"komm","leder":"Heng Samrin"}},{"stab":15}]}},{"marionet":"KHM"},{"rel":{"land":"PRC","v":-40,"t":"Cambodja"}},{"kasse":-0.02}],"hist":true},
+   {"t":"Forsvar kun grænsen","effekt":[{"stab":-4}],"ai":0.2}
+  ]},
+ {"id":"deng","dato":"1978-12-18","hvem":"PRC","titel":"Reform og åbning","tekst":"Deng Xiaoping er ligeglad med, om katten er sort eller hvid, bare den fanger mus.","hvis":{"ideologi":"komm"},"vigtig":2,"nyhed":"Kina åbner sin økonomi under Deng Xiaoping.",
+  "valg": [
+   {"t":"Åbn landet for handel","effekt":[{"fjernÅnd":["kultur","spring"]},{"leder":"Deng Xiaoping"},{"ånd":{"id":"reform","navn":"Reform og åbning","effekt":{"vækst":2.9,"udbud":0.2},"dage":13000}},{"lov":{"handel":"eksport"}},{"stab":6},{"rel":{"land":["USA","JPN"],"v":20,"t":"Reformerne"}}],"hist":true},
+   {"t":"Bevar planøkonomien","effekt":[{"pk":40},{"ånd":{"id":"plan","navn":"Planøkonomi","effekt":{"vækst":0.3},"dage":7000}}],"ai":0.2}
+  ]},
+ {"id":"iran79","dato":"1979-02-11","hvem":"IRN","titel":"Den islamiske revolution","tekst":"Shahen er rejst. Millioner tager imod ayatollah Khomeini i Teheran.","vigtig":2,"nyhed":"Shahen af Iran er væltet. Ayatollah Khomeini overtager magten.",
+  "valg": [
+   {"t":"Den Islamiske Republik","effekt":[{"styre":{"id":"auto","leder":"Ruhollah Khomeini","form":"Islamisk republik"}},{"rel":{"land":["USA","ISR"],"v":-70,"t":"Revolutionen i Iran","h":15000}},{"stab":-5},{"krigs":20},{"ånd":{"id":"islrev","navn":"Revolutionens ild","effekt":{"krigsstøtte":15,"vækst":-0.8},"dage":3600}}],"hist":true},
+   {"t":"En demokratisk republik","effekt":[{"styre":{"id":"demo","leder":"Mehdi Bazargan"}},{"stab":-10},{"rel":{"land":"USA","v":-10,"t":"Revolutionen"}}],"ai":0.3}
+  ]},
+ {"id":"campdavid","dato":"1979-03-26","hvem":"EGY","titel":"Fred med Israel","tekst":"Efter fire krige kan Sinai blive egyptisk igen. Prisen er de andre arabiske landes vrede.","hvis":{"findes":"ISR"},"nyhed":"Egypten og Israel har sluttet fred.",
+  "valg": [
+   {"t":"Underskriv freden","effekt":[{"pagt":{"land":"ISR","til":"2026-12-31"}},{"rel":{"land":["ISR","USA"],"v":60,"t":"Camp David","h":20000}},{"rel":{"land":["SYR","IRQ","LBY"],"v":-35,"t":"Camp David"}},{"kasse":0.03},{"stab":-3}],"hist":true},
+   {"t":"Nej til en separat fred","effekt":[{"rel":{"land":["SYR","IRQ","LBY"],"v":25,"t":"Arabisk enighed"}},{"stab":3}],"ai":0.2}
+  ]},
+ {"id":"afghan79","dato":"1979-12-24","hvem":"SUN","titel":"Kabul","tekst":"Den kommunistiske regering i Afghanistan er ved at falde. Generalstaben advarer mod at gå ind.","hvis":{"findes":"AFG","ideologi":"komm"},"vigtig":2,"nyhed":"Sovjetiske tropper er rykket ind i Afghanistan.",
+  "valg": [
+   {"t":"Send hæren","effekt":[{"for":{"land":"AFG","effekt":[{"styre":{"id":"komm","leder":"Babrak Karmal"}},{"stab":-20},{"borgerkrig":{"ide":"auto","navn":"Mujahedin","leder":"Oprørernes råd","dage":3340,"vinder":"d","andel":0.5}}]}},{"medKrig":{"ven":"AFG"}},{"verdensmening":{"v":-25,"t":"Invasionen af Afghanistan"}},{"spænding":10},{"ånd":{"id":"afghan","navn":"Krigen i Afghanistan","effekt":{"stab":-8,"vækst":-0.5},"dage":3340}},{"begivenhed":{"id":"mujahedin","land":"USA","dage":60}}],"hist":true},
+   {"t":"Lad dem klare sig selv","effekt":[{"stab":-2},{"spænding":-3}],"ai":0.3}
+  ]},
+ {"id":"mujahedin","hvem":"USA","titel":"Missiler til bjergene","tekst":"CIA vil sende våben til de afghanske oprørere gennem Pakistan.","kunKæde":true,
+  "valg": [
+   {"t":"Send våben","effekt":[{"kasse":-0.002},{"for":{"land":"SUN","effekt":[{"stab":-5},{"mand":-0.1}]}},{"rel":{"land":"PAK","v":20,"t":"Samarbejde om Afghanistan"}},{"flag":"mujahedin"}],"hist":true},
+   {"t":"Kun sanktioner","effekt":[{"sanktion":"SUN"},{"pk":15}],"ai":0.3}
+  ]},
+ {"id":"solidaritet","dato":"1980-08-31","hvem":"POL","titel":"Solidarność","tekst":"På Lenin-værftet i Gdańsk leder elektrikeren Lech Wałęsa strejken. Ti millioner melder sig ind.","hvis":{"ideologi":"komm"},"vigtig":1,"nyhed":"Den frie fagforening Solidarność er dannet i Polen.",
+  "valg": [
+   {"t":"Anerkend fagforeningen, og slå den ned senere","effekt":[{"stab":-6},{"støtte":{"demo_v":15,"komm":-10}},{"begivenhed":{"id":"undtagelse","dage":470}}],"hist":true},
+   {"t":"Del magten allerede nu","effekt":[{"stab":5},{"støtte":{"demo_v":25}},{"styre":{"id":"demo","leder":"Tadeusz Mazowiecki"}},{"rel":{"land":"SUN","v":-60,"t":"Forlod kommunismen"}}],"ai":0.15}
+  ]},
+ {"id":"undtagelse","hvem":"POL","titel":"Undtagelsestilstand","tekst":"General Jaruzelski frygter, at Moskva griber ind.","kunKæde":true,"hvis":{"ideologi":"komm"},
+  "valg": [
+   {"t":"Indfør undtagelsestilstand","effekt":[{"stab":-8},{"pk":30},{"verdensmening":{"ide":"demo","v":-15,"t":"Undtagelsestilstand"}}],"hist":true},
+   {"t":"Forhandl med Wałęsa","effekt":[{"stab":4},{"støtte":{"demo_v":12}}],"ai":0.4}
+  ]},
+ {"id":"irakiran","dato":"1980-09-22","hvem":"IRQ","titel":"Shatt al-Arab","tekst":"Saddam Hussein ser en svækket nabo efter revolutionen. I krigen bruger Irak senere giftgas, også mod kurdiske civile i Halabja.","hvis":{"findes":"IRN"},"vigtig":2,"nyhed":"Irak har angrebet Iran. Krigen varer otte år.",
+  "valg": [
+   {"t":"Angrib Iran","effekt":[{"leder":"Saddam Hussein"},{"div":10},{"udstyr":{"gevær":5000,"kanon":300,"kampvogn":500}},{"krigs":30},{"krig":{"mål":"IRN","type":"erobr","reg":["IRN_KARAJ"],"navn":"Krigen mellem Iran og Irak","begr":{"dage":2890,"type":"status"}}},{"verdensmening":{"v":-10,"t":"Angreb Iran"}}],"hist":true},
+   {"t":"Brug oliepengene på landet","effekt":[{"leder":"Saddam Hussein"},{"ånd":{"id":"irakvelstand","navn":"Oliepenge til skoler","effekt":{"vækst":1.5,"stab":6},"dage":3500}}],"ai":0.3}
+  ]},
+ {"id":"falkland","dato":"1982-04-02","hvem":"ARG","titel":"Malvinas","tekst":"Juntaen har brug for en sejr. Øerne ligger 500 kilometer fra kysten og 13.000 fra London.","hvis":{"ideologi":"auto","ejer":"FLK_FALKLAND_ISLANDS:GBR"},"vigtig":2,"nyhed":"Argentina har besat Falklandsøerne. En britisk flåde er på vej.",
+  "valg": [
+   {"t":"Tag øerne","effekt":[{"krigs":20},{"stab":8},{"krig":{"mål":"GBR","type":"erobr","reg":["FLK_FALKLAND_ISLANDS"],"navn":"Falklandskrigen","begr":{"dage":74,"type":"status"}}},{"begivenhed":{"id":"falkefter","dage":76}}],"hist":true},
+   {"t":"Forhandl i FN","effekt":[{"stab":-5},{"pk":15}],"ai":0.3}
+  ]},
+ {"id":"falkefter","hvem":"ARG","titel":"Efter nederlaget","tekst":"Soldaterne vender hjem, og folk vil vide, hvad der er blevet af de forsvundne.","kunKæde":true,
+  "valg": [
+   {"t":"Udskriv frie valg","effekt":[{"styre":{"id":"demo","leder":"Raúl Alfonsín"}},{"stab":6},{"verdensmening":{"v":15,"t":"Demokrati"}}],"hist":true},
+   {"t":"Hold på magten","effekt":[{"stab":-14}],"ai":0.1}
+  ]},
+ {"id":"petrov","dato":"1983-09-26","hvem":"SUN","titel":"Fem prikker på skærmen","tekst":"Computeren melder fem raketter fra USA. Vagthavende Stanislav Petrov har få minutter. Han tror, det er en fejl.","hvis":{"atom":true,"for":{"land":"USA","hvis":{"atom":true}},"ideologi":"komm"},
+  "valg": [
+   {"t":"Stol på Petrov","effekt":[{"stab":1},{"spænding":-2},{"flag":"petrov"}],"hist":true},
+   {"t":"Hæv beredskabet","effekt":[{"spænding":15},{"chance":0.05,"held":[{"krig":{"mål":"USA","type":"regime","navn":"Den Tredje Verdenskrig"}}],"uheld":[{"stab":-5}]}],"ai":0.03}
+  ]},
+ {"id":"etiopien84","dato":"1984-10-24","hvem":["USA","GBR","DEU","FRA","DNK","SWE","JPN","CAN","ITA"],"titel":"Hungersnød i Etiopien","tekst":"Tørke og borgerkrig har udløst en hungersnød. Tv-billeder får verden til at samle ind. Hundredtusinder dør.","hvis":{"findes":"ETH","ideologi":"demo"},
+  "valg": [
+   {"t":"Send mad og læger","effekt":[{"kasse":-0.002},{"rel":{"land":"ETH","v":30,"t":"Nødhjælp"}},{"verdensmening":{"v":4,"t":"Nødhjælp"}},{"stab":1}],"hist":true},
+   {"t":"Vi har nok i os selv","effekt":[{"verdensmening":{"v":-5,"t":"Hjalp ikke"}},{"pk":5}],"ai":0.2}
+  ]},
+ {"id":"gorbatjov","dato":"1985-03-11","hvem":"SUN","titel":"Glasnost og perestrojka","tekst":"Butikkerne er tomme, og krigen i Afghanistan trækker ud. Mikhail Gorbatjov er 54 år og vil ændre det hele.","hvis":{"ideologi":"komm"},"vigtig":2,"nyhed":"Mikhail Gorbatjov er ny leder i Moskva.",
+  "valg": [
+   {"t":"Åbenhed og reform","effekt":[{"leder":"Mikhail Gorbatjov"},{"ånd":{"id":"glasnost","navn":"Glasnost","effekt":{"stab":-14,"vækst":-0.8,"levevilkår":5},"dage":2480}},{"lov":{"frihed":"begrænset"}},{"verdensmening":{"v":25,"t":"Gorbatjov"}},{"spænding":-12},{"flag":"glasnost"},{"støtte":{"demo_v":12}}],"hist":true},
+   {"t":"Kun økonomiske reformer som i Kina","effekt":[{"leder":"Mikhail Gorbatjov"},{"ånd":{"id":"sovreform","navn":"Markedsreformer","effekt":{"vækst":1.4,"stab":-4},"dage":6000}},{"pk":30}],"ai":0.4},
+   {"t":"Alt som før","effekt":[{"stab":-5},{"pk":40},{"ånd":{"id":"stilstand","navn":"Stilstand","effekt":{"vækst":-0.6},"dage":4000}}],"ai":0.3}
+  ]},
+ {"id":"tjernobyl","dato":"1986-04-26","hvem":"SUN","titel":"Tjernobyl","tekst":"Reaktor 4 er eksploderet under en prøve. Svenske målere slår ud, før Moskva har sagt noget.","hvis":{"ejer":"UKR_KYIV","tek":"reaktor"},"vigtig":2,"nyhed":"Atomkraftværket i Tjernobyl er eksploderet. En radioaktiv sky driver over Europa.",
+  "valg": [
+   {"t":"Evakuér Pripjat og fortæl det efter to dage","effekt":[{"stab":-9},{"kasse":-0.03},{"skade":{"reg":["UKR_KYIV"],"n":0.25,"stråling":0.2}},{"verdensmening":{"v":-8,"t":"Tjernobyl"}}],"hist":true},
+   {"t":"Fortæl det straks","effekt":[{"stab":-5},{"kasse":-0.03},{"skade":{"reg":["UKR_KYIV"],"n":0.2,"stråling":0.12}},{"verdensmening":{"v":10,"t":"Ærlig om Tjernobyl"}}],"ai":0.3}
+  ]},
+ {"id":"inf","dato":"1987-12-08","hvem":"USA","titel":"INF-aftalen","tekst":"For første gang vil de to supermagter ikke bare begrænse, men skrotte en hel slags atomvåben.","hvis":{"for":{"land":"SUN","hvis":{"atom":true}},"atom":true},"nyhed":"USA og Sovjetunionen skrotter deres mellemdistanceraketter.",
+  "valg": [
+   {"t":"Underskriv med Gorbatjov","effekt":[{"spænding":-14},{"rel":{"land":"SUN","v":35,"t":"INF-aftalen"}},{"atom":-60},{"for":{"land":"SUN","effekt":[{"atom":-80}]}},{"stab":3}],"hist":true},
+   {"t":"Fortsæt oprustningen","effekt":[{"atom":50},{"spænding":6}],"ai":0.2}
+  ]},
+ {"id":"tiananmen","dato":"1989-06-04","hvem":"PRC","titel":"Den Himmelske Freds Plads","tekst":"Studenter har stået på pladsen i syv uger og bedt om frihed. I nat rykkede hæren ind i Beijing. Hundreder, måske tusinder, er dræbt.","hvis":{"ideologi":"komm"},"vigtig":2,"nyhed":"Kinas hær har åbnet ild mod demonstranter i Beijing.",
+  "valg": [
+   {"t":"Pladsen er tom","effekt":[{"stab":-6},{"verdensmening":{"ide":"demo","v":-30,"t":"Massakren i Beijing","h":4000}},{"ånd":{"id":"tian","navn":"Sanktioner efter 1989","effekt":{"vækst":-1},"dage":900}}],"hist":true}
+  ]},
+ {"id":"murfald","dato":"1989-11-09","hvem":"DDR","titel":"Muren falder","tekst":"En træt talsmand læser op af et papir: Rejser er tilladt, “så vidt jeg ved, straks”. Titusinder går mod grænsen.","hvis":{"ideologi":"komm","for":{"land":"SUN","hvis":{"flag":"glasnost"}}},"vigtig":3,"nyhed":"Berlinmuren er faldet. Østblokken går i opløsning.",
+  "valg": [
+   {"t":"Åbn bommene","effekt":[{"styre":{"id":"demo","leder":"Lothar de Maizière"}},{"fjernÅnd":"mur"},{"udAfBlok":1},{"verdensmening":{"v":30,"t":"Murens fald"}},{"spænding":-20},{"vflag":"murfald"},{"alle":{"hvis":{"land":["POL","CSK","HUN","BGR","ROU"],"ideologi":"komm"},"effekt":[{"styre":"demo"},{"udAfBlok":1},{"stab":5}]}}],"hist":true},
+   {"t":"Hold grænsen lukket","effekt":[{"stab":-25},{"befolkning":-0.02}],"ai":0.05}
+  ]},
+ {"id":"genforening","dato":"1990-10-03","hvem":"DEU","titel":"Genforeningen","tekst":"Efter 41 år kan Tyskland blive ét land. Naboerne er glade og en smule nervøse.","hvis":{"for":{"land":"DDR","hvis":{"ideologi":"demo"}}},"vigtig":2,"nyhed":"Tyskland er genforenet.",
+  "valg": [
+   {"t":"Et samlet Tyskland","effekt":[{"annekter":"DDR"},{"navn":"Tyskland"},{"hovedstad":"DEU_BERLIN"},{"kasse":-0.1},{"ånd":{"id":"genfor","navn":"Genopbygningen af øst","effekt":{"vækst":0.4,"skat":0.01},"dage":5000}},{"stab":8},{"leder":"Helmut Kohl"}],"hist":true},
+   {"t":"To stater, én nation","effekt":[{"rel":{"land":["GBR","FRA","SUN"],"v":15,"t":"Gik langsomt frem"}},{"stab":-8}],"ai":0.1}
+  ]},
+ {"id":"kuwait","dato":"1990-08-02","hvem":"IRQ","titel":"Kuwait","tekst":"Irak skylder milliarder efter krigen med Iran. Kuwait vil ikke eftergive gælden.","hvis":{"findes":"KWT","ideologi":"auto"},"vigtig":2,"nyhed":"Irak har invaderet Kuwait. FN kræver tilbagetrækning.",
+  "valg": [
+   {"t":"Tag Kuwait","effekt":[{"annekter":"KWT"},{"flag":"kuwait"},{"verdensmening":{"v":-45,"t":"Tog Kuwait"}},{"spænding":10}],"hist":true},
+   {"t":"Forhandl om gælden","effekt":[{"kasse":0.01},{"stab":-5}],"ai":0.3}
+  ]},
+ {"id":"ørkenstorm","dato":"1991-01-17","hvem":"USA","titel":"Operation Ørkenstorm","tekst":"35 lande står klar i Saudi-Arabien. Fristen er udløbet.","hvis":{"for":{"land":"IRQ","hvis":{"flag":"kuwait"}},"findesIkke":"KWT"},"vigtig":2,"nyhed":"En koalition ledet af USA har befriet Kuwait.",
+  "valg": [
+   {"t":"Befri Kuwait","effekt":[{"for":{"land":"IRQ","effekt":[{"frigiv":{"land":"KWT","div":1}},{"stab":-15},{"udstyr":{"kampvogn":-900,"kanon":-500}},{"bnp":-0.25},{"ånd":{"id":"irsank","navn":"FN’s sanktioner","effekt":{"vækst":-2.5,"levevilkår":-6},"dage":4400}}]}},{"kasse":-0.005},{"stab":6},{"krigs":5},{"verdensmening":{"v":10,"t":"Befriede Kuwait"}},{"rel":{"land":["KWT","SAU"],"v":60,"t":"Golfkrigen","h":9000}},{"rel":{"land":"IRQ","v":-70,"t":"Golfkrigen","h":9000}}],"hist":true},
+   {"t":"Fortsæt med sanktioner","effekt":[{"sanktion":"IRQ"},{"stab":-4},{"rel":{"land":"SAU","v":-25,"t":"Tøvede"}}],"ai":0.2}
+  ]},
+ {"id":"jugo91","dato":"1991-06-25","hvem":"YUG","titel":"Jugoslavien revner","tekst":"Slovenien og Kroatien har erklæret sig selvstændige. Hæren er styret fra Beograd.","hvis":{"ejer":"HRV_ZAGREB"},"vigtig":2,"nyhed":"Slovenien og Kroatien har erklæret sig selvstændige. Der er krig i Jugoslavien.",
+  "valg": [
+   {"t":"Krigene begynder","effekt":[{"frigiv":[{"land":"SVN","fra":null,"reg":["SVN_LJUBLJANA"]},{"land":"HRV","fra":null,"reg":["HRV_ZAGREB","HRV_SPLIT","HRV_ISTRIEN"],"div":5}]},{"stab":-20},{"bnp":-0.2},{"ånd":{"id":"jugokrig","navn":"De jugoslaviske krige","effekt":{"vækst":-4,"stab":-10},"dage":1600}},{"begivenhed":{"id":"bosnien","dage":285}},{"verdensmening":{"v":-20,"t":"Krigene i Jugoslavien"}}],"hist":true},
+   {"t":"Forhandl en løs føderation","effekt":[{"stab":-8},{"ånd":{"id":"føderation","navn":"Den løse føderation","effekt":{"vækst":-0.5,"stab":4},"dage":3000}}],"ai":0.2}
+  ]},
+ {"id":"sovjetslut","dato":"1991-12-26","hvem":"SUN","titel":"Det røde flag tages ned","tekst":"Augustkuppet slog fejl. Republikkerne går en efter en. Klokken 19.32 bliver flaget over Kreml skiftet ud.","hvis":{"flag":"glasnost"},"vigtig":3,"nyhed":"Sovjetunionen findes ikke mere. 15 lande tager dens plads. Den kolde krig er slut.",
+  "valg": [
+   {"t":"Opløs unionen","effekt":[{"frigiv":["UKR","BLR","MDA","GEO","ARM","AZE","KAZ","UZB","TKM","KGZ","TJK","EST","LVA","LTU"]},{"opløsBlok":"Warszawapagten"},{"navn":"Rusland"},{"styre":{"id":"demo","leder":"Boris Jeltsin","form":"Forbundsrepublik"}},{"flag":"rusland"},{"vflag":"sovjetslut"},{"fjernÅnd":["glasnost","femaar"]},{"bnp":-0.1},{"ånd":{"id":"chok","navn":"Chokterapi","effekt":{"vækst":-6,"stab":-8,"levevilkår":-6},"dage":2500}},{"spænding":-25},{"atom":-300},{"alle":{"hvis":{"land":["UKR","BLR","MDA","GEO","ARM","AZE","KAZ","UZB","TKM","KGZ","TJK","EST","LVA","LTU"]},"effekt":[{"ånd":{"id":"overgang","navn":"Fra plan til marked","effekt":{"vækst":-3.5},"dage":2300}}]}}],"hist":true},
+   {"t":"Hold sammen på unionen med en ny traktat","effekt":[{"stab":-15},{"frigiv":["EST","LVA","LTU","GEO","ARM","MDA"]},{"styre":{"id":"auto","leder":"Mikhail Gorbatjov","form":"Union af suveræne stater"}},{"ånd":{"id":"nyunion","navn":"Den nye union","effekt":{"vækst":-1,"stab":-6},"dage":2500}},{"spænding":-10}],"ai":0.25}
+  ]},
+ {"id":"etiopien74","dato":"1974-09-12","hvem":"ETH","titel":"Kejseren afsættes","tekst":"Haile Selassie køres væk i en folkevogn. Officerer i Derg tager magten.","nyhed":"Kejser Haile Selassie er afsat i Etiopien.",
+  "valg": [
+   {"t":"Derg styrer landet","effekt":[{"styre":{"id":"komm","leder":"Mengistu Haile Mariam"}},{"stab":-12},{"ånd":{"id":"derg","navn":"Borgerkrig og tørke","effekt":{"vækst":-1.5,"stab":-6},"dage":6000}},{"rel":{"land":"SUN","v":40,"t":"Derg"}}],"hist":true},
+   {"t":"Et konstitutionelt monarki","effekt":[{"styre":{"id":"demo","leder":"Endelkachew Makonnen"}},{"stab":-4}],"ai":0.3}
+  ]},
+ {"id":"spanien75","dato":"1975-11-20","hvem":"ESP","titel":"Franco er død","tekst":"Kong Juan Carlos arver al magt og vil give den fra sig.","hvis":{"ideologi":["fasc","auto"]},"vigtig":1,"nyhed":"Franco er død. Spanien går mod demokrati.",
+  "valg": [
+   {"t":"Frie valg","effekt":[{"styre":{"id":"demo","leder":"Adolfo Suárez","form":"Konstitutionelt monarki"}},{"stab":8},{"verdensmening":{"v":20,"t":"Demokrati"}},{"ånd":{"id":"overgangen","navn":"Overgangen","effekt":{"vækst":0.5},"dage":5000}}],"hist":true},
+   {"t":"Styret fortsætter","effekt":[{"stab":-15}],"ai":0.1}
+  ]},
+ {"id":"nixongate","dato":"1974-08-08","hvem":"USA","titel":"Watergate","tekst":"Båndene er spillet. Præsident Nixon kan ikke vinde en rigsret.","hvis":{"hist":true,"ideologi":"demo"},"nyhed":"Præsident Nixon er gået af efter Watergate.",
+  "valg": [
+   {"t":"Præsidenten går af","effekt":[{"stab":-7},{"leder":"Gerald Ford"},{"pk":-30}],"hist":true}
+  ]},
+ {"id":"nordsøolie","dato":"1972-07-05","hvem":["DNK","NOR","GBR"],"titel":"Olie i Nordsøen","tekst":"De første felter giver olie. Hvem skal tjene på den?",
+  "valg": [
+   {"t":"Staten skal have en stor del","effekt":[{"ånd":{"id":"nordsø","navn":"Nordsøolien","effekt":{"vækst":0.4,"skat":0.01,"levevilkår":3},"dage":14000}},{"stab":3}],"hist":true},
+   {"t":"Lad selskaberne bore frit","effekt":[{"ånd":{"id":"nordsø","navn":"Nordsøolien","effekt":{"vækst":0.55},"dage":12000}},{"pk":15}]}
+  ]}
+]

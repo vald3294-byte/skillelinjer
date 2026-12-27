@@ -1,1 +1,212 @@
-[]
+[
+ {"id":"maastricht","dato":"1992-02-07","hvem":["FRA","DEU","GBR","ITA","ESP","PRT","NLD","BEL","LUX","DNK","IRL","GRC"],"titel":"Maastricht","tekst":"EF skal blive til en union med fælles mønt, fælles udenrigspolitik og åbne grænser.","hvis":{"ideologi":"demo"},"enGang":true,
+  "valg": [
+   {"t":"Skriv under på det hele","effekt":[{"ånd":{"id":"eu","navn":"Den Europæiske Union","effekt":{"vækst":0.3}}},{"rel":{"land":["FRA","DEU","GBR","ITA","ESP","PRT","NLD","BEL","LUX","DNK","IRL","GRC"],"v":10,"t":"EU","h":9000}},{"flag":"eu"},{"stab":-1}],"hist":true},
+   {"t":"Med på markedet, men ikke på mønten","effekt":[{"ånd":{"id":"eu","navn":"EU med forbehold","effekt":{"vækst":0.22,"stab":2}}},{"flag":"eu"}]}
+  ]},
+ {"id":"dk_nej","dato":"1992-06-02","hvem":"DNK","titel":"Et lille flertal","tekst":"50,7 procent har stemt nej til Maastricht. Hele Europa ringer til København.","hvis":{"ideologi":"demo"},"vigtig":1,"nyhed":"Danmark har stemt nej til Maastricht-traktaten.",
+  "valg": [
+   {"t":"Forhandl fire forbehold","effekt":[{"stab":4},{"flag":"forbehold"},{"ånd":{"id":"eu","navn":"EU med fire forbehold","effekt":{"vækst":0.24,"stab":2}}},{"pk":20}],"hist":true},
+   {"t":"Respektér nejet helt","effekt":[{"stab":2},{"fjernÅnd":"eu"},{"rel":{"land":["FRA","DEU","GBR","ITA","ESP","PRT","NLD","BEL","LUX","DNK","IRL","GRC"],"v":-12,"t":"Stemte nej"}},{"bnp":-0.01}]}
+  ]},
+ {"id":"bosnien","hvem":"YUG","titel":"Bosnien","tekst":"Folk i Bosnien-Hercegovina har stemt for selvstændighed. Serbiske styrker belejrer Sarajevo. Omkring 100.000 mennesker mister livet i krigen.","kunKæde":true,"vigtig":2,"nyhed":"Krigen har nået Bosnien. Sarajevo er belejret.",
+  "valg": [
+   {"t":"Bosnien løsriver sig","effekt":[{"frigiv":[{"land":"BIH","fra":null,"reg":["BIH_SARAJEVO"],"div":3},{"land":"MKD","fra":null,"reg":["MKD_SKOPJE"]}]},{"navn":"Forbundsrepublikken Jugoslavien"},{"stab":-8},{"verdensmening":{"v":-25,"t":"Krigen i Bosnien","h":4000}},{"for":{"land":"BIH","effekt":[{"befolkning":-0.03},{"bnp":-0.4},{"ånd":{"id":"bihkrig","navn":"Krigen i Bosnien","effekt":{"vækst":-4,"stab":-15},"dage":1300}}]}}],"hist":true}
+  ]},
+ {"id":"tjekskil","dato":"1993-01-01","hvem":"CSK","titel":"Fløjlsskilsmissen","tekst":"Tjekker og slovakker har forhandlet sig frem til at gå hver til sit. Uden et eneste skud.","hvis":{"ejer":"SVK_BRATISLAVA","ideologi":"demo"},"vigtig":1,"nyhed":"Tjekkoslovakiet er delt i to lande uden vold.",
+  "valg": [
+   {"t":"Del landet i fred","effekt":[{"frigiv":{"land":"SVK","fra":null,"reg":["SVK_BRATISLAVA","SVK_KOSICE"]}},{"navn":"Tjekkiet"},{"for":{"land":"SVK","effekt":[{"rel":{"land":"CSK","v":50,"t":"Fredelig deling","h":9000}}]}},{"stab":4}],"hist":true},
+   {"t":"Bliv sammen","effekt":[{"stab":-8},{"pk":-20}],"ai":0.3}
+  ]},
+ {"id":"oslo","dato":"1993-09-13","hvem":"ISR","titel":"Oslo-aftalen","tekst":"Yitzhak Rabin og Yasser Arafat giver hinanden hånden på plænen ved Det Hvide Hus.","nyhed":"Israel og PLO har underskrevet Oslo-aftalen.",
+  "valg": [
+   {"t":"Giv palæstinenserne selvstyre","effekt":[{"rel":{"land":["EGY","JOR","USA"],"v":20,"t":"Oslo-aftalen"}},{"stab":-4},{"verdensmening":{"v":12,"t":"Oslo-aftalen"}},{"flag":"oslo"}],"hist":true},
+   {"t":"Afvis aftalen","effekt":[{"stab":2},{"verdensmening":{"v":-10,"t":"Afviste Oslo"}}],"ai":0.2}
+  ]},
+ {"id":"moskva93","dato":"1993-10-04","hvem":"SUN","titel":"Skud mod parlamentet","tekst":"Præsident Jeltsin har opløst parlamentet. De folkevalgte har barrikaderet sig i Det Hvide Hus i Moskva.","hvis":{"flag":"rusland","ideologi":"demo"},"nyhed":"Kampvogne har beskudt parlamentet i Moskva.",
+  "valg": [
+   {"t":"Lad kampvognene skyde","effekt":[{"stab":-6},{"støtte":{"auto":6}},{"pk":50}],"hist":true},
+   {"t":"Udskriv valg til både præsident og parlament","effekt":[{"stab":-3},{"støtte":{"demo_v":6,"demo_h":4}},{"flag":"valg93"}],"ai":0.4}
+  ]},
+ {"id":"rwanda","dato":"1994-04-07","hvem":"RWA","titel":"Folkedrabet i Rwanda","tekst":"På 100 dage bliver omkring 800.000 mennesker myrdet, de fleste tutsier. FN’s styrkechef Dallaire har bedt om forstærkninger og fået nej.","vigtig":2,"nyhed":"Folkedrab i Rwanda. Omkring 800.000 mennesker bliver myrdet på 100 dage, mens verden ser til.",
+  "valg": [
+   {"t":"Verden kom for sent","effekt":[{"befolkning":-0.11},{"bnp":-0.5},{"stab":-20},{"begivenhed":{"id":"rwanda_slut","dage":100}},{"alle":{"hvis":{"stormagt":true},"effekt":[{"verdensmening":{"v":-3,"t":"Lod folkedrabet i Rwanda ske"}}]}}],"hist":true}
+  ]},
+ {"id":"rwanda_slut","hvem":"RWA","titel":"Efter mørket","tekst":"Rwandas Patriotiske Front har taget Kigali og stoppet drabene. Et ødelagt land skal leve med det, der er sket.","kunKæde":true,
+  "valg": [
+   {"t":"Landsbydomstole og genopbygning","effekt":[{"styre":{"id":"auto","leder":"Paul Kagame"}},{"stab":20},{"ånd":{"id":"genopb","navn":"Genopbygningen af Rwanda","effekt":{"vækst":4,"stab":6},"dage":6000}}],"hist":true}
+  ]},
+ {"id":"mandela","dato":"1994-04-27","hvem":"ZAF","titel":"Regnbuenationen","tekst":"Køerne er kilometerlange. For første gang må alle sydafrikanere stemme.","vigtig":2,"nyhed":"Nelson Mandela er valgt til præsident i Sydafrika. Apartheid er forbi.",
+  "valg": [
+   {"t":"Nelson Mandela bliver præsident","effekt":[{"styre":{"id":"demo","leder":"Nelson Mandela"}},{"lov":{"frihed":"frie"}},{"stab":18},{"verdensmening":{"v":35,"t":"Afskaffede apartheid","h":7000}},{"fjernÅnd":"apartheid"}],"hist":true},
+   {"t":"Udsæt valget","effekt":[{"stab":-25},{"verdensmening":{"v":-25,"t":"Udsatte frie valg"}}],"ai":0.02}
+  ]},
+ {"id":"tjetjenien","dato":"1994-12-11","hvem":"SUN","titel":"Tjetjenien","tekst":"Republikken i Kaukasus har erklæret sig selvstændig. Forsvarsministeren lover at tage Groznyj på to timer.","hvis":{"flag":"rusland"},"nyhed":"Russiske tropper er rykket ind i Tjetjenien.",
+  "valg": [
+   {"t":"Send hæren","effekt":[{"stab":-8},{"kasse":-0.03},{"skade":{"reg":["RUS_CHECHNYA"],"n":0.7}},{"befolkning":{"andel":-0.05,"reg":["RUS_CHECHNYA"]}},{"verdensmening":{"ide":"demo","v":-12,"t":"Tjetjenien"}},{"ånd":{"id":"tjet","navn":"Krigen i Tjetjenien","effekt":{"stab":-5,"vækst":-0.5},"dage":620}}],"hist":true},
+   {"t":"Forhandl om udvidet selvstyre","effekt":[{"stab":-3},{"verdensmening":{"ide":"demo","v":8,"t":"Forhandlede"}}],"ai":0.3}
+  ]},
+ {"id":"peso","dato":"1994-12-20","hvem":"MEX","titel":"Pesoen falder","tekst":"Valutaen har tabt halvdelen af sin værdi på få dage.",
+  "valg": [
+   {"t":"Lån 50 milliarder af USA og IMF","effekt":[{"kasse":0.03},{"bnp":-0.06},{"stab":-8},{"rel":{"land":"USA","v":10,"t":"Hjalp med pesoen"}}],"hist":true},
+   {"t":"Stop betalingerne","effekt":[{"bnp":-0.09},{"stab":-4},{"kasse":0.05},{"rel":{"land":"USA","v":-20,"t":"Betalte ikke"}}],"ai":0.3}
+  ]},
+ {"id":"srebrenica","dato":"1995-07-11","hvem":"YUG","titel":"Srebrenica","tekst":"Bosnisk-serbiske styrker under Ratko Mladić har taget den by, FN havde lovet at beskytte. Over 8.000 bosniske mænd og drenge bliver myrdet. FN’s domstol dømmer det senere som folkedrab.","hvis":{"for":{"land":"BIH","hvis":{"krig":false}}},"vigtig":2,"nyhed":"Folkedrab i Srebrenica. Over 8.000 mænd og drenge er myrdet.",
+  "valg": [
+   {"t":"De skyldige vil blive dømt","effekt":[{"verdensmening":{"v":-30,"t":"Folkedrabet i Srebrenica","h":12000}},{"stab":-4},{"begivenhed":{"id":"dayton","land":"USA","dage":130}}],"hist":true}
+  ]},
+ {"id":"dayton","hvem":"USA","titel":"Dayton","tekst":"Tre præsidenter er samlet på en flybase i Ohio og må ikke rejse, før der er fred i Bosnien.","kunKæde":true,"nyhed":"Krigen i Bosnien er slut med Dayton-aftalen.",
+  "valg": [
+   {"t":"Pres en fred igennem","effekt":[{"for":{"land":"BIH","effekt":[{"fjernÅnd":"bihkrig"},{"stab":12},{"kasse":0.1},{"ånd":{"id":"daytonfred","navn":"Freden fra Dayton","effekt":{"vækst":4},"dage":3000}}]}},{"verdensmening":{"v":8,"t":"Freden i Dayton"}},{"pk":20}],"hist":true},
+   {"t":"Overlad det til Europa","effekt":[{"pk":10},{"stab":1},{"verdensmening":{"v":-6,"t":"Vendte ryggen til Bosnien"}}],"ai":0.1}
+  ]},
+ {"id":"hongkong","dato":"1997-07-01","hvem":"GBR","titel":"Hongkong","tekst":"Efter 156 år udløber lejemålet. Prins Charles og guvernøren sejler væk i regnvejr.","hvis":{"ejer":"HKG_HONG_KONG:GBR","findes":"PRC"},"nyhed":"Hongkong er igen en del af Kina.",
+  "valg": [
+   {"t":"Giv byen tilbage","effekt":[{"giv":{"til":"PRC","reg":["HKG_HONG_KONG"]}},{"rel":{"land":"PRC","v":25,"t":"Hongkong"}},{"stab":-1}],"hist":true},
+   {"t":"Kræv en folkeafstemning først","effekt":[{"rel":{"land":"PRC","v":-45,"t":"Ville beholde Hongkong"}},{"spænding":8}],"ai":0.02}
+  ]},
+ {"id":"asienkrise","dato":"1997-07-02","hvem":["THA","IDN","KOR","MYS","PHL"],"titel":"Den asiatiske finanskrise","tekst":"Investorerne trækker pengene hjem på få uger. Banker lukker.","hvis":{"devOver":1},"nyhed":"En finanskrise river Asiens økonomier ned.",
+  "valg": [
+   {"t":"Tag imod lån og krav fra IMF","effekt":[{"bnp":-0.07},{"kasse":0.04},{"stab":-9},{"ånd":{"id":"imf","navn":"Reformer efter krisen","effekt":{"vækst":0.8},"dage":3000}}],"hist":true},
+   {"t":"Luk for pengestrømmen","effekt":[{"bnp":-0.05},{"stab":-4},{"ånd":{"id":"kapital","navn":"Kontrol med kapital","effekt":{"vækst":0.3},"dage":2500}}],"ai":0.5}
+  ]},
+ {"id":"kyoto","dato":"1997-12-11","hvem":"JPN","titel":"Kyoto","tekst":"For første gang vil rige lande love at udlede mindre CO₂.","nyhed":"Kyotoaftalen om klimaet er vedtaget.",
+  "valg": [
+   {"t":"Vedtag protokollen","effekt":[{"klima":-0.02},{"verdensmening":{"v":10,"t":"Kyoto"}},{"vflag":"kyoto"}],"hist":true},
+   {"t":"Kun hensigter","effekt":[{"pk":15}],"ai":0.2}
+  ]},
+ {"id":"belfast","dato":"1998-04-10","hvem":"GBR","titel":"Langfredagsaftalen","tekst":"Efter 30 år og 3.500 døde sidder begge sider i Nordirland ved samme bord.","hvis":{"ideologi":"demo"},"nyhed":"Der er fred i Nordirland efter 30 år.",
+  "valg": [
+   {"t":"Del magten i Belfast","effekt":[{"stab":5},{"rel":{"land":"IRL","v":40,"t":"Langfredagsaftalen","h":9000}},{"verdensmening":{"v":5,"t":"Fred i Nordirland"}}],"hist":true},
+   {"t":"Fortsæt som hidtil","effekt":[{"stab":-5}],"ai":0.05}
+  ]},
+ {"id":"indpakbombe","dato":"1998-05-11","hvem":"IND","titel":"Pokhran","tekst":"Fem prøvesprængninger i Rajasthans ørken. Pakistan svarer inden for to uger.","hvis":{"findes":"PAK"},"nyhed":"Indien og Pakistan er blevet atommagter.",
+  "valg": [
+   {"t":"Bliv atommagt","effekt":[{"tek":["fysik","reaktor","bombe"]},{"atom":20},{"stab":6},{"verdensmening":{"v":-10,"t":"Atomprøver"}},{"for":{"land":"PAK","effekt":[{"tek":["fysik","reaktor","bombe"]},{"atom":15},{"stab":5}]}},{"spænding":4}],"hist":true},
+   {"t":"Nøjes med fredelig atomkraft","effekt":[{"verdensmening":{"v":12,"t":"Afstod fra atomvåben"}},{"pk":15}],"ai":0.1}
+  ]},
+ {"id":"rubel","dato":"1998-08-17","hvem":"SUN","titel":"Rublen kollapser","tekst":"Staten kan ikke betale sin gæld. Folks opsparing forsvinder for anden gang på ti år.","hvis":{"flag":"rusland"},
+  "valg": [
+   {"t":"Stop betalingerne","effekt":[{"bnp":-0.06},{"stab":-9},{"støtte":{"auto":8}}],"hist":true},
+   {"t":"Bed om nye lån","effekt":[{"kasse":0.04},{"bnp":-0.04},{"stab":-6}],"ai":0.3}
+  ]},
+ {"id":"kosovo","dato":"1999-03-24","hvem":"USA","titel":"Kosovo","tekst":"Hundredtusinder af kosovoalbanere er fordrevet af serbiske styrker. Rusland vil bruge sit veto i FN.","hvis":{"findes":"YUG","ideologi":"demo","ejer":"KOS_PRISTINA:YUG"},"vigtig":1,"nyhed":"NATO bomber Jugoslavien på grund af Kosovo.",
+  "valg": [
+   {"t":"Bomb uden FN-mandat","effekt":[{"for":{"land":"YUG","effekt":[{"stab":-14},{"bnp":-0.15},{"ånd":{"id":"fnkos","navn":"Tabet af Kosovo","effekt":{"stab":-4},"dage":3000}},{"begivenhed":{"id":"milosevic","dage":560}}]}},{"rel":{"land":["SUN","PRC"],"v":-20,"t":"Bombede uden FN"}},{"verdensmening":{"ide":"demo","v":6,"t":"Kosovo"}},{"spænding":4}],"hist":true},
+   {"t":"Vent på FN","effekt":[{"stab":-2},{"pk":-10},{"rel":{"land":"SUN","v":10,"t":"Respekterede vetoet"}}],"ai":0.3}
+  ]},
+ {"id":"milosevic","hvem":"YUG","titel":"Bulldozerrevolutionen","tekst":"Minearbejdere kører mod parlamentet i Beograd. Valget var stjålet, siger de.","kunKæde":true,"nyhed":"Slobodan Milošević er væltet i Beograd.",
+  "valg": [
+   {"t":"Milošević giver op","effekt":[{"styre":{"id":"demo","leder":"Vojislav Koštunica"}},{"stab":10},{"ånd":{"id":"nystart","navn":"Ny begyndelse","effekt":{"vækst":2.5},"dage":2800}},{"navn":"Serbien og Montenegro"}],"hist":true},
+   {"t":"Kald hæren ind","effekt":[{"stab":-20}],"ai":0.05}
+  ]},
+ {"id":"euro","dato":"1999-01-01","hvem":["FRA","DEU","ITA","ESP","PRT","NLD","BEL","LUX","IRL","AUT","FIN"],"titel":"Euroen","tekst":"Marken, francen og liren forsvinder. En fælles rente skal passe til dem alle.","hvis":{"ideologi":"demo"},
+  "valg": [
+   {"t":"Indfør euroen","effekt":[{"ånd":{"id":"euro","navn":"Euroen","effekt":{"vækst":0.15,"stab":-1}}},{"flag":"euro"}],"hist":true},
+   {"t":"Behold vores mønt","effekt":[{"stab":2},{"pk":10}],"ai":0.1}
+  ]},
+ {"id":"putin","dato":"1999-12-31","hvem":"SUN","titel":"Nytårsaften i Kreml","tekst":"“Jeg går. Jeg går før tiden.” Boris Jeltsin giver magten til en ukendt mand fra efterretningstjenesten.","hvis":{"flag":"rusland"},"vigtig":2,"nyhed":"Boris Jeltsin træder tilbage. Vladimir Putin overtager magten i Rusland.",
+  "valg": [
+   {"t":"Vladimir Putin overtager","effekt":[{"leder":"Vladimir Putin"},{"stab":14},{"støtte":{"auto":12}},{"fjernÅnd":"chok"},{"ånd":{"id":"oliegas","navn":"Olie, gas og orden","effekt":{"vækst":3.4,"stab":6},"dage":3100}},{"begivenhed":{"id":"putin2","dage":1400}}],"hist":true},
+   {"t":"Frit valg uden udpeget arving","effekt":[{"styre":{"id":"demo","leder":"Grigorij Javlinskij"}},{"stab":-4},{"fjernÅnd":"chok"},{"ånd":{"id":"rusdemo","navn":"Retsstaten","effekt":{"vækst":2.6},"dage":3100}},{"verdensmening":{"ide":"demo","v":25,"t":"Frie valg"}}],"ai":0.35}
+  ]},
+ {"id":"putin2","hvem":"SUN","titel":"Magtens lodrette linje","tekst":"Tv-stationer, oliemagnater og guvernører bliver bragt under kontrol fra Kreml.","kunKæde":true,
+  "valg": [
+   {"t":"Saml magten i Kreml","effekt":[{"styre":{"id":"auto","leder":"Vladimir Putin","form":"Styret demokrati"}},{"stab":8},{"verdensmening":{"ide":"demo","v":-10,"t":"Mindre frihed"}}],"hist":true},
+   {"t":"Behold fri presse og frie valg","effekt":[{"stab":-3},{"støtte":{"demo_v":8}},{"verdensmening":{"ide":"demo","v":15,"t":"Holdt fast i demokratiet"}}],"ai":0.2}
+  ]},
+ {"id":"dotcom","dato":"2000-03-10","hvem":["USA","GBR","DEU","FRA","JPN","SWE","DNK","CAN","ITA"],"titel":"IT-boblen brister","tekst":"Firmaer uden kunder var milliarder værd i går. I dag er kontorstolene til salg.","hvis":{"devOver":6},
+  "valg": [
+   {"t":"Lad dem gå konkurs","effekt":[{"bnp":-0.008},{"stab":-1},{"forsk":{"gren":"elektronik","dage":20}}],"hist":true},
+   {"t":"Sænk renten og hold gang i det","effekt":[{"kasse":-0.01},{"ånd":{"id":"billige","navn":"Billige penge","effekt":{"vækst":0.25},"dage":2300}},{"flag":"boble"}]}
+  ]},
+ {"id":"terror911","dato":"2001-09-11","hvem":"USA","titel":"11. september","tekst":"19 terrorister fra al-Qaeda har fløjet fly ind i World Trade Center og Pentagon. Næsten 3.000 mennesker er døde.","hvis":{"findes":"AFG"},"vigtig":3,"nyhed":"Terrorangreb i New York og Washington. Næsten 3.000 mennesker er døde.",
+  "valg": [
+   {"t":"Vælt Taleban i Afghanistan","effekt":[{"krigs":35},{"stab":12},{"flag":"911"},{"for":{"land":"AFG","effekt":[{"styre":{"id":"demo","leder":"Hamid Karzai","form":"Islamisk republik"}},{"stab":-15},{"ånd":{"id":"afgkrig","navn":"Oprør fra Taleban","effekt":{"stab":-14,"vækst":2},"dage":7200}}]}},{"marionet":"AFG"},{"ånd":{"id":"krigterror","navn":"Krigen mod terror","effekt":{"spion":0.2,"vækst":-0.1},"dage":7200}},{"verdensmening":{"v":10,"t":"Medfølelse efter 11. september"}},{"kasse":-0.01}],"hist":true},
+   {"t":"Jag bagmændene med politi og agenter","effekt":[{"stab":-4},{"krigs":5},{"ånd":{"id":"jagt","navn":"Jagten på al-Qaeda","effekt":{"spion":0.35},"dage":4000}},{"verdensmening":{"v":15,"t":"Mådehold efter 11. september"}}],"ai":0.2}
+  ]},
+ {"id":"dk_afg","dato":"2002-01-11","hvem":"DNK","titel":"Til Afghanistan","tekst":"USA beder sine allierede om hjælp. Danske soldater kan blive sendt i kamp for første gang i generationer.","hvis":{"flag":"nato"},
+  "valg": [
+   {"t":"Send soldater","effekt":[{"rel":{"land":["USA","GBR"],"v":25,"t":"Kæmpede sammen"}},{"kasse":-0.003},{"stab":-2},{"ånd":{"id":"veteraner","navn":"Kamperfaring fra Helmand","effekt":{"org":0.06},"dage":6000}}],"hist":true},
+   {"t":"Kun nødhjælp","effekt":[{"rel":{"land":"USA","v":-8,"t":"Sendte ikke soldater"}},{"stab":2},{"verdensmening":{"v":4,"t":"Nødhjælp"}}]}
+  ]},
+ {"id":"kinawto","dato":"2001-12-11","hvem":"PRC","titel":"Verdens fabrik","tekst":"Efter 15 års forhandling er Kina med i WTO.","hvis":{"tek":"container"},"vigtig":1,"nyhed":"Kina er blevet medlem af Verdenshandelsorganisationen.",
+  "valg": [
+   {"t":"Åbn for verdens kunder","effekt":[{"ånd":{"id":"wto","navn":"Verdens fabrik","effekt":{"vækst":2.2},"dage":4400}},{"fab":{"civ":12}},{"alle":{"hvis":{"devOver":12,"stormagt":true},"effekt":[{"ånd":{"id":"billig","navn":"Billige varer fra Kina","effekt":{"vækst":0.1,"levevilkår":2},"dage":4000}}]}}],"hist":true},
+   {"t":"Åbn langsomt","effekt":[{"ånd":{"id":"wto2","navn":"Langsom åbning","effekt":{"vækst":1.1},"dage":4400}},{"stab":3}],"ai":0.1}
+  ]},
+ {"id":"irak03","dato":"2003-03-20","hvem":"USA","titel":"Irak","tekst":"Regeringen siger, at Saddam Hussein har masseødelæggelsesvåben. FN’s inspektører har ikke fundet nogen. Millioner demonstrerer over hele verden.","hvis":{"findes":"IRQ","ideologi":"demo","flag":"911"},"vigtig":2,"nyhed":"USA og Storbritannien har invaderet Irak. Der bliver ikke fundet masseødelæggelsesvåben.",
+  "valg": [
+   {"t":"Invadér Irak","effekt":[{"for":{"land":"IRQ","effekt":[{"styre":{"id":"demo","leder":"Iyad Allawi"}},{"stab":-25},{"bnp":-0.25},{"fjernÅnd":"irsank"},{"befolkning":-0.01},{"ånd":{"id":"irakkrig","navn":"Oprør og sekterisk vold","effekt":{"stab":-16,"vækst":2},"dage":3000}},{"flag":"faldet"}]}},{"marionet":"IRQ"},{"verdensmening":{"v":-18,"t":"Krigen i Irak"}},{"kasse":-0.03},{"stab":-7},{"ånd":{"id":"irak","navn":"Krigen i Irak","effekt":{"stab":-6,"vækst":-0.15},"dage":3100}}],"hist":true},
+   {"t":"Lad inspektørerne arbejde","effekt":[{"verdensmening":{"v":10,"t":"Fulgte FN"}},{"stab":1},{"pk":-15}],"ai":0.4}
+  ]},
+ {"id":"darfur","dato":"2003-04-25","hvem":"SDN","titel":"Darfur","tekst":"Oprørere har angrebet en flyveplads. Militser på heste brænder landsbyer af. Op mod 300.000 mennesker dør, og Den Internationale Straffedomstol anklager senere landets præsident for folkedrab.","nyhed":"Militser begår massedrab på civile i Darfur i Sudan.",
+  "valg": [
+   {"t":"Verden kræver, at det stopper","effekt":[{"stab":-12},{"befolkning":-0.007},{"verdensmening":{"v":-30,"t":"Forbrydelserne i Darfur","h":7000}},{"ånd":{"id":"darfur","navn":"Sanktioner og krig","effekt":{"vækst":-1,"stab":-6},"dage":3500}}],"hist":true}
+  ]},
+ {"id":"euudvid","dato":"2004-05-01","hvem":["POL","CSK","SVK","HUN","EST","LVA","LTU","SVN","CYP","MLT"],"titel":"Ind i Europa","tekst":"Femten år efter murens fald er vejen åben.","hvis":{"ideologi":["demo"],"fri":true},
+  "valg": [
+   {"t":"Bliv medlem af EU","effekt":[{"ånd":{"id":"eu","navn":"Den Europæiske Union","effekt":{"vækst":1.4,"levevilkår":3}}},{"flag":"eu"},{"stab":4},{"rel":{"land":["FRA","DEU","GBR","ITA","ESP","PRT","NLD","BEL","LUX","DNK","IRL","GRC"],"v":20,"t":"EU","h":9000}},{"styre":"demo"},{"rel":{"land":"SUN","v":-10,"t":"Gik med i EU"}}],"hist":true},
+   {"t":"Gå egne veje","effekt":[{"pk":20},{"stab":1}],"ai":0.05}
+  ]},
+ {"id":"natoøst","dato":"2004-03-29","hvem":"USA","titel":"NATO vokser mod øst","tekst":"Syv lande fra Østersøen til Sortehavet vil med i alliancen. Moskva er vred.","hvis":{"blokleder":true,"ideologi":"demo"},"vigtig":1,"nyhed":"NATO er udvidet med lande fra det tidligere Østeuropa.",
+  "valg": [
+   {"t":"Tag dem ind","effekt":[{"for":{"land":["POL","CSK","HUN","EST","LVA","LTU","SVK","SVN","ROU","BGR","ALB","HRV"],"effekt":[{"hvis":{"ideologi":"demo","fri":true,"iBlok":false},"så":[{"indIBlok":"USA"},{"flag":"nato"}]}]}},{"rel":{"land":"SUN","v":-25,"t":"NATO mod øst","h":7000}},{"spænding":3}],"hist":true},
+   {"t":"Giv dem kun partnerskab","effekt":[{"rel":{"land":"SUN","v":20,"t":"NATO stod stille"}},{"rel":{"land":["POL","EST","LVA","LTU"],"v":-25,"t":"Lukkede døren"}}],"ai":0.2}
+  ]},
+ {"id":"orange","dato":"2004-11-22","hvem":"UKR","titel":"Den orange revolution","tekst":"Valget er fuldt af svindel. Hundredtusinder i orange tørklæder sover i telte i Kyiv.","nyhed":"Folk i Kyiv har fået et stjålet valg gjort om.",
+  "valg": [
+   {"t":"Lad valget gå om","effekt":[{"styre":{"id":"demo","leder":"Viktor Jusjtjenko"}},{"stab":4},{"rel":{"land":["FRA","DEU","GBR","ITA","ESP","PRT","NLD","BEL","LUX","DNK","IRL","GRC"],"v":15,"t":"Den orange revolution"}},{"rel":{"land":"SUN","v":-25,"t":"Den orange revolution"}}],"hist":true},
+   {"t":"Hold fast i resultatet","effekt":[{"stab":-14},{"rel":{"land":"SUN","v":20,"t":"Tæt på Moskva"}},{"styre":{"id":"auto","leder":"Viktor Janukovytj"}}],"ai":0.2}
+  ]},
+ {"id":"tsunami","dato":"2004-12-26","hvem":["IDN","THA","LKA","IND"],"titel":"Bølgen","tekst":"Et af de kraftigste jordskælv, der er målt, har sendt en flodbølge gennem Det Indiske Ocean. Omkring 230.000 mennesker er døde i 14 lande.","vigtig":1,"nyhed":"En tsunami i Det Indiske Ocean har dræbt omkring 230.000 mennesker.",
+  "valg": [
+   {"t":"Tag imod verdens hjælp","effekt":[{"befolkning":-0.0004},{"bnp":-0.01},{"stab":2},{"kasse":0.005}],"hist":true},
+   {"t":"Klar det selv","effekt":[{"befolkning":-0.0005},{"bnp":-0.015},{"stab":-3}],"ai":0.1}
+  ]},
+ {"id":"tegninger","dato":"2005-09-30","hvem":"DNK","titel":"Tegningerne","tekst":"En avis har trykt tolv tegninger af profeten Muhammed. Ambassader brænder, og varer bliver boykottet.","hvis":{"ideologi":"demo"},"nyhed":"Danske tegninger af profeten Muhammed har udløst vrede og boykot.",
+  "valg": [
+   {"t":"Forsvar ytringsfriheden","effekt":[{"stab":2},{"rel":{"land":["SAU","IRN","SYR","LBN","PAK","EGY","IDN"],"v":-20,"t":"Tegningerne"}},{"bnp":-0.002}],"hist":true},
+   {"t":"Forsvar friheden, men mød ambassadørerne","effekt":[{"stab":-1},{"rel":{"land":["SAU","IRN","SYR","LBN","PAK","EGY","IDN"],"v":-7,"t":"Tegningerne"}},{"pk":-10}]}
+  ]},
+ {"id":"nordkorea","dato":"2006-10-09","hvem":"PRK","titel":"Prøven i Punggye-ri","tekst":"Landet sulter, men bomben er klar.","hvis":{"ideologi":"komm"},"vigtig":1,"nyhed":"Nordkorea har prøvesprængt en atombombe.",
+  "valg": [
+   {"t":"Spræng den","effekt":[{"tek":["fysik","reaktor","bombe"]},{"atom":4},{"stab":4},{"verdensmening":{"v":-25,"t":"Atomprøve"}},{"spænding":5},{"ånd":{"id":"nksank","navn":"FN’s sanktioner","effekt":{"vækst":-1.5}}}],"hist":true},
+   {"t":"Byt programmet for mad og olie","effekt":[{"kasse":0.1},{"verdensmening":{"v":15,"t":"Opgav bomben"}},{"stab":-2}],"ai":0.15}
+  ]},
+ {"id":"kosfri","dato":"2008-02-17","hvem":"YUG","titel":"Kosovo","tekst":"Parlamentet i Pristina erklærer sig selvstændigt. Montenegro gik allerede i 2006.","hvis":{"ejer":"KOS_PRISTINA"},"nyhed":"Kosovo har erklæret sig selvstændigt.",
+  "valg": [
+   {"t":"Protestér i FN","effekt":[{"frigiv":[{"land":"KOS","fra":null,"reg":["KOS_PRISTINA"]},{"land":"MNE","fra":null,"reg":["MNE_PODGORICA"]}]},{"navn":"Serbien"},{"stab":-5}],"hist":true},
+   {"t":"Anerkend det mod vej ind i EU","effekt":[{"frigiv":[{"land":"KOS","fra":null,"reg":["KOS_PRISTINA"]},{"land":"MNE","fra":null,"reg":["MNE_PODGORICA"]}]},{"navn":"Serbien"},{"stab":-9},{"ånd":{"id":"euvej","navn":"På vej mod EU","effekt":{"vækst":0.9},"dage":4000}},{"rel":{"land":"SUN","v":-15,"t":"Anerkendte Kosovo"}}],"ai":0.1}
+  ]},
+ {"id":"georgien","dato":"2008-08-08","hvem":"SUN","titel":"Fem dages krig","tekst":"Georgien har angrebet udbryderne i Sydossetien. Vores kampvogne holder på den anden side af tunnellen.","hvis":{"flag":"rusland","findes":"GEO","ideologi":"auto"},"nyhed":"Rusland og Georgien har været i krig i fem dage.",
+  "valg": [
+   {"t":"Send dem igennem","effekt":[{"for":{"land":"GEO","effekt":[{"stab":-12},{"bnp":-0.05},{"ånd":{"id":"tabte","navn":"Tabte områder","effekt":{"stab":-3}}}]}},{"verdensmening":{"ide":"demo","v":-15,"t":"Krigen i Georgien"}},{"rel":{"land":"GEO","v":-60,"t":"Krigen i 2008","h":9000}},{"spænding":5},{"stab":2}],"hist":true},
+   {"t":"Kræv en ny FN-styrke","effekt":[{"stab":-2},{"verdensmening":{"v":8,"t":"Gik til FN"}}],"ai":0.2}
+  ]},
+ {"id":"finanskrise","dato":"2008-09-15","hvem":"alle","titel":"Finanskrisen","tekst":"Lehman Brothers er gået konkurs. Bankerne tør ikke låne til hinanden. Boliger bliver sat til salg, og fabrikker holder stille.","hvis":{"devOver":8,"ikkeLand":["PRC","IND","AUS","QAT","POL"]},"vigtig":2,"nyhed":"Lehman Brothers er gået konkurs. Verden er på vej ind i den værste finanskrise siden 1930’erne.",
+  "valg": [
+   {"t":"Red bankerne","effekt":[{"kasse":-0.05},{"bnp":-0.03},{"stab":-4},{"ånd":{"id":"bankpakke","navn":"Dyre bankpakker","effekt":{"vækst":-0.5},"dage":1300}}],"hist":true},
+   {"t":"Byg veje og skoler med lånte penge","effekt":[{"kasse":-0.08},{"bnp":-0.02},{"fab":{"civ":1}},{"ånd":{"id":"stimulus","navn":"Offentlige investeringer","effekt":{"vækst":-0.2},"dage":1300}}]},
+   {"t":"Spar og vent","effekt":[{"bnp":-0.05},{"stab":-9},{"ånd":{"id":"sparepolitik","navn":"Sparepolitik","effekt":{"vækst":-0.9},"dage":1500}}]}
+  ]},
+ {"id":"obama","dato":"2008-11-04","hvem":"USA","titel":"Yes we can","tekst":"USA har valgt sin første sorte præsident.","hvis":{"hist":true,"ideologi":"demo"},"vigtig":1,"nyhed":"Barack Obama er valgt til præsident i USA.",
+  "valg": [
+   {"t":"En ny generation","effekt":[{"stab":4},{"leder":"Barack Obama"},{"verdensmening":{"ide":"demo","v":8,"t":"Obama"}}],"hist":true}
+  ]},
+ {"id":"cop15","dato":"2009-12-18","hvem":"DNK","titel":"COP15","tekst":"192 lande er samlet i Bella Center. Klokken er tre om natten, og der er stadig ingen aftale.","hvis":{"ideologi":"demo"},"nyhed":"Klimatopmødet i København endte uden en bindende aftale.",
+  "valg": [
+   {"t":"Tag det, vi kan få","effekt":[{"pk":-10},{"klima":-0.01},{"verdensmening":{"v":2,"t":"COP15"}}],"hist":true},
+   {"t":"Pres på for en bindende aftale","effekt":[{"chance":0.3,"held":[{"klima":-0.04},{"verdensmening":{"v":18,"t":"Klimaaftalen i København"}},{"stab":4}],"uheld":[{"verdensmening":{"v":-4,"t":"COP15 brød sammen"}},{"pk":-25}]}]}
+  ]},
+ {"id":"græskgæld","dato":"2010-04-23","hvem":"GRC","titel":"Tomme kasser","tekst":"Underskuddet er fire gange så stort, som Europa fik at vide.","hvis":{"flag":"eu"},"nyhed":"Grækenland kan ikke betale sin gæld. Eurozonen er i krise.",
+  "valg": [
+   {"t":"Tag lånene og skær ned","effekt":[{"bnp":-0.1},{"kasse":0.1},{"stab":-15},{"ånd":{"id":"græsk","navn":"Trojkaens krav","effekt":{"vækst":-2.6,"levevilkår":-6},"dage":2200}}],"hist":true},
+   {"t":"Forlad euroen","effekt":[{"bnp":-0.16},{"stab":-10},{"fjernÅnd":"euro"},{"ånd":{"id":"drakme","navn":"Drakmen er tilbage","effekt":{"vækst":1},"dage":2500}},{"rel":{"land":["FRA","DEU","GBR","ITA","ESP","PRT","NLD","BEL","LUX","DNK","IRL","GRC"],"v":-20,"t":"Forlod euroen"}}],"ai":0.1}
+  ]},
+ {"id":"kongokrig","dato":"1998-08-02","hvem":"COD","titel":"Afrikas verdenskrig","tekst":"Ni landes hære kæmper om et land så stort som Vesteuropa. Millioner dør, de fleste af sult og sygdom.","nyhed":"En krig med ni lande raser i Congo.",
+  "valg": [
+   {"t":"Søg hjælp hos naboerne","effekt":[{"befolkning":-0.03},{"bnp":-0.2},{"stab":-15},{"ånd":{"id":"kongokrig2","navn":"Den Anden Congokrig","effekt":{"vækst":-3,"stab":-10},"dage":1800}}],"hist":true},
+   {"t":"Forhandl om mineralerne","effekt":[{"bnp":-0.1},{"stab":-10},{"befolkning":-0.01}],"ai":0.4}
+  ]}
+]

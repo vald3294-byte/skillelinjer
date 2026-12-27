@@ -44,6 +44,6 @@ export interface Verden {
   R: Region[]; L: Record<string, Land>; D: Division[]; H: Hær[]; F: Flåde[]; W: Eskadre[]; krige: Krig[]; blokke: Blok[]; handler: Handel[];
   rel: Record<string, Relation>; spænding: number; spændLog: { d: number; t: string; v: number }[]; id: number; pris: Record<string, number>;
   flag: Record<string, number>; begivenheder: AktivBegivenhed[]; affyret: Record<string, number>; nyheder: Nyhed[]; stop: string[];
-  atomBrugt: number; klima: number; atomvinter: number; fn: { grundlagt: boolean; sag: any; historik: any[] }; rumFørst: Record<string, { land: string; dag: number }>;
+  atomBrugt: number; klima: number; atomvinter: number; fn: { grundlagt: boolean; sag: any; historik: any[] }; rumFørst: Record<string, { land: string; dag: number }>; planlagt: { id: string; land: string; dag: number }[];
   start: string[]; slut: boolean; fred: FredsForslag | null; tabt: boolean; overlagte: number;
 }

@@ -1,1 +1,209 @@
-[]
+[
+ {"id":"tunesien","dato":"2011-01-14","hvem":"TUN","titel":"Det arabiske forår","tekst":"En gadesælger satte ild til sig selv i protest. Nu er præsidenten flygtet.","vigtig":1,"nyhed":"Tunesiens præsident er væltet. Oprøret breder sig i den arabiske verden.",
+  "valg": [
+   {"t":"Frie valg","effekt":[{"styre":{"id":"demo","leder":"Moncef Marzouki"}},{"stab":4},{"vflag":"arabiskforår"},{"verdensmening":{"ide":"demo","v":15,"t":"Det arabiske forår"}}],"hist":true},
+   {"t":"Hæren tager over","effekt":[{"stab":-10},{"vflag":"arabiskforår"}],"ai":0.2}
+  ]},
+ {"id":"tahrir","dato":"2011-02-11","hvem":"EGY","titel":"Tahrir-pladsen","tekst":"Efter 18 dage er Hosni Mubarak gået. Hæren holder magten, mens landet venter på valg.","hvis":{"vflag":"arabiskforår"},"vigtig":1,"nyhed":"Hosni Mubarak er gået af i Egypten.",
+  "valg": [
+   {"t":"Valg og et usikkert demokrati","effekt":[{"styre":{"id":"demo","leder":"Mohamed Morsi"}},{"stab":-6},{"bnp":-0.02},{"begivenhed":{"id":"sisi","dage":870}}],"hist":true},
+   {"t":"Hæren bliver ved magten","effekt":[{"styre":{"id":"auto","leder":"Mohamed Hussein Tantawi"}},{"stab":-10}],"ai":0.4}
+  ]},
+ {"id":"sisi","hvem":"EGY","titel":"Generalen","tekst":"Millioner demonstrerer mod præsident Morsi. Hæren giver ham 48 timer.","kunKæde":true,"hvis":{"ideologi":"demo"},
+  "valg": [
+   {"t":"El-Sisi tager magten","effekt":[{"styre":{"id":"auto","leder":"Abdel Fattah el-Sisi"}},{"stab":6},{"verdensmening":{"ide":"demo","v":-10,"t":"Kuppet i 2013"}}],"hist":true},
+   {"t":"Find et kompromis og udskriv valg","effekt":[{"stab":-6},{"støtte":{"demo_v":6,"demo_h":6}}],"ai":0.3}
+  ]},
+ {"id":"fukushima","dato":"2011-03-11","hvem":"JPN","titel":"Fukushima","tekst":"Et jordskælv og en tsunami har dræbt omkring 18.000 mennesker. På atomkraftværket smelter tre reaktorer.","hvis":{"tek":"akraft"},"vigtig":2,"nyhed":"Jordskælv, tsunami og nedsmeltning i Fukushima i Japan.",
+  "valg": [
+   {"t":"Sluk alle reaktorer","effekt":[{"bnp":-0.02},{"stab":-3},{"ånd":{"id":"uden","navn":"Uden atomkraft","effekt":{"vækst":-0.2},"dage":3000}},{"skade":{"reg":["JPN_SENDAI"],"n":0.35,"stråling":0.12}}],"hist":true},
+   {"t":"Hold de sikre i gang","effekt":[{"bnp":-0.012},{"stab":-8},{"skade":{"reg":["JPN_SENDAI"],"n":0.35,"stråling":0.12}}]}
+  ]},
+ {"id":"syrien","dato":"2011-03-15","hvem":"SYR","titel":"Skolebørn i Daraa","tekst":"Nogle drenge skrev på en mur, at styret skulle falde. De blev tortureret. Nu er folk på gaden i hele landet.","hvis":{"ideologi":"auto","vflag":"arabiskforår"},"vigtig":2,"nyhed":"Borgerkrig i Syrien. Millioner er på flugt.",
+  "valg": [
+   {"t":"Skyd på demonstranterne","effekt":[{"stab":-20},{"bnp":-0.45},{"befolkning":-0.12},{"verdensmening":{"v":-35,"t":"Borgerkrigen i Syrien","h":4800}},{"ånd":{"id":"syrkrig","navn":"Borgerkrigen i Syrien","effekt":{"vækst":-2,"stab":-15,"mandskabMod":-0.3},"dage":5000}},{"borgerkrig":{"ide":"demo","navn":"Den syriske opposition","leder":"Oppositionens råd","dage":4900,"vinder":"a","andel":0.4}}],"hist":true},
+   {"t":"Løslad drengene, og lov valg","effekt":[{"stab":-5},{"støtte":{"demo_v":12,"demo_h":6}},{"verdensmening":{"v":10,"t":"Undgik krig"}}],"ai":0.15}
+  ]},
+ {"id":"libyen","dato":"2011-03-19","hvem":"FRA","titel":"Benghazi","tekst":"Muammar Gaddafis kampvogne er på vej mod oprørernes by. FN har sagt ja til at beskytte civile.","hvis":{"for":{"land":"LBY","hvis":{"ideologi":"auto"}},"vflag":"arabiskforår"},"nyhed":"Vestlige fly har hjulpet med at vælte Gaddafi i Libyen.",
+  "valg": [
+   {"t":"Send fly","effekt":[{"for":{"land":"LBY","effekt":[{"styre":{"id":"demo","leder":"Overgangsrådet"}},{"stab":-28},{"bnp":-0.35},{"ånd":{"id":"libkaos","navn":"Militser og kaos","effekt":{"stab":-12,"vækst":-0.5},"dage":5000}}]}},{"verdensmening":{"ide":"demo","v":5,"t":"Libyen"}},{"rel":{"land":["SUN","PRC"],"v":-12,"t":"Gik for langt i Libyen"}},{"stab":1}],"hist":true},
+   {"t":"Kun sanktioner","effekt":[{"sanktion":"LBY"},{"stab":-1}],"ai":0.3}
+  ]},
+ {"id":"sydsudan","dato":"2011-07-09","hvem":"SDN","titel":"Verdens nyeste land","tekst":"99 procent i syd har stemt for at gå deres egen vej.","hvis":{"ejer":"SSD_YEI"},"nyhed":"Sydsudan er verdens nyeste land.",
+  "valg": [
+   {"t":"Anerkend Sydsudan","effekt":[{"frigiv":{"land":"SSD","fra":null,"reg":["SSD_YEI"]}},{"bnp":-0.05},{"stab":-5},{"verdensmening":{"v":8,"t":"Lod Sydsudan gå"}}],"hist":true},
+   {"t":"Nægt","effekt":[{"stab":-15},{"verdensmening":{"v":-15,"t":"Sydsudan"}}],"ai":0.05}
+  ]},
+ {"id":"snowden","dato":"2013-06-06","hvem":"USA","titel":"Snowden","tekst":"En ung analytiker har fortalt aviserne, at efterretningstjenesten lytter til næsten alt. Også til forbundskanslerens telefon.","hvis":{"tek":"net"},"nyhed":"Edward Snowden har afsløret omfattende overvågning.",
+  "valg": [
+   {"t":"Forsvar programmet","effekt":[{"verdensmening":{"ide":"demo","v":-10,"t":"Aflytning"}},{"stab":-3},{"ånd":{"id":"nsa","navn":"Masseovervågning","effekt":{"spion":0.15,"cyberværn":0.1},"dage":5000}}],"hist":true},
+   {"t":"Sæt grænser ved lov","effekt":[{"stab":2},{"pk":-20},{"verdensmening":{"ide":"demo","v":4,"t":"Begrænsede overvågning"}}],"ai":0.4}
+  ]},
+ {"id":"maidan","dato":"2014-02-22","hvem":"UKR","titel":"Maidan","tekst":"Præsidenten sagde nej til EU og ja til Moskva. Efter tre måneder på pladsen er over hundrede mennesker skudt, og præsidenten er flygtet.","vigtig":2,"nyhed":"Præsidenten er flygtet fra Kyiv efter måneders protester.",
+  "valg": [
+   {"t":"Vælg Europa","effekt":[{"styre":{"id":"demo","leder":"Petro Porosjenko"}},{"stab":-8},{"rel":{"land":["FRA","DEU","ITA","ESP","PRT","NLD","BEL","LUX","DNK","IRL","GRC","SWE","FIN","AUT","POL","CSK","HUN","EST","LVA","LTU","ROU","BGR","SVK","SVN","HRV"],"v":30,"t":"Maidan","h":9000}},{"rel":{"land":"SUN","v":-50,"t":"Maidan","h":9000}},{"flag":"maidan"}],"hist":true},
+   {"t":"Hold balancen mellem øst og vest","effekt":[{"stab":-10},{"rel":{"land":"SUN","v":10,"t":"Balance"}},{"støtte":{"auto":5}}],"ai":0.3}
+  ]},
+ {"id":"krim","dato":"2014-03-18","hvem":"SUN","titel":"Krim","tekst":"Soldater uden kendetegn har omringet baserne på Krim. En hastig afstemning uden frie forhold er holdt.","hvis":{"flag":"rusland","ideologi":"auto","ejer":"UKR_SEVASTOPOL:UKR","for":{"land":"UKR","hvis":{"flag":"maidan"}}},"vigtig":2,"nyhed":"Rusland har annekteret Krim. Vesten svarer med sanktioner.",
+  "valg": [
+   {"t":"Indlem Krim","effekt":[{"overtag":{"reg":["UKR_SEVASTOPOL"],"fra":"UKR"}},{"stab":10},{"verdensmening":{"ide":"demo","v":-30,"t":"Annekterede Krim","h":9000}},{"spænding":10},{"ånd":{"id":"krimsank","navn":"Vestens sanktioner","effekt":{"vækst":-1.2},"dage":2900}},{"flag":"krim"},{"for":{"land":"UKR","effekt":[{"stab":-6},{"bnp":-0.08},{"krigs":25},{"ånd":{"id":"donbas","navn":"Krigen i Donbas","effekt":{"vækst":-0.8,"stab":-5,"org":0.08},"dage":2900}}]}}],"hist":true},
+   {"t":"Respektér grænsen","effekt":[{"stab":-4},{"verdensmening":{"ide":"demo","v":12,"t":"Respekterede Ukraine"}},{"pk":-15}],"ai":0.2}
+  ]},
+ {"id":"is2014","dato":"2014-06-10","hvem":"IRQ","titel":"Mosul er faldet","tekst":"Islamisk Stat har taget landets næststørste by. I august begår de folkedrab på yazidierne ved Sinjar.","vigtig":1,"nyhed":"Islamisk Stat har taget Mosul og begår folkedrab på yazidierne.",
+  "valg": [
+   {"t":"Bed verden om hjælp","effekt":[{"stab":-10},{"bnp":-0.05},{"befolkning":-0.003},{"ånd":{"id":"iskamp","navn":"Kampen mod Islamisk Stat","effekt":{"stab":-8,"vækst":-1},"dage":1270}},{"begivenhed":{"id":"iskoal","land":"USA","dage":60}}],"hist":true},
+   {"t":"Kald militserne til våben","effekt":[{"stab":-14},{"krigs":15},{"bnp":-0.05},{"rel":{"land":"IRN","v":20,"t":"Hjalp mod IS"}}],"ai":0.4}
+  ]},
+ {"id":"iskoal","hvem":"USA","titel":"Koalitionen","tekst":"Over 60 lande vil være med til at stoppe Islamisk Stat.","kunKæde":true,
+  "valg": [
+   {"t":"Bomb IS og træn lokale styrker","effekt":[{"for":{"land":"IRQ","effekt":[{"stab":8}]}},{"verdensmening":{"v":8,"t":"Kampen mod IS"}},{"kasse":-0.001}],"hist":true},
+   {"t":"Hold afstand","effekt":[{"verdensmening":{"v":-6,"t":"Hjalp ikke mod IS"}},{"pk":10}],"ai":0.1}
+  ]},
+ {"id":"ebola","dato":"2014-08-08","hvem":["LBR","SLE","GIN"],"titel":"Ebola","tekst":"Hospitalerne er fulde, og lægerne dør først.","nyhed":"Ebola har ramt Vestafrika. Over 11.000 mennesker dør.",
+  "valg": [
+   {"t":"Lad verden sende feltlazaretter","effekt":[{"befolkning":-0.001},{"bnp":-0.05},{"stab":-4}],"hist":true},
+   {"t":"Luk grænserne","effekt":[{"befolkning":-0.002},{"bnp":-0.1},{"stab":-8}],"ai":0.2}
+  ]},
+ {"id":"flygtninge","dato":"2015-09-04","hvem":["DEU","SWE","DNK","AUT","HUN","FRA","GBR","NLD","ITA","GRC","POL","BEL","FIN","NOR"],"titel":"Mennesker på motorvejen","tekst":"Over en million mennesker kommer til Europa i år, mange fra Syrien. De går langs motorvejene med børn på skuldrene.","hvis":{"ideologi":"demo"},"vigtig":1,"nyhed":"Over en million flygtninge og migranter er kommet til Europa i 2015.",
+  "valg": [
+   {"t":"Tag imod dem","effekt":[{"befolkning":0.004},{"kasse":-0.006},{"stab":-4},{"verdensmening":{"v":6,"t":"Tog imod flygtninge"}},{"støtte":{"demo_v":2,"fasc":2}},{"ånd":{"id":"nyekræfter","navn":"Nye borgere","effekt":{"vækst":0.12},"dage":4500}}],"hist":false,"ai":1},
+   {"t":"Stram reglerne og grænserne","effekt":[{"stab":-1},{"verdensmening":{"v":-4,"t":"Lukkede grænserne"}},{"støtte":{"demo_h":3}}],"ai":1.4},
+   {"t":"Forlang fordeling i hele Europa","effekt":[{"pk":-15},{"stab":-2},{"kasse":-0.003},{"befolkning":0.001}],"ai":0.8}
+  ]},
+ {"id":"paris15","dato":"2015-12-12","hvem":"FRA","titel":"Parisaftalen","tekst":"195 lande er enige om at holde opvarmningen et godt stykke under to grader. En måned efter terroren i byen.","vigtig":1,"nyhed":"195 lande har vedtaget Parisaftalen om klimaet.",
+  "valg": [
+   {"t":"Lad hammeren falde","effekt":[{"klima":-0.05},{"vflag":"paris"},{"verdensmening":{"v":14,"t":"Parisaftalen"}},{"stab":3}],"hist":true},
+   {"t":"En svagere tekst","effekt":[{"klima":-0.02},{"pk":10}],"ai":0.1}
+  ]},
+ {"id":"irandeal","dato":"2015-07-14","hvem":"IRN","titel":"Atomaftalen","tekst":"Færre centrifuger og flere inspektører mod en ende på sanktionerne.","nyhed":"Iran og seks stormagter har lavet en atomaftale.",
+  "valg": [
+   {"t":"Underskriv","effekt":[{"verdensmening":{"v":12,"t":"Atomaftalen"}},{"ånd":{"id":"jcpoa","navn":"Sanktioner lempet","effekt":{"vækst":2.2},"dage":1030}},{"stab":3}],"hist":true},
+   {"t":"Byg videre på programmet","effekt":[{"tek":"reaktor"},{"verdensmening":{"v":-15,"t":"Atomprogrammet"}},{"spænding":4}],"ai":0.3}
+  ]},
+ {"id":"brexit","dato":"2016-06-23","hvem":"GBR","titel":"Brexit","tekst":"Skal Storbritannien blive i EU? Den ene side taler om økonomi. Den anden om kontrol.","hvis":{"flag":"eu","ideologi":"demo"},"vigtig":2,"nyhed":"Storbritannien har stemt for at forlade EU.",
+  "valg": [
+   {"t":"Folket har stemt for at gå","effekt":[{"fjernÅnd":["eu","ef"]},{"ånd":{"id":"brexit","navn":"Brexit","effekt":{"vækst":-0.35,"stab":-4},"dage":3600}},{"rel":{"land":["FRA","DEU","ITA","ESP","PRT","NLD","BEL","LUX","DNK","IRL","GRC","SWE","FIN","AUT","POL","CSK","HUN","EST","LVA","LTU","ROU","BGR","SVK","SVN","HRV"],"v":-15,"t":"Brexit"}},{"stab":-6},{"fjernFlag":"eu"}],"hist":true},
+   {"t":"Et snævert flertal vil blive","effekt":[{"stab":-3},{"støtte":{"fasc":2,"demo_h":-3}},{"rel":{"land":["FRA","DEU","ITA","ESP","PRT","NLD","BEL","LUX","DNK","IRL","GRC","SWE","FIN","AUT","POL","CSK","HUN","EST","LVA","LTU","ROU","BGR","SVK","SVN","HRV"],"v":8,"t":"Blev i EU"}}],"ai":1.6}
+  ]},
+ {"id":"tyrkup","dato":"2016-07-15","hvem":"TUR","titel":"Natten på broen","tekst":"Soldater har spærret broen over Bosporus. Præsidenten taler til folket på en telefon.","hvis":{"ideologi":"demo"},"nyhed":"Et militærkup i Tyrkiet er slået ned.",
+  "valg": [
+   {"t":"Kuppet slås ned","effekt":[{"stab":-4},{"støtte":{"auto":10}},{"styre":{"id":"auto","leder":"Recep Tayyip Erdoğan"}},{"verdensmening":{"ide":"demo","v":-10,"t":"Udrensningen efter kuppet"}}],"hist":true},
+   {"t":"Kuppet slås ned, og retsstaten holdes","effekt":[{"stab":4},{"verdensmening":{"ide":"demo","v":8,"t":"Holdt retsstaten"}}],"ai":0.4}
+  ]},
+ {"id":"trump","dato":"2016-11-08","hvem":"USA","titel":"Amerika først","tekst":"Et af de mest overraskende valg i nyere tid har givet landet en præsident fra byggebranchen og tv.","hvis":{"hist":true,"ideologi":"demo"},"vigtig":1,"nyhed":"Donald Trump er valgt til præsident i USA.",
+  "valg": [
+   {"t":"Told, mure og nye aftaler","effekt":[{"leder":"Donald Trump"},{"rel":{"land":["FRA","DEU","ITA","ESP","PRT","NLD","BEL","LUX","DNK","IRL","GRC","SWE","FIN","AUT","POL","CSK","HUN","EST","LVA","LTU","ROU","BGR","SVK","SVN","HRV"],"v":-10,"t":"Amerika først"}},{"rel":{"land":"PRC","v":-20,"t":"Handelskrig"}},{"ånd":{"id":"handelskrig","navn":"Handelskrigen med Kina","effekt":{"vækst":-0.1,"skat":0.004},"dage":3000}},{"for":{"land":"PRC","effekt":[{"ånd":{"id":"handelskrig","navn":"Handelskrigen med USA","effekt":{"vækst":-0.35},"dage":3000}}]}},{"støtte":{"demo_h":4}}],"hist":true},
+   {"t":"En forsigtigere linje over for verden","effekt":[{"rel":{"land":["FRA","DEU","ITA","ESP","PRT","NLD","BEL","LUX","DNK","IRL","GRC","SWE","FIN","AUT","POL","CSK","HUN","EST","LVA","LTU","ROU","BGR","SVK","SVN","HRV"],"v":4,"t":"Forudsigelig"}},{"pk":20}],"ai":0.3}
+  ]},
+ {"id":"rohingya","dato":"2017-08-25","hvem":"MMR","titel":"Rohingyaerne","tekst":"Hæren brænder landsbyer af i Rakhine. Over 700.000 rohingyaer flygter til Bangladesh. FN’s undersøgere finder tegn på folkedrab, og sagen er ved Den Internationale Domstol.","nyhed":"Over 700.000 rohingyaer er drevet på flugt fra Myanmar.",
+  "valg": [
+   {"t":"Verden kræver svar","effekt":[{"verdensmening":{"v":-30,"t":"Forbrydelserne mod rohingyaerne","h":4000}},{"befolkning":-0.013},{"stab":-5},{"ånd":{"id":"mmrsank","navn":"Sanktioner","effekt":{"vækst":-0.8},"dage":3000}}],"hist":true}
+  ]},
+ {"id":"metoo","dato":"2017-10-15","hvem":["USA","GBR","FRA","SWE","DNK","CAN","DEU"],"titel":"MeToo","tekst":"Tusinder af kvinder fortæller, hvad mænd med magt har gjort. Lovene bliver læst igen.","hvis":{"ideologi":"demo"},
+  "valg": [
+   {"t":"Skærp lovene og lyt","effekt":[{"stab":1},{"ånd":{"id":"metoo","navn":"Mere lige vilkår","effekt":{"levevilkår":1.5,"vækst":0.03},"dage":5000}},{"pk":-10}],"hist":true},
+   {"t":"Det må de enkelte selv klare","effekt":[{"stab":-3},{"pk":5}],"ai":0.3}
+  ]},
+ {"id":"kim","dato":"2018-06-12","hvem":"PRK","titel":"Singapore","tekst":"For første gang giver en leder af Nordkorea hånd til en amerikansk præsident.","hvis":{"atom":true,"ideologi":"komm"},
+  "valg": [
+   {"t":"Løfter uden datoer","effekt":[{"rel":{"land":"USA","v":20,"t":"Topmødet"}},{"spænding":-4},{"pk":20}],"hist":true},
+   {"t":"Skrot raketterne mod økonomisk hjælp","effekt":[{"atom":-4},{"kasse":0.2},{"ånd":{"id":"hjælp","navn":"Åbning mod syd","effekt":{"vækst":3},"dage":2500}},{"verdensmening":{"v":25,"t":"Nedrustede"}},{"spænding":-8}],"ai":0.08}
+  ]},
+ {"id":"greta","dato":"2018-09-07","hvem":"SWE","titel":"Skolestrejke","tekst":"En 15-årig pige sidder foran Riksdagen med et skilt. Snart strejker millioner af unge over hele verden.","nyhed":"Greta Thunbergs skolestrejke for klimaet er blevet en bevægelse i hele verden.",
+  "valg": [
+   {"t":"Lyt til de unge","effekt":[{"klima":-0.01},{"verdensmening":{"v":5,"t":"Klima"}},{"pk":10},{"vflag":"klimaunge"}],"hist":true}
+  ]},
+ {"id":"hkprotest","dato":"2019-06-16","hvem":"PRC","titel":"Paraplyerne","tekst":"To millioner mennesker går på gaden i Hongkong. De frygter for byens frihed.","hvis":{"ejer":"HKG_HONG_KONG","ideologi":"komm"},
+  "valg": [
+   {"t":"En ny sikkerhedslov","effekt":[{"stab":2},{"verdensmening":{"ide":"demo","v":-14,"t":"Hongkong"}},{"pk":20}],"hist":true},
+   {"t":"Hold løftet om to systemer","effekt":[{"stab":-4},{"verdensmening":{"ide":"demo","v":14,"t":"Hongkongs frihed"}}],"ai":0.15}
+  ]},
+ {"id":"covid","dato":"2020-03-11","hvem":"alle","titel":"Covid-19","tekst":"WHO erklærer pandemi. Hospitaler løber tør for ilt, og gaderne er tomme. Millioner dør på to år.","vigtig":3,"nyhed":"WHO har erklæret covid-19 for en pandemi. Verden lukker ned.",
+  "valg": [
+   {"t":"Luk landet ned og hold hånden under folk","effekt":[{"bnp":-0.045},{"kasse":-0.05},{"befolkning":-0.0005},{"stab":-1},{"ånd":{"id":"covid","navn":"Pandemien","effekt":{"vækst":-0.8,"levevilkår":-3},"dage":600}}],"hist":true},
+   {"t":"Hold samfundet åbent","effekt":[{"bnp":-0.02},{"befolkning":-0.0022},{"stab":-6},{"ånd":{"id":"covid","navn":"Pandemien","effekt":{"vækst":-0.6,"levevilkår":-4},"dage":700}}],"ai":0.5},
+   {"t":"Luk grænserne helt","effekt":[{"bnp":-0.06},{"kasse":-0.02},{"befolkning":-0.0001},{"stab":-3},{"ånd":{"id":"covid","navn":"Pandemien","effekt":{"vækst":-1,"levevilkår":-3},"dage":800}}],"ai":0.4}
+  ]},
+ {"id":"minks","dato":"2020-11-04","hvem":"DNK","titel":"Minkene","tekst":"Virus har ændret sig i de danske minkfarme. Myndighederne vil slå 15 millioner dyr ihjel. Loven er ikke på plads.","hvis":{"ideologi":"demo"},
+  "valg": [
+   {"t":"Slå dem ned nu","effekt":[{"stab":-5},{"kasse":-0.007},{"pk":-30}],"hist":true},
+   {"t":"Kun de smittede farme","effekt":[{"stab":-2},{"befolkning":-0.0001},{"pk":-10}]}
+  ]},
+ {"id":"vaccine","dato":"2020-12-08","hvem":["USA","GBR","DEU","PRC","SUN","IND","FRA"],"titel":"Vaccinen","tekst":"På under et år er der flere vacciner. Hvem skal have dem først?","hvis":{"tek":"chip2"},
+  "valg": [
+   {"t":"Vores egne først","effekt":[{"stab":4},{"ånd":{"id":"vacc","navn":"Hurtig genåbning","effekt":{"vækst":1},"dage":400}},{"verdensmening":{"v":-4,"t":"Beholdt vaccinerne"}}],"hist":true},
+   {"t":"Del med fattige lande","effekt":[{"verdensmening":{"v":14,"t":"Delte vacciner","h":3000}},{"stab":-1},{"ånd":{"id":"vacc","navn":"Genåbning","effekt":{"vækst":0.7},"dage":400}}],"ai":0.5}
+  ]},
+ {"id":"kongres","dato":"2021-01-06","hvem":"USA","titel":"Stormen på Kongressen","tekst":"Tusinder trænger ind i Kongressen for at stoppe optællingen af valget.","hvis":{"hist":true,"ideologi":"demo"},"vigtig":1,"nyhed":"En folkemængde har stormet Kongressen i Washington.",
+  "valg": [
+   {"t":"Tæl stemmerne færdig samme nat","effekt":[{"stab":-5},{"leder":"Joe Biden"},{"verdensmening":{"ide":"demo","v":-3,"t":"Uro i Washington"}}],"hist":true}
+  ]},
+ {"id":"kabul21","dato":"2021-08-15","hvem":"USA","titel":"Kabul","tekst":"Efter 20 år rykker Taleban ind i Kabul uden kamp. Mennesker klamrer sig til flyene.","hvis":{"for":{"land":"AFG","hvis":{"herre":"USA"}}},"vigtig":1,"nyhed":"Taleban har taget Kabul. USA har forladt Afghanistan efter 20 år.",
+  "valg": [
+   {"t":"Få folk ud og gå","effekt":[{"for":{"land":"AFG","effekt":[{"løsriv":1},{"styre":{"id":"auto","leder":"Hibatullah Akhundzada","form":"Islamisk emirat"}},{"bnp":-0.2},{"fjernÅnd":"afgkrig"},{"ånd":{"id":"taleban","navn":"Kvinder udelukket fra skole og arbejde","effekt":{"vækst":-0.5,"levevilkår":-10}}}]}},{"fjernÅnd":"krigterror"},{"stab":-4},{"verdensmening":{"ide":"demo","v":-6,"t":"Afslutningen i Kabul"}}],"hist":true},
+   {"t":"Bliv i landet","effekt":[{"kasse":-0.01},{"stab":-3},{"for":{"land":"AFG","effekt":[{"stab":4}]}}],"ai":0.2}
+  ]},
+ {"id":"ukraine22","dato":"2022-02-24","hvem":"SUN","titel":"Kyiv på tre dage","tekst":"190.000 soldater står ved grænsen. Rådgiverne siger det, de tror, præsidenten vil høre.","hvis":{"flag":"krim","findes":"UKR","ikke":{"krig":"UKR"}},"vigtig":3,"nyhed":"Rusland har invaderet Ukraine. Det er den største krig i Europa siden 1945.",
+  "valg": [
+   {"t":"Invadér Ukraine","effekt":[{"for":{"land":"UKR","effekt":[{"div":8},{"udstyr":{"gevær":9000,"kanon":500,"missil":400,"luftværn":300,"drone":400,"kampvogn":300}},{"krigs":60},{"stab":25},{"mand":1},{"leder":"Volodymyr Zelenskyj"},{"ånd":{"id":"ukrforsvar","navn":"Folkets forsvar","effekt":{"forsvar":0.35,"mandskab":3,"krigsstøtte":30,"tabred":0.1},"dage":4000}}]}},{"krig":{"mål":"UKR","type":"marionet","navn":"Krigen i Ukraine","begr":{"dage":1774,"type":"front"}}},{"verdensmening":{"ide":"demo","v":-60,"t":"Invasionen af Ukraine","h":9000}},{"ånd":{"id":"ruskrig","navn":"Krigsøkonomi og sanktioner","effekt":{"prod":0.25,"vækst":-0.6,"levevilkår":-4}}},{"spænding":28},{"vflag":"ukraine22"},{"begivenhed":{"id":"ukrhjælp","land":"USA","dage":5}}],"hist":true},
+   {"t":"Træk styrkerne hjem","effekt":[{"stab":-3},{"spænding":-8},{"verdensmening":{"ide":"demo","v":15,"t":"Trak sig tilbage"}},{"pk":-20}],"ai":0.15}
+  ]},
+ {"id":"ukrhjælp","hvem":"USA","titel":"Våben til Ukraine","tekst":"Ukraine beder om våben. Rusland truer med følger, “som I aldrig har set”.","kunKæde":true,
+  "valg": [
+   {"t":"Send våben og sanktionér Rusland","effekt":[{"sanktion":"SUN"},{"for":{"land":"UKR","effekt":[{"udstyr":{"gevær":9000,"kanon":600,"panserværn":900,"luftværn":400,"missil":600,"køretøj":1200,"drone":800}},{"kasse":0.6},{"ånd":{"id":"vesthjælp","navn":"Vestens støtte","effekt":{"vækst":4,"org":0.1},"dage":3000}}]}},{"for":{"land":["FRA","DEU","ITA","ESP","PRT","NLD","BEL","LUX","DNK","IRL","GRC","SWE","FIN","AUT","POL","CSK","HUN","EST","LVA","LTU","ROU","BGR","SVK","SVN","HRV","GBR","NOR","CAN","JPN","AUS"],"effekt":[{"rel":{"land":"UKR","v":40,"t":"Støtte mod invasionen"}},{"sanktion":"SUN"},{"kasse":-0.004}]}},{"kasse":-0.003},{"fab":{"mil":4}}],"hist":true},
+   {"t":"Kun sanktioner","effekt":[{"sanktion":"SUN"},{"for":{"land":"UKR","effekt":[{"kasse":0.1}]}},{"rel":{"land":["FRA","DEU","ITA","ESP","PRT","NLD","BEL","LUX","DNK","IRL","GRC","SWE","FIN","AUT","POL","CSK","HUN","EST","LVA","LTU","ROU","BGR","SVK","SVN","HRV"],"v":-15,"t":"Holdt sig tilbage"}}],"ai":0.2}
+  ]},
+ {"id":"bucha","dato":"2022-04-02","hvem":"UKR","titel":"Butja","tekst":"Ukrainske soldater er tilbage i Butja ved Kyiv. I gaderne ligger dræbte civile, nogle med bundne hænder. Den Internationale Straffedomstol undersøger drabene som krigsforbrydelser.","hvis":{"krig":"SUN"},"vigtig":1,"nyhed":"Drab på civile i Butja ved Kyiv har rystet verden.",
+  "valg": [
+   {"t":"Saml beviserne","effekt":[{"krigs":10},{"for":{"land":"SUN","effekt":[{"verdensmening":{"v":-20,"t":"Drabene i Butja","h":9000}}]}},{"rel":{"land":["FRA","DEU","ITA","ESP","PRT","NLD","BEL","LUX","DNK","IRL","GRC","SWE","FIN","AUT","POL","CSK","HUN","EST","LVA","LTU","ROU","BGR","SVK","SVN","HRV"],"v":10,"t":"Støtte"}}],"hist":true}
+  ]},
+ {"id":"natonord","dato":"2022-05-18","hvem":["FIN","SWE"],"titel":"Ind i NATO?","tekst":"Efter generationer som neutrale vil et stort flertal nu være med i alliancen.","hvis":{"vflag":"ukraine22","iBlok":false,"ideologi":"demo"},"nyhed":"Finland og Sverige søger om at komme med i NATO.",
+  "valg": [
+   {"t":"Søg om medlemskab","effekt":[{"indIBlok":"USA"},{"flag":"nato"},{"rel":{"land":"SUN","v":-25,"t":"Gik med i NATO"}},{"stab":3},{"lov":{"værnepligt":"begrænset"}}],"hist":true},
+   {"t":"Forbliv neutral","effekt":[{"stab":-3},{"krigs":5}],"ai":0.15}
+  ]},
+ {"id":"energi22","dato":"2022-06-01","hvem":["DEU","DNK","ITA","AUT","NLD","FRA","BEL","POL","CSK","HUN","GBR","SWE"],"titel":"Gassen fra Rusland","tekst":"Gasprisen er ti gange så høj som normalt. Vinteren kommer.","hvis":{"vflag":"ukraine22"},
+  "valg": [
+   {"t":"Købe dyr gas andre steder og spare","effekt":[{"bnp":-0.012},{"kasse":-0.012},{"stab":-3},{"ånd":{"id":"grønfart","navn":"Fart på vindmøllerne","effekt":{"klima":0.05,"vækst":0.05},"dage":3000}}],"hist":true},
+   {"t":"Køb videre fra Rusland","effekt":[{"rel":{"land":"UKR","v":-30,"t":"Køber russisk gas"}},{"rel":{"land":"SUN","v":12,"t":"Køber gas"}},{"stab":-1}],"ai":0.3}
+  ]},
+ {"id":"forbehold22","dato":"2022-06-01","hvem":"DNK","titel":"Forsvarsforbeholdet","tekst":"30 år efter Edinburgh bliver danskerne spurgt igen.","hvis":{"flag":"forbehold","vflag":"ukraine22"},
+  "valg": [
+   {"t":"Afskaf forbeholdet","effekt":[{"rel":{"land":["FRA","DEU","ITA","ESP","PRT","NLD","BEL","LUX","DNK","IRL","GRC","SWE","FIN","AUT","POL","CSK","HUN","EST","LVA","LTU","ROU","BGR","SVK","SVN","HRV"],"v":12,"t":"Med i forsvaret"}},{"stab":2},{"ånd":{"id":"nytforsvar","navn":"Et stærkere forsvar","effekt":{"prod":0.1,"org":0.04},"dage":3000}},{"kasse":-0.004}],"hist":true},
+   {"t":"Behold det","effekt":[{"pk":15},{"rel":{"land":["FRA","DEU","ITA","ESP","PRT","NLD","BEL","LUX","DNK","IRL","GRC","SWE","FIN","AUT","POL","CSK","HUN","EST","LVA","LTU","ROU","BGR","SVK","SVN","HRV"],"v":-6,"t":"Stadig udenfor"}}]}
+  ]},
+ {"id":"gaza","dato":"2023-10-07","hvem":"ISR","titel":"7. oktober","tekst":"Hamas og andre grupper har angrebet fra Gaza, dræbt omkring 1.200 mennesker, de fleste civile, og taget 251 gidsler. Israels svar koster i de næste to år titusinder af palæstinensere livet, også tusinder af børn. FN-organer advarer om hungersnød, og anklager mod begge sider behandles ved de internationale domstole.","hvis":{"ejer":"PSE_GAZA_CITY:ISR"},"vigtig":2,"nyhed":"Hamas har angrebet Israel. Krigen i Gaza koster titusinder af mennesker livet.",
+  "valg": [
+   {"t":"Krig mod Hamas i Gaza","effekt":[{"krigs":30},{"stab":4},{"verdensmening":{"v":-22,"t":"Krigen i Gaza","h":4000}},{"spænding":8},{"kasse":-0.03},{"skade":{"reg":["PSE_GAZA_CITY"],"n":0.8}},{"befolkning":{"andel":-0.02,"reg":["PSE_GAZA_CITY"]}},{"begivenhed":{"id":"gazastop","dage":734}}],"hist":true},
+   {"t":"Forhandl gidslerne hjem og gå efter lederne","effekt":[{"stab":-9},{"verdensmening":{"v":10,"t":"Viste mådehold"}},{"begivenhed":{"id":"gazastop","dage":120}}],"ai":0.2}
+  ]},
+ {"id":"gazastop","hvem":"ISR","titel":"Våbenhvilen","tekst":"Mæglere fra Egypten, Qatar og USA har en aftale klar: gidslerne mod fanger, mad ind og tropper ud i etaper.","kunKæde":true,"nyhed":"Der er våbenhvile i Gaza.",
+  "valg": [
+   {"t":"Sig ja","effekt":[{"spænding":-6},{"verdensmening":{"v":8,"t":"Våbenhvilen i Gaza"}},{"krigs":-15}],"hist":true},
+   {"t":"Fortsæt","effekt":[{"verdensmening":{"v":-20,"t":"Afviste våbenhvile"}},{"stab":-8}],"ai":0.2}
+  ]},
+ {"id":"aibølge","dato":"2022-11-30","hvem":["USA","GBR","PRC","DNK","FRA","DEU","JPN","KOR","IND","CAN","SWE"],"titel":"Maskiner der svarer","tekst":"Kunstig intelligens kan skrive, tegne og programmere. Skolerne ved ikke, om de skal forbyde den eller bruge den.","hvis":{"tek":"mobil"},
+  "valg": [
+   {"t":"Fuld fart frem","effekt":[{"forsk":{"gren":"elektronik","dage":150}},{"ånd":{"id":"ai","navn":"Satsning på kunstig intelligens","effekt":{"vækst":0.35,"forskning":0.08,"stab":-2},"dage":3000}},{"kasse":-0.004}],"hist":true},
+   {"t":"Regler først","effekt":[{"ånd":{"id":"ai","navn":"Regler for kunstig intelligens","effekt":{"vækst":0.15,"stab":2,"cyberværn":0.1},"dage":3000}},{"verdensmening":{"v":3,"t":"Ansvarlig teknologi"}}]}
+  ]},
+ {"id":"syrfald","dato":"2024-12-08","hvem":"SYR","titel":"Damaskus","tekst":"På elleve dage er regimet brudt sammen. Bashar al-Assad er fløjet til Moskva. Folk leder efter deres kære i fængslerne.","hvis":{"ideologi":"auto"},"vigtig":1,"nyhed":"Assad-styret i Syrien er faldet.",
+  "valg": [
+   {"t":"Et nyt Syrien","effekt":[{"styre":{"id":"auto","leder":"Ahmed al-Sharaa","form":"Overgangsregering"}},{"stab":12},{"fjernÅnd":"syrkrig"},{"ånd":{"id":"nytsyrien","navn":"Genopbygning","effekt":{"vækst":5},"dage":2500}},{"verdensmening":{"v":20,"t":"Efter Assad"}}],"hist":true}
+  ]},
+ {"id":"told25","dato":"2025-04-02","hvem":"USA","titel":"Told på det meste","tekst":"Præsidenten vil lægge told på varer fra næsten alle lande. Børserne falder verden over.","hvis":{"ideologi":"demo","devOver":20},"nyhed":"USA indfører told på varer fra næsten hele verden.",
+  "valg": [
+   {"t":"Indfør tolden, og forhandl land for land","effekt":[{"ånd":{"id":"told","navn":"Høje toldmure","effekt":{"vækst":-0.35,"skat":0.006},"dage":1500}},{"verdensmening":{"v":-10,"t":"Told"}},{"stab":-2},{"for":{"land":["FRA","DEU","ITA","ESP","PRT","NLD","BEL","LUX","DNK","IRL","GRC","SWE","FIN","AUT","POL","CSK","HUN","EST","LVA","LTU","ROU","BGR","SVK","SVN","HRV","GBR","NOR","CAN","JPN","AUS","PRC","IND","KOR","MEX","BRA"],"effekt":[{"ånd":{"id":"told","navn":"Told fra USA","effekt":{"vækst":-0.15},"dage":1500}}]}}],"hist":true},
+   {"t":"Hold fast i frihandel","effekt":[{"verdensmening":{"v":8,"t":"Frihandel"}},{"pk":-15}],"ai":0.5}
+  ]},
+ {"id":"grønland25","dato":"2025-01-07","hvem":"DNK","titel":"Grønland","tekst":"USA’s præsident siger, at han vil have Grønland. Han vil ikke udelukke at bruge militær. Grønlænderne siger, at landet er deres eget.","hvis":{"ejer":"GRL_NUUK"},
+  "valg": [
+   {"t":"Grønland tilhører grønlænderne","effekt":[{"stab":6},{"rel":{"land":"USA","v":-20,"t":"Grønland"}},{"rel":{"land":["FRA","DEU","ITA","ESP","PRT","NLD","BEL","LUX","DNK","IRL","GRC","SWE","FIN","AUT","POL","CSK","HUN","EST","LVA","LTU","ROU","BGR","SVK","SVN","HRV"],"v":15,"t":"Støtte om Grønland"}},{"krigs":8},{"kasse":-0.005},{"ånd":{"id":"arktis","navn":"Oprustning i Arktis","effekt":{"flåde":0.12,"prod":0.05},"dage":2500}}],"hist":true},
+   {"t":"Tilbyd flere baser og miner","effekt":[{"rel":{"land":"USA","v":15,"t":"Samarbejde i Arktis"}},{"stab":-4},{"kasse":0.004}]}
+  ]},
+ {"id":"fred26","dato":"2026-02-24","hvem":"UKR","titel":"Fire år","tekst":"Fire år efter invasionen er byer jævnet med jorden, og millioner er flygtet. Der tales om fred. Prisen er uklar.","hvis":{"krig":"SUN"},"kunHist":false,
+  "valg": [
+   {"t":"Fortsæt kampen, og kræv garantier","effekt":[{"krigs":8},{"rel":{"land":["FRA","DEU","ITA","ESP","PRT","NLD","BEL","LUX","DNK","IRL","GRC","SWE","FIN","AUT","POL","CSK","HUN","EST","LVA","LTU","ROU","BGR","SVK","SVN","HRV"],"v":10,"t":"Holder stand"}}],"hist":true},
+   {"t":"En våbenhvile langs fronten","effekt":[{"stab":-10},{"fredMed":"SUN"},{"verdensmening":{"v":5,"t":"Våbenhvile"}}],"ai":0.4}
+  ]}
+]

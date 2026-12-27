@@ -1,1 +1,161 @@
-[]
+[
+ {"id":"g_strejke","hvem":"alle","titel":"Storstrejke","tekst":"Havnearbejdere, buschauffører og fabrikker har nedlagt arbejdet. De vil have højere løn.","enGang":false,"pause":2600,"ventetid":2600,"hvis":{"stabUnder":55,"devOver":1.5,"krig":false},
+  "valg": [
+   {"t":"Hæv lønnen","effekt":[{"kasse":-0.008},{"stab":3}],"ai":1},
+   {"t":"Hold ud","effekt":[{"bnp":-0.004},{"stab":-3},{"pk":10}]},
+   {"t":"Send politiet","effekt":[{"stab":-7},{"støtte":{"komm":3}},{"pk":20}],"ai":0.4,"hvis":{"ideologi":["auto","fasc","komm"]}}
+  ]},
+ {"id":"g_tørke","hvem":"alle","titel":"Tørke","tekst":"Regnen er udeblevet for andet år i træk.","enGang":false,"pause":3000,"ventetid":5200,"hvis":{"devUnder":4},
+  "valg": [
+   {"t":"Køb korn i udlandet","effekt":[{"kasse":-0.015},{"stab":1}],"ai":1.5},
+   {"t":"Rationér maden","effekt":[{"stab":-5},{"befolkning":-0.0008}]}
+  ]},
+ {"id":"g_høst","hvem":"alle","titel":"Rekordhøst","tekst":"Siloerne er fulde, og priserne falder.","enGang":false,"pause":3000,"ventetid":5200,"hvis":{"devUnder":15},
+  "valg": [
+   {"t":"Eksportér overskuddet","effekt":[{"kasse":0.008}]},
+   {"t":"Fyld lagrene","effekt":[{"stab":3}]}
+  ]},
+ {"id":"g_oversvøm","hvem":"alle","titel":"Oversvømmelse","tekst":"Floden er gået over sine bredder. Tusinder har mistet deres hjem.","enGang":false,"pause":3200,"ventetid":7000,
+  "valg": [
+   {"t":"Send hæren og penge","effekt":[{"kasse":-0.008},{"stab":2}],"ai":2},
+   {"t":"Kommunerne må klare det","effekt":[{"stab":-5},{"bnp":-0.003}]}
+  ]},
+ {"id":"g_jordskælv","hvem":["JPN","TUR","IRN","CHL","MEX","ITA","GRC","IDN","PHL","PRC","CHN","PER","PAK","NPL","AFG","DZA","GTM","NIC","HTI","NZL","USA"],"titel":"Jordskælv","tekst":"Midt om natten er en by blevet til støv.","enGang":false,"pause":4000,"ventetid":6500,
+  "valg": [
+   {"t":"Redningshold og genopbygning","effekt":[{"kasse":-0.012},{"bnp":-0.004},{"stab":2}],"ai":2},
+   {"t":"Tag imod hjælp fra udlandet","effekt":[{"bnp":-0.006},{"verdensmening":{"v":2,"t":"Sammenhold"}}]}
+  ]},
+ {"id":"g_korruption","hvem":"alle","titel":"Skandalen","tekst":"En avis har fundet papirer, der viser, at en minister har taget imod penge.","enGang":false,"pause":3000,"ventetid":4800,
+  "valg": [
+   {"t":"Fyr ministeren","effekt":[{"stab":-1},{"pk":-15}],"ai":1.5},
+   {"t":"Afvis det hele","effekt":[{"stab":-6},{"pk":10}]},
+   {"t":"Nedsæt en uafhængig kommission","effekt":[{"pk":-30},{"stab":3}],"hvis":{"ideologi":"demo"}}
+  ]},
+ {"id":"g_opfind","hvem":"alle","titel":"En idé fra et kælderrum","tekst":"To studerende har bygget noget, professorerne ikke forstår.","enGang":false,"pause":3400,"ventetid":5000,"hvis":{"devOver":3},
+  "valg": [
+   {"t":"Giv dem et laboratorium","effekt":[{"kasse":-0.003},{"forsk":{"dage":45}}],"ai":1.5},
+   {"t":"Sælg patentet","effekt":[{"kasse":0.004}]}
+  ]},
+ {"id":"g_guld","hvem":"alle","titel":"Fund i undergrunden","tekst":"Geologer har fundet noget, der er værd at grave efter.","enGang":false,"pause":5000,"ventetid":9000,
+  "valg": [
+   {"t":"Staten graver","effekt":[{"kasse":-0.004},{"ånd":{"id":"fund","navn":"Nye miner","effekt":{"ressource":0.08,"vækst":0.12},"dage":3600}}]},
+   {"t":"Sælg rettighederne","effekt":[{"kasse":0.01},{"rel":{"land":["USA","GBR"],"v":3,"t":"Minerettigheder"}}]}
+  ]},
+ {"id":"g_sport","hvem":"alle","titel":"Mesterskabet","tekst":"Landsholdet er i finalen. Der er ingen på gaden.","enGang":false,"pause":2200,"ventetid":5500,"hvis":{"krig":false},
+  "valg": [
+   {"t":"Fridag i morgen","effekt":[{"stab":3},{"bnp":-0.0005}]},
+   {"t":"Tag imod dem på rådhuset","effekt":[{"stab":2},{"pk":8}]}
+  ]},
+ {"id":"g_spion","hvem":"alle","titel":"En mand med to pas","tekst":"Politiet har anholdt en fremmed agent med tegninger af en flybase.","enGang":false,"pause":3000,"ventetid":6000,"hvis":{"devOver":2},
+  "valg": [
+   {"t":"Udvis ham stille","effekt":[{"pk":10}]},
+   {"t":"Stil ham for retten","effekt":[{"stab":2},{"spænding":1}]},
+   {"t":"Byt ham for en af vores","effekt":[{"forsk":{"gren":"elektronik","dage":25}},{"pk":5}]}
+  ]},
+ {"id":"g_mytteri","hvem":"alle","titel":"Uro i kasernerne","tekst":"Soldaterne har ikke fået løn i to måneder.","enGang":false,"pause":4000,"ventetid":3800,"hvis":{"stabUnder":35},
+  "valg": [
+   {"t":"Betal straks","effekt":[{"kasse":-0.01}],"ai":2},
+   {"t":"Afskedig officererne","effekt":[{"stab":-6},{"ånd":{"id":"uro","navn":"Urolig hær","effekt":{"org":-0.08},"dage":500}}]}
+  ]},
+ {"id":"g_kup","hvem":"alle","titel":"Rygter om et kup","tekst":"Kampvogne er set køre mod hovedstaden uden ordre.","enGang":false,"pause":4500,"ventetid":3000,"hvis":{"stabUnder":28,"krig":false,"devUnder":6},
+  "valg": [
+   {"t":"Tal til folket i radioen","effekt":[{"chance":0.65,"held":[{"stab":12},{"pk":20}],"uheld":[{"styre":{"id":"auto","leder":"Militærrådet","form":"Militærstyre"}},{"stab":8}]}],"ai":1.5},
+   {"t":"Giv hæren plads i regeringen","effekt":[{"stab":5},{"støtte":{"auto":10}},{"pk":-40}]}
+  ]},
+ {"id":"g_demokrati","hvem":"alle","titel":"Folket på gaden","tekst":"Studenter, arbejdere og bedstemødre går hånd i hånd. De vil vælge deres ledere.","enGang":false,"pause":3600,"ventetid":2600,"fra":"1974-01-01","hvis":{"ideologi":["auto","fasc","komm"],"devOver":2,"ikkeLand":["PRC","PRK","SUN","CUB","SAU"],"stabUnder":62},
+  "valg": [
+   {"t":"Udskriv frie valg","effekt":[{"styre":"demo"},{"stab":8},{"verdensmening":{"ide":"demo","v":18,"t":"Indførte demokrati"}}],"ai":1.3},
+   {"t":"Lov små reformer","effekt":[{"stab":-4},{"støtte":{"demo_v":6}}],"ai":1},
+   {"t":"Slå protesterne ned","effekt":[{"stab":-9},{"verdensmening":{"ide":"demo","v":-18,"t":"Slog protester ned"}},{"pk":15}],"ai":0.7}
+  ]},
+ {"id":"g_boom","hvem":"alle","titel":"Gode tider","tekst":"Ordrebøgerne er fulde, og alle vil bygge nyt.","enGang":false,"pause":4200,"ventetid":5500,"hvis":{"stabOver":60,"krig":false},
+  "valg": [
+   {"t":"Investér i skoler og veje","effekt":[{"kasse":-0.01},{"ånd":{"id":"boom","navn":"Gode tider","effekt":{"vækst":0.5},"dage":900}}],"ai":1.4},
+   {"t":"Sæt penge til side","effekt":[{"kasse":0.015},{"stab":1}]}
+  ]},
+ {"id":"g_recession","hvem":"alle","titel":"Lavkonjunktur","tekst":"Butikkerne har udsalg, og ingen køber.","enGang":false,"pause":4200,"ventetid":5500,"hvis":{"devOver":4,"krig":false},
+  "valg": [
+   {"t":"Lån og invester","effekt":[{"kasse":-0.02},{"ånd":{"id":"krise","navn":"Lavkonjunktur","effekt":{"vækst":-0.7},"dage":500}}],"ai":1},
+   {"t":"Spar","effekt":[{"stab":-4},{"ånd":{"id":"krise","navn":"Lavkonjunktur","effekt":{"vækst":-1.1},"dage":600}}]}
+  ]},
+ {"id":"g_grænse","hvem":"alle","titel":"Skud ved grænsen","tekst":"En patrulje er kommet på den forkerte side af en flod. To er såret.","enGang":false,"pause":4000,"ventetid":7000,"hvis":{"krig":false,"spændOver":25},
+  "valg": [
+   {"t":"Beklag og mød naboen","effekt":[{"spænding":-1},{"pk":-5}],"ai":1.5},
+   {"t":"Kræv en undskyldning","effekt":[{"krigs":3},{"spænding":2},{"stab":1}]}
+  ]},
+ {"id":"g_minister","hvem":"spiller","titel":"Den gamle ven","tekst":"Din dygtigste rådgiver vil stoppe. Lægen siger, det er på tide.","enGang":false,"pause":4500,"ventetid":3600,
+  "valg": [
+   {"t":"Bed om et sidste råd","effekt":[{"pk":25}]},
+   {"t":"Hold en stor afsked","effekt":[{"stab":3}]}
+  ]},
+ {"id":"g_kunst","hvem":"alle","titel":"En film alle taler om","tekst":"En ung instruktør har lavet en film om landet, som det er. Ikke som det burde være.","enGang":false,"pause":4000,"ventetid":9000,"hvis":{"devOver":2},
+  "valg": [
+   {"t":"Send den til festivalerne","effekt":[{"verdensmening":{"v":3,"t":"Kultur"}},{"stab":-1}]},
+   {"t":"Klip de værste scener ud","effekt":[{"stab":1},{"pk":5}],"hvis":{"ikke":{"ideologi":"demo"}}},
+   {"t":"Støt flere film","effekt":[{"kasse":-0.001},{"stab":2}]}
+  ]},
+ {"id":"g_epidemi","hvem":"alle","titel":"Febersygdom","tekst":"Skolerne er halvtomme, og hospitalsgangene er fulde.","enGang":false,"pause":4500,"ventetid":8000,
+  "valg": [
+   {"t":"Vaccinér alle","effekt":[{"kasse":-0.006},{"stab":2}],"ai":1.5},
+   {"t":"Vent det ud","effekt":[{"befolkning":-0.0008},{"stab":-3}]}
+  ]},
+ {"id":"g_hær","hvem":"spiller","titel":"Manøvren","tekst":"Generalerne har holdt øvelse i regn og mudder. De har fire ønsker og tre klager.","enGang":false,"pause":3000,"ventetid":2600,"hvis":{"krig":false},
+  "valg": [
+   {"t":"Mere artilleri","effekt":[{"udstyr":{"kanon":40}},{"kasse":-0.002}]},
+   {"t":"Bedre træning","effekt":[{"ånd":{"id":"øvelse","navn":"Realistiske øvelser","effekt":{"org":0.05},"dage":900}},{"kasse":-0.002}]},
+   {"t":"Tak for kaffe","effekt":[{"pk":10}]}
+  ]},
+ {"id":"g_veteran","hvem":"alle","titel":"Soldaterne vender hjem","tekst":"De, der kom tilbage, vil have arbejde og et sted at bo.","enGang":false,"pause":4000,"ventetid":1500,"fra":"1945-06-01","hvis":{"krig":false,"flag":"veteraner"},
+  "valg": [
+   {"t":"Uddannelse og boliger","effekt":[{"kasse":-0.015},{"ånd":{"id":"veteran","navn":"Veteranernes skoler","effekt":{"vækst":0.5,"levevilkår":2},"dage":2500}}],"ai":1.5},
+   {"t":"En parade og en medalje","effekt":[{"stab":-4},{"pk":10}]}
+  ]},
+ {"id":"g_terror","hvem":"alle","titel":"Bombe på banegården","tekst":"Kl. 8.12 om morgenen. Ingen har taget ansvaret endnu.","enGang":false,"pause":4500,"ventetid":8000,"fra":"1970-01-01","hvis":{"devOver":3},
+  "valg": [
+   {"t":"Mere politi og flere kameraer","effekt":[{"stab":-2},{"ånd":{"id":"overvåg","navn":"Overvågning","effekt":{"kontraspion":0.15,"stab":1},"dage":1500}}],"ai":1.4},
+   {"t":"Vi ændrer ikke vores måde at leve på","effekt":[{"stab":-4},{"verdensmening":{"v":3,"t":"Stod sammen"}}]}
+  ]},
+ {"id":"g_hack","hvem":"alle","titel":"Skærmene er sorte","tekst":"Hospitaler, banker og rederier er ramt af et virus, der låser alt.","enGang":false,"pause":3200,"ventetid":3800,"fra":"2005-01-01","hvis":{"devOver":8},
+  "valg": [
+   {"t":"Betal ikke, byg op igen","effekt":[{"kasse":-0.004},{"bnp":-0.002},{"ånd":{"id":"cyberværn","navn":"Lært af angrebet","effekt":{"cyberværn":0.15},"dage":2500}}],"ai":1.5},
+   {"t":"Betal løsesummen","effekt":[{"kasse":-0.002},{"stab":-3}]}
+  ]},
+ {"id":"g_hede","hvem":"alle","titel":"Hedebølge","tekst":"40 grader i en uge. Skovene brænder, og de ældste dør.","enGang":false,"pause":2600,"ventetid":4200,"fra":"2003-01-01",
+  "valg": [
+   {"t":"Plant træer, og byg køling","effekt":[{"kasse":-0.006},{"ånd":{"id":"tilpas","navn":"Klimatilpasning","effekt":{"levevilkår":1.5},"dage":3600}}],"ai":1},
+   {"t":"Uddel vand","effekt":[{"befolkning":-0.0003},{"stab":-3}]}
+  ]},
+ {"id":"g_grøn","hvem":"alle","titel":"Vind eller kul?","tekst":"Et gammelt kulværk skal skiftes ud.","enGang":false,"pause":4200,"ventetid":3800,"fra":"1998-01-01","hvis":{"devOver":5},
+  "valg": [
+   {"t":"Havvindmøller","effekt":[{"kasse":-0.008},{"klima":-0.004},{"ånd":{"id":"vindkraft","navn":"Vindkraft","effekt":{"vækst":0.1,"klima":0.04},"dage":5000}}],"ai":1},
+   {"t":"Atomkraft","effekt":[{"kasse":-0.014},{"klima":-0.005},{"ånd":{"id":"nykraft","navn":"Nyt atomkraftværk","effekt":{"vækst":0.18},"dage":6000}}],"hvis":{"tek":"akraft"},"ai":0.6},
+   {"t":"Et nyt kulværk","effekt":[{"kasse":-0.003},{"klima":0.003},{"verdensmening":{"v":-2,"t":"Kul"}}],"ai":0.7}
+  ]},
+ {"id":"g_bolig","hvem":"alle","titel":"For dyrt at bo","tekst":"Unge bor hos deres forældre til de er 30.","enGang":false,"pause":4200,"ventetid":4500,"fra":"1965-01-01","hvis":{"devOver":10,"krig":false},
+  "valg": [
+   {"t":"Byg almene boliger","effekt":[{"kasse":-0.012},{"stab":3},{"ånd":{"id":"boliger","navn":"Nye boliger","effekt":{"levevilkår":2},"dage":4000}}]},
+   {"t":"Giv skattefradrag","effekt":[{"kasse":-0.006},{"støtte":{"demo_h":2}},{"ånd":{"id":"boble","navn":"Boligboble","effekt":{"vækst":0.25},"dage":900}}]},
+   {"t":"Markedet finder ud af det","effekt":[{"stab":-3}]}
+  ]},
+ {"id":"g_våbensag","hvem":"alle","titel":"Ordren","tekst":"Et land i krig vil købe våben kontant og stiller ikke spørgsmål.","enGang":false,"pause":4500,"ventetid":7000,"fra":"1947-01-01","hvis":{"devOver":4,"krig":false},
+  "valg": [
+   {"t":"Sælg","effekt":[{"kasse":0.012},{"verdensmening":{"v":-5,"t":"Sælger våben til hvem som helst"}}]},
+   {"t":"Nej tak","effekt":[{"verdensmening":{"v":2,"t":"Ansvarlig våbeneksport"}}],"ai":1.4}
+  ]},
+ {"id":"g_atomfejl","hvem":"alle","titel":"Falsk alarm","tekst":"En øvelse blev lagt ind i det forkerte system. I seks minutter troede alle, at det var alvor.","enGang":false,"pause":5000,"ventetid":5200,"fra":"1955-01-01","hvis":{"atom":true},
+  "valg": [
+   {"t":"Lav reglerne om","effekt":[{"stab":-1},{"spænding":-3},{"pk":-10}],"ai":2},
+   {"t":"Hemmeligstempl det","effekt":[{"pk":10},{"stab":1}]}
+  ]},
+ {"id":"g_astronaut","hvem":"alle","titel":"En af vores i rummet","tekst":"En pilot fra landet er udtaget til en rummission sammen med en stormagt.","enGang":false,"pause":9999,"ventetid":7000,"fra":"1978-01-01","hvis":{"devOver":6,"stormagt":false},
+  "valg": [
+   {"t":"Betal for pladsen","effekt":[{"kasse":-0.002},{"stab":4},{"forsk":{"gren":"rum","dage":60}}]},
+   {"t":"Sig pænt nej","effekt":[{"pk":8}]}
+  ]},
+ {"id":"g_nabo","hvem":"spiller","titel":"Middag med ambassadøren","tekst":"Kaffen er kold, men samtalen er god. Ambassadøren foreslår et tættere samarbejde.","enGang":false,"pause":2800,"ventetid":2400,"hvis":{"krig":false},
+  "valg": [
+   {"t":"Kultur og studenter","effekt":[{"verdensmening":{"v":3,"t":"Udveksling"}},{"kasse":-0.001}]},
+   {"t":"Handel","effekt":[{"ånd":{"id":"handelsaftale","navn":"Ny handelsaftale","effekt":{"vækst":0.12},"dage":1500}}]},
+   {"t":"Fælles øvelser","effekt":[{"krigs":3},{"ånd":{"id":"fælles","navn":"Fælles øvelser","effekt":{"org":0.03},"dage":1200}}]}
+  ]}
+]
