@@ -15,7 +15,7 @@ export function affyr(w: Verden, id: string, t: string) {
   vælg(w, b, t, aiValg(w, b, t));
 }
 export function aiValg(w: Verden, b: any, t: string): number { const m = b.valg.map((v: any, i: number) => ({ v, i })).filter((x: any) => opfyldt(w, t, x.v.hvis)); if (!m.length) return 0; if (w.historisk) { const h = m.find((x: any) => x.v.hist); if (h) return h.i; } let s = 0; const g = m.map((x: any) => { const q = Math.max(0, x.v.ai ?? (x.v.hist ? 2.2 : 1)); s += q; return q; }); let r = rnd(w) * s; for (let i = 0; i < m.length; i++) { r -= g[i]; if (r <= 0) return m[i].i; } return m[0].i; }
-export function vælg(w: Verden, b: any, t: string, i: number) { const v = b.valg[i]; if (!v) return; if (b.straks) udfør(w, t, b.straks, b.titel); udfør(w, t, v.effekt, b.titel); if (t === w.spiller || (b.vigtig || 0) >= 2) linje(w, t, b.kort || b.titel, 'begivenhed'); }
+export function vælg(w: Verden, b: any, t: string, i: number) { const v = b.valg[i]; if (!v) return; if (b.straks) udfør(w, t, b.straks, b.titel); udfør(w, t, v.effekt, b.titel); if ((t === w.spiller && !flere(b)) || (b.vigtig || 0) >= 2) linje(w, t, b.kort || b.titel, 'begivenhed'); }
 /** Svar fra spilleren på en ventende begivenhed */
 export function svar(w: Verden, nr: number, i: number) { const a = w.begivenheder[nr]; if (!a) return; w.begivenheder.splice(nr, 1); if (a.data?.nyhed) return; if (SÆR[a.id]) { SÆR[a.id].svar(w, a, i); return; } const b = BEGID[a.id]; if (b && opfyldt(w, a.land, b.valg[i]?.hvis)) vælg(w, b, a.land, i); }
 export const SÆR: Record<string, { tekst: (w: Verden, a: AktivBegivenhed) => { titel: string; tekst: string; valg: { t: string; tip?: string[] }[]; billede?: string }; svar: (w: Verden, a: AktivBegivenhed, i: number) => void }> = {

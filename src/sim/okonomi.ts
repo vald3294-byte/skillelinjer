@@ -60,7 +60,7 @@ import { TEKID } from './data2'; const TEKV = (id: string) => TEKID[id]?.effekt?
 export const alleSanktioner = (w: Verden, t: string) => { const l: string[] = []; for (const o in w.L) if (w.L[o].findes && w.rel[o + '>' + t]?.sanktion) l.push(o); return l.slice(0, 12); };
 /** Faldne og invalider mangler i årgangene, indtil nye vokser op */
 export const varigeTab = (c: Land) => Math.max(0, c.tab - ((c.ai.helet as number) || 0)) * 0.35;
-export function klarStart(w: Verden) { for (const c of alle(w)) { c.mand = Math.max(0, mandMax(w, c.id) - c.mandBrugt - varigeTab(c)); c.lev = levLinjer(w, c.id).reduce((s, x) => s + x[1], 0); } }
+export function klarStart(w: Verden) { for (const c of alle(w)) { c.mand = Math.max(0, mandMax(w, c.id) - c.mandBrugt - varigeTab(c)); c.lev = klem(levLinjer(w, c.id).reduce((s, x) => s + x[1], 0), 0, 100); } }
 export const folkevækst = (dev: number, år: number) => { let v = klem(2.45 - 0.86 * Math.log(Math.max(0.5, dev) / 0.8), -0.15, 2.5); v *= år < 1946 ? 0.5 : år < 1972 ? 1.1 : år < 1995 ? 0.98 : år < 2010 ? 0.82 : 0.7; return v; };
 
 export function økonomiMåned(w: Verden, t: string) {
@@ -71,7 +71,7 @@ export function økonomiMåned(w: Verden, t: string) {
   const s = sum(w, t); if (!iKrig(w, t) && g > 1 && s.civ + s.mil + s.dok < Math.sqrt(c.bnp) * 4.2 && (w.dag / 30 | 0) % 7 === (c.navn.length % 7)) { const l = regAf(w, t).filter((i) => w.R[i].ctrl === t && brugtPlads(w, i) < pladser(w, i)); if (l.length) w.R[l.sort((a, b) => pladser(w, b) - brugtPlads(w, b) - pladser(w, a) + brugtPlads(w, a))[0]].civ++; }
   if (c.kasse < 0) c.kasse *= 0.997; if (c.kasse < -c.bnp * 2.2) { c.kasse = -c.bnp * 0.8; c.stab = Math.max(5, c.stab - 14); c.ånder = c.ånder.filter((x) => x.id !== 'bankerot'); c.ånder.push({ id: 'bankerot', navn: 'Statsbankerot', effekt: { vækst: -0.8, forbrug: 0.05 }, til: w.dag + 1500 }); modSnavs(w, t); linje(w, t, 'Staten gik bankerot', 'politik'); if (t === w.spiller) stop(w, 'Staten er gået bankerot. Långiverne taber deres penge, og tilliden er væk.'); } if (c.kasse > c.bnp * 2) c.kasse = c.bnp * 2; if (c.kasse > c.bnp * 0.35) c.kasse = c.kasse * 0.97 + c.bnp * 0.35 * 0.03;
   for (const i of regAf(w, t)) if (w.R[i].infra < Math.min(9, 1 + w.R[i].dev * 0.55) && w.R[i].ctrl === t && (w.dag + i) % 9 === 0) w.R[i].infra++;
-  if (år > 1995 && s.dev > 8) w.klima += c.bnp * 1.1e-7 * (1 - klem(M(w, t, 'klima') * 0.4, 0, 0.9)); else if (år > 1950) w.klima += c.bnp * 0.9e-7; c.lev = levLinjer(w, t).reduce((a, l) => a + l[1], 0);
+  if (år > 1995 && s.dev > 8) w.klima += c.bnp * 1.1e-7 * (1 - klem(M(w, t, 'klima') * 0.4, 0, 0.9)); else if (år > 1950) w.klima += c.bnp * 0.9e-7; c.lev = klem(levLinjer(w, t).reduce((a, l) => a + l[1], 0), 0, 100);
 }
 export function levLinjer(w: Verden, t: string): Linje[] { const c = w.L[t], s = sum(w, t); const l: Linje[] = [['Velstand pr. indbygger', klem(Math.log(1 + s.dev) * 17, 0, 68)], ['Stabilitet', (c.stab - 50) * 0.18]]; const m = M(w, t, 'levevilkår'); if (m) l.push(['Love, styreform og teknologi', klem(m, -45, 40)]); if (iKrig(w, t)) l.push(['Krig', -8]); const tab = c.civTab / Math.max(1, s.pop); if (tab > 0.002) l.push(['Civile tab', -Math.min(20, tab * 300)]); return l; }
 
