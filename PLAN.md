@@ -1,0 +1,34 @@
+# SKILLELINJER 1936–2026 — plan
+
+Strategispil i browseren. TypeScript + Vite + PixiJS. Al simulation kører i en Web Worker.
+Eget navn, design, tekster, grafik og lyd.
+
+## Arkitektur
+- `tools/byg-kort.mjs` – Natural Earth admin-1 → 400-600 regioner (svag computer) → `data/kort/*.json`
+- `data/` – alt indhold som JSON (lande, teknologi, mål, begivenheder, love, enheder, havzoner)
+- `src/sim/` – ren TypeScript uden grafik. Samme kode i worker og i test. Alt tilfældigt har startværdi.
+- `src/worker.ts` – kører simulationen og sender billeder af tilstanden til brugerfladen
+- `src/map/` – Pixi-kort: ét mesh for alle regioner, farver slås op i en lille tekstur
+- `src/ui/` – kommandobordet (DOM), forklaringer ved musen, guide, resultatskærm
+- `tools/simtest.ts` – AI spiller alle lande 1936–2026 med mange startværdier
+
+## Krav fra brugeren undervejs
+- Spilles kun i Chrome på en Chromebook. Statisk hjemmeside på GitHub Pages via GitHub Actions ved ændring af `main`.
+- Vite `base` sættes ud fra repositoriets navn.
+- 400-600 regioner. Indstilling for lav grafik.
+- Gem i browseren (IndexedDB) og hent/indlæs gemte spil som fil.
+
+## Trin
+- [ ] 1 Kort og tid
+- [ ] 2 Økonomi
+- [ ] 3 Hær, forsyning og kamp
+- [ ] 4 AI-lande
+- [ ] 5 Diplomati og fred
+- [ ] 6 Forskning og nationale mål
+- [ ] 7 Flåde og fly
+- [ ] 8 Begivenheder (mindst 150)
+- [ ] 9 Tiden efter 1945
+- [ ] 10 Guide, lyd, resultatskærm, finpudsning
+- [ ] Simulationstest med mindst 20 startværdier
+- [ ] GitHub Pages-workflow
+- [ ] Browsertest: start, spil til 2026, gem/hent, resultatskærm, tom fejlkonsol

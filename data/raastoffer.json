@@ -1,0 +1,809 @@
+{
+ "start": {
+  "USA_TEXAS": {
+   "olie": 90
+  },
+  "USA_TULSA": {
+   "olie": 40,
+   "bauxit": 12
+  },
+  "USA_CALIFORNIA": {
+   "olie": 40
+  },
+  "USA_NEW_ORLEANS": {
+   "olie": 18
+  },
+  "AZE_BAKU": {
+   "olie": 56
+  },
+  "RUS_UFA": {
+   "olie": 4
+  },
+  "RUS_CHECHNYA": {
+   "olie": 8
+  },
+  "VEN_MARACAIBO": {
+   "olie": 45
+  },
+  "ROU_PLOIESTI": {
+   "olie": 28
+  },
+  "IRN_SHIRAZ": {
+   "olie": 22
+  },
+  "IRQ_AL_HILLAH": {
+   "olie": 8
+  },
+  "MEX_PUEBLA": {
+   "olie": 14
+  },
+  "IDN_PALEMBANG": {
+   "olie": 14,
+   "bauxit": 6,
+   "gummi": 14
+  },
+  "IDN_PONTIANAK": {
+   "olie": 8
+  },
+  "MYS_KUCHING": {
+   "olie": 4,
+   "gummi": 6
+  },
+  "BRN_BANDAR_SERI_BEGAWA": {
+   "olie": 3
+  },
+  "TTO_PORT_OF_SPAIN": {
+   "olie": 4
+  },
+  "COL_MEDELLIN": {
+   "olie": 6
+  },
+  "PER_CHICLAYO": {
+   "olie": 4
+  },
+  "ARG_NEUQUEN": {
+   "olie": 5
+  },
+  "MMR_MONYWA": {
+   "olie": 3
+  },
+  "DEU_BREMEN": {
+   "olie": 2,
+   "jern": 10
+  },
+  "AUT_WIEN": {
+   "olie": 1
+  },
+  "UKR_L_VIV": {
+   "olie": 2
+  },
+  "BHR_MANAMA": {
+   "olie": 2
+  },
+  "EGY_GIZA": {
+   "olie": 1
+  },
+  "HUN_SZEGED": {
+   "olie": 1
+  },
+  "JPN_AKITA": {
+   "olie": 2
+  },
+  "ALB_TIRANA": {
+   "olie": 1,
+   "metal": 2
+  },
+  "GBR_NEWCASTLE": {
+   "kul": 30
+  },
+  "GBR_CARDIFF": {
+   "kul": 26
+  },
+  "GBR_SHEFFIELD": {
+   "kul": 24,
+   "jern": 10
+  },
+  "DEU_NORDRHEIN_WESTFALE": {
+   "kul": 60,
+   "jern": 8
+  },
+  "DEU_SACHSEN": {
+   "kul": 20,
+   "uran": 4
+  },
+  "DEU_SAARLAND": {
+   "kul": 12
+  },
+  "POL_OVRE_SCHLESIEN": {
+   "kul": 34,
+   "jern": 4
+  },
+  "POL_WROCLAW": {
+   "kul": 16
+  },
+  "FRA_LILLE": {
+   "kul": 28
+  },
+  "BEL_LIEGE": {
+   "kul": 16
+  },
+  "CZE_OSTRAVA": {
+   "kul": 16
+  },
+  "UKR_DONETS_K": {
+   "kul": 36
+  },
+  "UKR_LUHANS_K": {
+   "kul": 26
+  },
+  "RUS_NOVOKUZNETSK": {
+   "kul": 28
+  },
+  "KAZ_QARAGHANDY": {
+   "kul": 12
+  },
+  "USA_PHILADELPHIA": {
+   "kul": 70
+  },
+  "USA_INDIANAPOLIS": {
+   "kul": 40
+  },
+  "USA_ILLINOIS": {
+   "kul": 22
+  },
+  "JPN_FUKUOKA": {
+   "kul": 20
+  },
+  "JPN_HOKKAIDO": {
+   "kul": 10
+  },
+  "CHN_SHANXI": {
+   "kul": 18
+  },
+  "CHN_LIAONING": {
+   "kul": 18,
+   "jern": 14
+  },
+  "CHN_HEILONGJIANG": {
+   "kul": 8
+  },
+  "IND_PATNA": {
+   "kul": 16,
+   "jern": 14,
+   "uran": 2
+  },
+  "ZAF_JOHANNESBURG": {
+   "kul": 14,
+   "metal": 12,
+   "uran": 4
+  },
+  "AUS_SYDNEY": {
+   "kul": 12
+  },
+  "ESP_BILBAO": {
+   "kul": 8,
+   "jern": 16
+  },
+  "NLD_HAAG": {
+   "kul": 8
+  },
+  "TUR_SAMSUN": {
+   "kul": 4
+  },
+  "HUN_SZEKESFEHERVAR": {
+   "kul": 4,
+   "bauxit": 14
+  },
+  "CAN_ALBERTA": {
+   "kul": 6,
+   "uran": 4
+  },
+  "PRK_PYONGYANG": {
+   "kul": 4
+  },
+  "VNM_HAIPHONG": {
+   "kul": 4
+  },
+  "SRB_BEOGRAD": {
+   "kul": 4
+  },
+  "ROU_CLUJ_NAPOCA": {
+   "kul": 3,
+   "bauxit": 3
+  },
+  "BGR_SOFIA": {
+   "kul": 3
+  },
+  "CHN_BEIJING": {
+   "kul": 12
+  },
+  "CHN_SHANDONG": {
+   "kul": 8
+  },
+  "MEX_MONTERREY": {
+   "kul": 3
+  },
+  "CHL_CONCEPCION": {
+   "kul": 3
+  },
+  "COL_BOGOTA": {
+   "kul": 2
+  },
+  "SWE_UMEAA": {
+   "jern": 48
+  },
+  "FRA_STRASBOURG": {
+   "jern": 44
+  },
+  "USA_MINNEAPOLIS": {
+   "jern": 80
+  },
+  "USA_DETROIT": {
+   "jern": 20
+  },
+  "USA_ATLANTA": {
+   "jern": 14
+  },
+  "UKR_DNIPROPETROVS_K": {
+   "jern": 40,
+   "metal": 8
+  },
+  "RUS_CHELYABINSK": {
+   "jern": 26
+  },
+  "RUS_TULA": {
+   "jern": 12
+  },
+  "RUS_SVERDLOVSK": {
+   "jern": 14,
+   "bauxit": 8
+  },
+  "GBR_NOTTINGHAM": {
+   "jern": 18
+  },
+  "LUX_LUXEMBOURG": {
+   "jern": 12
+  },
+  "AUT_GRAZ": {
+   "jern": 8
+  },
+  "CHN_HUBEI": {
+   "jern": 8
+  },
+  "MYS_KUALA_LUMPUR": {
+   "jern": 10,
+   "gummi": 40
+  },
+  "NOR_TROMSO": {
+   "jern": 6
+  },
+  "BRA_BELO_HORIZONTE": {
+   "jern": 12
+  },
+  "CAN_NEWFOUNDLAND": {
+   "jern": 8
+  },
+  "CHL_ANTOFAGASTA": {
+   "jern": 6
+  },
+  "DZA_ALGIER": {
+   "jern": 10
+  },
+  "AUS_SOUTH_AUSTRALIA": {
+   "jern": 8,
+   "uran": 4
+  },
+  "CZE_PRAG": {
+   "jern": 5,
+   "uran": 4
+  },
+  "PRK_HAMHUNG": {
+   "jern": 5
+  },
+  "JPN_SENDAI": {
+   "jern": 5
+  },
+  "PHL_BAGUIO": {
+   "jern": 5
+  },
+  "SLE_FREETOWN": {
+   "jern": 5
+  },
+  "ITA_TORINO": {
+   "jern": 4
+  },
+  "LBR_MONROVIA": {
+   "jern": 1,
+   "gummi": 5
+  },
+  "VEN_CIUDAD_GUAYANA": {
+   "jern": 4
+  },
+  "TUR_TRABZON": {
+   "jern": 3
+  },
+  "FRA_NICE": {
+   "bauxit": 18
+  },
+  "HRV_SPLIT": {
+   "bauxit": 10
+  },
+  "GUY_GEORGETOWN": {
+   "bauxit": 16
+  },
+  "SUR_PARAMARIBO": {
+   "bauxit": 16
+  },
+  "GRC_ATTIKI": {
+   "bauxit": 5
+  },
+  "ITA_PESCARA": {
+   "bauxit": 6
+  },
+  "RUS_ST_PETERSBURG": {
+   "bauxit": 8
+  },
+  "GHA_ACCRA": {
+   "bauxit": 6
+  },
+  "JAM_KINGSTON": {
+   "bauxit": 6
+  },
+  "AUS_QUEENSLAND": {
+   "bauxit": 6
+  },
+  "GIN_CONAKRY": {
+   "bauxit": 5
+  },
+  "CHN_HENAN": {
+   "bauxit": 3
+  },
+  "BRA_BELEM": {
+   "bauxit": 3
+  },
+  "MYS_GEORGE_TOWN": {
+   "bauxit": 2,
+   "gummi": 40
+  },
+  "IDN_MEDAN": {
+   "gummi": 30
+  },
+  "LKA_JAFFNA": {
+   "gummi": 10
+  },
+  "VNM_SAIGON": {
+   "gummi": 12
+  },
+  "THA_BANGKOK": {
+   "gummi": 8
+  },
+  "BRA_MANAUS": {
+   "gummi": 5
+  },
+  "IND_CHENNAI": {
+   "gummi": 4
+  },
+  "KHM_PHNOM_PENH": {
+   "gummi": 4
+  },
+  "COD_LEOPOLDVILLE": {
+   "gummi": 2
+  },
+  "NGA_BENIN_CITY": {
+   "gummi": 2
+  },
+  "CHN_JIANGXI": {
+   "metal": 14
+  },
+  "CHN_HUNAN": {
+   "metal": 12,
+   "uran": 2
+  },
+  "TUR_IZMIR": {
+   "metal": 8
+  },
+  "ZWE_SALISBURY": {
+   "metal": 10
+  },
+  "PRT_PORTO": {
+   "metal": 7
+  },
+  "ESP_VIGO": {
+   "metal": 5
+  },
+  "BOL_LA_PAZ": {
+   "metal": 8
+  },
+  "MMR_MAWLAMYINE": {
+   "metal": 8
+  },
+  "RUS_PERM": {
+   "metal": 10
+  },
+  "KAZ_URALSK": {
+   "metal": 8
+  },
+  "GEO_TBILISI": {
+   "metal": 8
+  },
+  "IND_BHILAI": {
+   "metal": 6
+  },
+  "COD_KATANGA": {
+   "metal": 10,
+   "uran": 10
+  },
+  "PER_LIMA": {
+   "metal": 5
+  },
+  "USA_COLORADO": {
+   "metal": 10
+  },
+  "USA_NEVADA": {
+   "metal": 6
+  },
+  "CAN_ONTARIO": {
+   "metal": 14
+  },
+  "CUB_SANTIAGO_DE_CUBA": {
+   "metal": 5
+  },
+  "PHL_BACOLOD": {
+   "metal": 5
+  },
+  "NCL_NOUMEA": {
+   "metal": 5
+  },
+  "SWE_UPPSALA": {
+   "metal": 3
+  },
+  "FIN_OULU": {
+   "metal": 3
+  },
+  "CHL_SANTIAGO": {
+   "metal": 5
+  },
+  "MEX_CULIACAN": {
+   "metal": 5
+  },
+  "SRB_NIS": {
+   "metal": 4
+  },
+  "GRC_THESSALONIKI": {
+   "metal": 3
+  },
+  "BRA_SALVADOR": {
+   "metal": 4,
+   "uran": 1
+  },
+  "AUS_WESTERN_AUSTRALIA": {
+   "metal": 4
+  },
+  "KOR_DAEGU": {
+   "metal": 3
+  },
+  "CAN_SASKATCHEWAN": {
+   "uran": 6
+  },
+  "USA_UTAH": {
+   "uran": 6
+  },
+  "USA_NEW_MEXICO": {
+   "uran": 5
+  },
+  "NAM_WINDHOEK": {
+   "uran": 4
+  },
+  "AUS_NORTHERN_TERRITORY": {
+   "uran": 5
+  },
+  "KAZ_SHYMKENT": {
+   "uran": 8
+  },
+  "UZB_TASJKENT": {
+   "uran": 4
+  },
+  "NER_NIAMEY": {
+   "uran": 4
+  },
+  "FRA_NANTES": {
+   "uran": 2
+  },
+  "CHN_XINJIANG": {
+   "uran": 3
+  },
+  "UKR_MYKOLAYIV": {
+   "uran": 2
+  },
+  "RUS_CHITA": {
+   "uran": 5
+  },
+  "GAB_LIBREVILLE": {
+   "uran": 2
+  }
+ },
+ "fund": [
+  {
+   "år": 1938,
+   "region": "KWT_KUWAIT_CITY",
+   "res": "olie",
+   "mængde": 16
+  },
+  {
+   "år": 1938,
+   "region": "SAU_ASH_SHARQIYAH",
+   "res": "olie",
+   "mængde": 10
+  },
+  {
+   "år": 1948,
+   "region": "SAU_ASH_SHARQIYAH",
+   "res": "olie",
+   "mængde": 60
+  },
+  {
+   "år": 1946,
+   "region": "RUS_UFA",
+   "res": "olie",
+   "mængde": 26
+  },
+  {
+   "år": 1950,
+   "region": "KWT_KUWAIT_CITY",
+   "res": "olie",
+   "mængde": 30
+  },
+  {
+   "år": 1955,
+   "region": "CHN_HEILONGJIANG",
+   "res": "olie",
+   "mængde": 2
+  },
+  {
+   "år": 1960,
+   "region": "CHN_HEILONGJIANG",
+   "res": "olie",
+   "mængde": 30
+  },
+  {
+   "år": 1957,
+   "region": "DZA_ARAK",
+   "res": "olie",
+   "mængde": 16
+  },
+  {
+   "år": 1958,
+   "region": "NGA_BENIN_CITY",
+   "res": "olie",
+   "mængde": 22
+  },
+  {
+   "år": 1959,
+   "region": "LBY_MISRATA",
+   "res": "olie",
+   "mængde": 24
+  },
+  {
+   "år": 1962,
+   "region": "ARE_DUBAI",
+   "res": "olie",
+   "mængde": 26
+  },
+  {
+   "år": 1964,
+   "region": "RUS_KHANTY_MANSIY",
+   "res": "olie",
+   "mængde": 90
+  },
+  {
+   "år": 1970,
+   "region": "RUS_YAMAL_NENETS",
+   "res": "olie",
+   "mængde": 40
+  },
+  {
+   "år": 1950,
+   "region": "QAT_DOHA",
+   "res": "olie",
+   "mængde": 10
+  },
+  {
+   "år": 1968,
+   "region": "USA_ALASKA",
+   "res": "olie",
+   "mængde": 26
+  },
+  {
+   "år": 1971,
+   "region": "NOR_STAVANGER",
+   "res": "olie",
+   "mængde": 34
+  },
+  {
+   "år": 1974,
+   "region": "GBR_ABERDEEN",
+   "res": "olie",
+   "mængde": 28
+  },
+  {
+   "år": 1972,
+   "region": "DNK_FYN_OG_SONDERJYLLA",
+   "res": "olie",
+   "mængde": 4
+  },
+  {
+   "år": 1976,
+   "region": "MEX_PUEBLA",
+   "res": "olie",
+   "mængde": 34
+  },
+  {
+   "år": 1968,
+   "region": "AGO_LUANDA",
+   "res": "olie",
+   "mængde": 14
+  },
+  {
+   "år": 1967,
+   "region": "OMN_MUSCAT",
+   "res": "olie",
+   "mængde": 10
+  },
+  {
+   "år": 1953,
+   "region": "IRQ_BASRA",
+   "res": "olie",
+   "mængde": 34
+  },
+  {
+   "år": 1955,
+   "region": "IRN_SHIRAZ",
+   "res": "olie",
+   "mængde": 30
+  },
+  {
+   "år": 1967,
+   "region": "CAN_ALBERTA",
+   "res": "olie",
+   "mængde": 24
+  },
+  {
+   "år": 1980,
+   "region": "BRA_RIO_DE_JANEIRO",
+   "res": "olie",
+   "mængde": 12
+  },
+  {
+   "år": 2007,
+   "region": "BRA_RIO_DE_JANEIRO",
+   "res": "olie",
+   "mængde": 24
+  },
+  {
+   "år": 1993,
+   "region": "KAZ_URALSK",
+   "res": "olie",
+   "mængde": 24
+  },
+  {
+   "år": 1999,
+   "region": "SDN_KASSALA",
+   "res": "olie",
+   "mængde": 5
+  },
+  {
+   "år": 2010,
+   "region": "USA_FARGO",
+   "res": "olie",
+   "mængde": 30
+  },
+  {
+   "år": 2011,
+   "region": "USA_TEXAS",
+   "res": "olie",
+   "mængde": 50
+  },
+  {
+   "år": 1995,
+   "region": "AZE_BAKU",
+   "res": "olie",
+   "mængde": 10
+  },
+  {
+   "år": 2019,
+   "region": "GUY_GEORGETOWN",
+   "res": "olie",
+   "mængde": 12
+  },
+  {
+   "år": 1960,
+   "region": "AUS_WESTERN_AUSTRALIA",
+   "res": "jern",
+   "mængde": 60
+  },
+  {
+   "år": 1967,
+   "region": "BRA_BELEM",
+   "res": "jern",
+   "mængde": 40
+  },
+  {
+   "år": 1962,
+   "region": "AUS_QUEENSLAND",
+   "res": "bauxit",
+   "mængde": 30
+  },
+  {
+   "år": 1960,
+   "region": "GIN_CONAKRY",
+   "res": "bauxit",
+   "mængde": 30
+  },
+  {
+   "år": 1952,
+   "region": "JAM_KINGSTON",
+   "res": "bauxit",
+   "mængde": 16
+  },
+  {
+   "år": 1975,
+   "region": "CHN_SHANXI",
+   "res": "kul",
+   "mængde": 40
+  },
+  {
+   "år": 1985,
+   "region": "CHN_INDRE_MONGOLIET",
+   "res": "kul",
+   "mængde": 40
+  },
+  {
+   "år": 1990,
+   "region": "IDN_PONTIANAK",
+   "res": "kul",
+   "mængde": 30
+  },
+  {
+   "år": 1970,
+   "region": "AUS_QUEENSLAND",
+   "res": "kul",
+   "mængde": 26
+  },
+  {
+   "år": 1985,
+   "region": "CHN_INDRE_MONGOLIET",
+   "res": "metal",
+   "mængde": 24
+  },
+  {
+   "år": 1990,
+   "region": "COD_KATANGA",
+   "res": "metal",
+   "mængde": 16
+  },
+  {
+   "år": 2010,
+   "region": "CHL_ANTOFAGASTA",
+   "res": "metal",
+   "mængde": 12
+  },
+  {
+   "år": 2012,
+   "region": "AUS_WESTERN_AUSTRALIA",
+   "res": "metal",
+   "mængde": 12
+  },
+  {
+   "år": 1965,
+   "region": "THA_BANGKOK",
+   "res": "gummi",
+   "mængde": 20
+  },
+  {
+   "år": 1985,
+   "region": "IDN_PALEMBANG",
+   "res": "gummi",
+   "mængde": 16
+  }
+ ]
+}

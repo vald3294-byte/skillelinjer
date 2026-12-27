@@ -1,0 +1,30 @@
+{
+  "name": "skillelinjer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test:data": "tsx tools/tjek-data.ts",
+    "test:sim": "tsx tools/simtest.ts",
+    "kort": "node --max-old-space-size=6000 tools/byg-kort.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans": "^6.0.1",
+    "@fontsource/saira-condensed": "^6.0.1",
+    "earcut": "^3.3.0",
+    "pixi.js": "^8.24.0"
+  },
+  "devDependencies": {
+    "@types/earcut": "^3.0.0",
+    "@types/node": "^26.6.12",
+    "topojson-client": "^3.1.0",
+    "topojson-server": "^3.0.1",
+    "topojson-simplify": "^3.0.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
