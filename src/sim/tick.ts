@@ -13,7 +13,7 @@ import { målUge } from './maal';
 import { begDag } from './begivenheder';
 import { koldUge, verdenUge, oprørVandt } from './koldkrig';
 import { diploMåned, kravDag } from './diplomati';
-import { krigstilstand, krigSlutTjek } from './krig';
+import { krigstilstand, krigSlutTjek, forsvind } from './krig';
 import { byggeAI, produktionAI, hærstørrelseAI, loveAI, udenrigsAI, handelAI } from './ai';
 import { hærstyrke } from './verden';
 
@@ -28,7 +28,7 @@ export function døgn(w: Verden) {
     if (krig ? (d + i) % 6 === 1 : (d + i) % 45 === 1) { if (!spil || a.autoGeneral) hærAI(w, t); } if (krig ? (d + i) % 10 === 2 : (d + i) % 60 === 2) { if (!spil || a.autoFlåde) flådeAI(w, t); if (!spil || a.autoFly) luftAI(w, t); }
   }
   for (const h of w.H) if ((d + h.id) % (iKrig(w, h.c) ? (h.c === w.spiller ? 2 : 3) : h.c === w.spiller ? 6 : 25) === 0) hærPlan(w, h);
-  if (d % 7 === 0) { verdenUge(w); kravDag(w); krigSlutTjek(w); } if (d % 15 === 0) handelTjek(w); if (d % 30 === 0) { diploMåned(w); krigstilstand(w); for (const c of alle(w)) if (c.ai.dødePop) { const s = sum(w, c.id).hjemPop; const p = Math.min(0.02, c.ai.dødePop / Math.max(1, s)); for (const r of w.R) if (r.ejer === c.id) r.pop *= 1 - p; c.ai.dødePop = 0; } }
+  if (d % 7 === 0) { verdenUge(w); kravDag(w); krigSlutTjek(w); } if (d % 15 === 0) handelTjek(w); if (d % 30 === 0) { diploMåned(w); krigstilstand(w); for (const c of alle(w)) if (c.id !== w.spiller && !c.eksil && !iKrig(w, c.id) && !w.R.some((r) => r.ejer === c.id)) forsvind(w, c.id); for (const c of alle(w)) if (c.ai.dødePop) { const s = sum(w, c.id).hjemPop; const p = Math.min(0.02, c.ai.dødePop / Math.max(1, s)); for (const r of w.R) if (r.ejer === c.id) r.pop *= 1 - p; c.ai.dødePop = 0; } }
   const t = datoAf(d); if (t.getUTCDate() === 1 && t.getUTCMonth() === 0) år(w); if (d >= SLUTDAG) { w.slut = true; årsstatus(w, 2027); w.stop.push('Året er 2026. Din tid ved magten er forbi.'); }
 }
 function årsstatus(w: Verden, å: number) { for (const c of alle(w)) { c.hist.push({ år: å - 1, bnp: Math.round(c.bnp * 10) / 10, pop: Math.round(sum(w, c.id).pop), mil: Math.round(hærstyrke(w, c.id)), stab: Math.round(c.stab), lev: Math.round(c.lev) }); } }
