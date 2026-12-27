@@ -1,0 +1,49 @@
+{
+"poster":{"regering":"Regeringsleder","økonomi":"Økonomiminister","forsvar":"Forsvarsminister","udenrigs":"Udenrigsminister","efterretning":"Efterretningschef"},
+"typer":[
+ {"id":"brobygger","post":"regering","navn":"Brobygger","effekt":{"stab":6}},
+ {"id":"agitator","post":"regering","navn":"Folketaler","effekt":{"krigsstøtte":8}},
+ {"id":"administrator","post":"regering","navn":"Administrator","effekt":{"pk":0.25}},
+ {"id":"reformator","post":"regering","navn":"Reformator","effekt":{"vækst":0.25,"levevilkår":4}},
+ {"id":"industrimand","post":"økonomi","navn":"Industrimand","effekt":{"byg":0.12}},
+ {"id":"rustningschef","post":"økonomi","navn":"Rustningschef","effekt":{"prod":0.12}},
+ {"id":"finansmand","post":"økonomi","navn":"Finansmand","effekt":{"skat":0.012}},
+ {"id":"planlægger","post":"økonomi","navn":"Planlægger","effekt":{"byg":0.06,"ressource":0.08}},
+ {"id":"organisator","post":"forsvar","navn":"Organisator","effekt":{"org":0.06}},
+ {"id":"offensiv","post":"forsvar","navn":"Offensiv tænker","effekt":{"angreb":0.06}},
+ {"id":"defensiv","post":"forsvar","navn":"Fæstningsbygger","effekt":{"forsvar":0.08}},
+ {"id":"logistiker","post":"forsvar","navn":"Logistiker","effekt":{"forsyning":-0.12}},
+ {"id":"admiral","post":"forsvar","navn":"Flådens mand","effekt":{"flåde":0.1}},
+ {"id":"diplomat","post":"udenrigs","navn":"Forhandler","effekt":{"diplomati":0.25}},
+ {"id":"handelsmand","post":"udenrigs","navn":"Handelsrejsende","effekt":{"vækst":0.12,"diplomati":0.1}},
+ {"id":"høg","post":"udenrigs","navn":"Høg","effekt":{"kravtid":-0.25}},
+ {"id":"spionmester","post":"efterretning","navn":"Spionmester","effekt":{"spion":0.25}},
+ {"id":"vagthund","post":"efterretning","navn":"Vagthund","effekt":{"kontraspion":0.25}},
+ {"id":"kodebryder","post":"efterretning","navn":"Kodebryder","effekt":{"spion":0.12,"angreb":0.02}}
+],
+"personer":{
+ "DEU":{"økonomi":["Hjalmar Schacht","Walther Funk"],"forsvar":["Werner von Blomberg","Wilhelm Keitel"],"udenrigs":["Konstantin von Neurath","Joachim von Ribbentrop"],"efterretning":["Wilhelm Canaris"]},
+ "GBR":{"økonomi":["Neville Chamberlain","John Simon"],"forsvar":["Duff Cooper","Leslie Hore-Belisha"],"udenrigs":["Anthony Eden","Lord Halifax"],"efterretning":["Hugh Sinclair","Stewart Menzies"]},
+ "FRA":{"økonomi":["Marcel Régnier","Paul Reynaud"],"forsvar":["Édouard Daladier","Maurice Gamelin"],"udenrigs":["Pierre-Étienne Flandin","Georges Bonnet"],"efterretning":["Louis Rivet"]},
+ "SUN":{"økonomi":["Sergo Ordzjonikidze","Nikolaj Voznesenskij"],"forsvar":["Kliment Vorosjilov","Semjon Timosjenko"],"udenrigs":["Maksim Litvinov","Vjatjeslav Molotov"],"efterretning":["Jan Berzin","Filipp Golikov"]},
+ "USA":{"økonomi":["Henry Morgenthau Jr.","Jesse Jones"],"forsvar":["George Dern","Henry Stimson"],"udenrigs":["Cordell Hull","Sumner Welles"],"efterretning":["J. Edgar Hoover","William Donovan"]},
+ "ITA":{"økonomi":["Paolo Thaon di Revel","Felice Guarneri"],"forsvar":["Pietro Badoglio","Rodolfo Graziani"],"udenrigs":["Galeazzo Ciano","Dino Grandi"],"efterretning":["Mario Roatta"]},
+ "JPN":{"økonomi":["Korekiyo Takahashi","Eiichi Baba"],"forsvar":["Yoshiyuki Kawashima","Hisaichi Terauchi"],"udenrigs":["Koki Hirota","Hachiro Arita"],"efterretning":["Kenji Doihara"]},
+ "CHN":{"økonomi":["H.H. Kung","T.V. Soong"],"forsvar":["He Yingqin","Bai Chongxi"],"udenrigs":["Zhang Qun","Wang Chonghui"],"efterretning":["Dai Li"]},
+ "POL":{"økonomi":["Eugeniusz Kwiatkowski"],"forsvar":["Tadeusz Kasprzycki","Edward Rydz-Śmigły"],"udenrigs":["Józef Beck"],"efterretning":["Tadeusz Pełczyński"]},
+ "DNK":{"økonomi":["H.P. Hansen","Vilhelm Buhl"],"forsvar":["Alsing Andersen"],"udenrigs":["Peter Munch","Erik Scavenius"],"efterretning":["Generalstabens efterretningssektion"]}
+},
+"generaler":{
+ "DEU":["Gerd von Rundstedt","Fedor von Bock","Wilhelm Leeb","Erich von Manstein","Heinz Guderian","Erwin Rommel","Günther von Kluge","Walter Model"],
+ "GBR":["John Gort","Alan Brooke","Archibald Wavell","Bernard Montgomery","Harold Alexander","William Slim"],
+ "FRA":["Alphonse Georges","Gaston Billotte","André Prételat","Maxime Weygand","Charles de Gaulle","Jean de Lattre"],
+ "SUN":["Mikhail Tukhatjevskij","Georgij Zjukov","Semjon Budjonnyj","Konstantin Rokossovskij","Ivan Konev","Aleksandr Vasilevskij","Nikolaj Vatutin"],
+ "USA":["Douglas MacArthur","George C. Marshall","Dwight D. Eisenhower","George S. Patton","Omar Bradley","Mark W. Clark"],
+ "ITA":["Rodolfo Graziani","Ugo Cavallero","Giovanni Messe","Italo Gariboldi"],
+ "JPN":["Shunroku Hata","Tomoyuki Yamashita","Masaharu Homma","Yasuji Okamura","Hisaichi Terauchi","Tadamichi Kuribayashi"],
+ "CHN":["Li Zongren","Bai Chongxi","Chen Cheng","Xue Yue","Zhang Zizhong","Du Yuming"],
+ "POL":["Edward Rydz-Śmigły","Kazimierz Sosnkowski","Tadeusz Kutrzeba","Władysław Anders","Stanisław Maczek"],
+ "DNK":["William Prior","Ebbe Gørtz","Frode Hertel"]
+},
+"fornavne":["A.","B.","C.","E.","F.","G.","H.","J.","K.","L.","M.","N.","P.","R.","S.","T.","V.","W."]
+}

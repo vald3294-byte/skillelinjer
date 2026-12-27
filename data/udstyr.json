@@ -1,0 +1,53 @@
+{
+"udstyr":{
+ "gevær":{"navn":"Infanteriudstyr","ic":0.5,"res":{"jern":2},"gruppe":"land"},
+ "kanon":{"navn":"Artilleri","ic":4,"res":{"jern":2,"metal":1},"gruppe":"land"},
+ "panserværn":{"navn":"Panserværn","ic":4.5,"res":{"jern":2,"metal":2},"gruppe":"land"},
+ "luftværn":{"navn":"Luftværn","ic":4.5,"res":{"jern":2},"gruppe":"land"},
+ "køretøj":{"navn":"Lastbiler og køretøjer","ic":2.5,"res":{"jern":1,"gummi":2},"gruppe":"land"},
+ "kampvogn":{"navn":"Kampvogne","ic":11,"res":{"jern":3,"metal":2},"gruppe":"land"},
+ "helikopter":{"navn":"Kamphelikoptere","ic":26,"res":{"bauxit":3,"metal":2},"gruppe":"land","kræver":"helikopter"},
+ "jager":{"navn":"Jagerfly","ic":22,"res":{"bauxit":3,"gummi":1},"gruppe":"fly"},
+ "bomber":{"navn":"Bombefly","ic":38,"res":{"bauxit":4,"gummi":2},"gruppe":"fly"},
+ "angrebsfly":{"navn":"Angrebsfly","ic":24,"res":{"bauxit":3,"gummi":1},"gruppe":"fly"},
+ "drone":{"navn":"Droner","ic":7,"res":{"bauxit":1,"metal":2},"gruppe":"fly","kræver":"drone"},
+ "missil":{"navn":"Krydsermissiler","ic":30,"res":{"metal":3,"bauxit":1},"gruppe":"fly","kræver":"missil"}
+},
+"skibe":{
+ "hangarskib":{"navn":"Hangarskibe","ic":9000,"res":{"jern":4,"metal":2},"overflade":14,"luft":40,"asw":2,"hp":60,"mand":2.4},
+ "slagskib":{"navn":"Slagskibe","ic":9500,"res":{"jern":5,"metal":2},"overflade":40,"luft":6,"asw":0,"hp":90,"mand":1.6,"forældes":1950},
+ "krydser":{"navn":"Krydsere","ic":3200,"res":{"jern":3,"metal":1},"overflade":14,"luft":5,"asw":3,"hp":30,"mand":0.8},
+ "destroyer":{"navn":"Destroyere og fregatter","ic":950,"res":{"jern":2},"overflade":4,"luft":2,"asw":6,"hp":9,"mand":0.25},
+ "ubåd":{"navn":"Ubåde","ic":520,"res":{"jern":2},"overflade":2,"luft":0,"asw":0,"hp":5,"mand":0.06},
+ "konvoj":{"navn":"Transportskibe","ic":75,"res":{"jern":1},"overflade":0,"luft":0,"asw":0,"hp":1,"mand":0.05}
+},
+"bataljoner":{
+ "infanteri":{"navn":"Infanteri","mand":1.0,"udstyr":{"gevær":100},"blød":6,"hård":1,"forsvar":22,"gennembrud":3,"org":60,"bredde":2,"fart":4,"forsyning":0.06,"hårdhed":0},
+ "bjerg":{"navn":"Bjergtropper","mand":1.0,"udstyr":{"gevær":130},"blød":6,"hård":1,"forsvar":21,"gennembrud":4,"org":65,"bredde":2,"fart":4,"forsyning":0.06,"hårdhed":0,"terræn":{"bjerg":0.3,"bakker":0.15}},
+ "marine":{"navn":"Marineinfanteri","mand":1.0,"udstyr":{"gevær":140},"blød":7,"hård":1,"forsvar":21,"gennembrud":5,"org":65,"bredde":2,"fart":4,"forsyning":0.06,"hårdhed":0,"landgang":0.45},
+ "faldskærm":{"navn":"Faldskærmstropper","mand":1.0,"udstyr":{"gevær":140},"blød":6,"hård":1,"forsvar":18,"gennembrud":6,"org":70,"bredde":2,"fart":4,"forsyning":0.05,"hårdhed":0},
+ "motoriseret":{"navn":"Motoriseret infanteri","mand":1.0,"udstyr":{"gevær":100,"køretøj":40},"blød":7,"hård":1,"forsvar":23,"gennembrud":5,"org":60,"bredde":2,"fart":11,"forsyning":0.11,"hårdhed":0.1,"brændstof":0.4},
+ "mekaniseret":{"navn":"Mekaniseret infanteri","mand":1.0,"udstyr":{"gevær":100,"køretøj":90},"blød":10,"hård":4,"forsvar":32,"gennembrud":10,"org":60,"bredde":2,"fart":10,"forsyning":0.14,"hårdhed":0.45,"brændstof":0.7},
+ "kampvogn":{"navn":"Kampvogne","mand":0.5,"udstyr":{"kampvogn":50},"blød":17,"hård":14,"forsvar":8,"gennembrud":34,"org":12,"bredde":2,"fart":8,"forsyning":0.2,"hårdhed":0.9,"brændstof":1.2},
+ "artilleri":{"navn":"Artilleri","mand":0.5,"udstyr":{"kanon":36},"blød":25,"hård":2,"forsvar":10,"gennembrud":6,"org":0,"bredde":3,"fart":4,"forsyning":0.16,"hårdhed":0},
+ "panserværn":{"navn":"Panserværn","mand":0.5,"udstyr":{"panserværn":36},"blød":4,"hård":20,"forsvar":8,"gennembrud":1,"org":0,"bredde":1,"fart":4,"forsyning":0.1,"hårdhed":0},
+ "luftværn":{"navn":"Luftværn","mand":0.5,"udstyr":{"luftværn":36},"blød":4,"hård":6,"forsvar":4,"gennembrud":1,"org":0,"bredde":1,"fart":4,"forsyning":0.08,"hårdhed":0,"luft":20},
+ "helikopter":{"navn":"Kamphelikoptere","mand":0.4,"udstyr":{"helikopter":24},"blød":22,"hård":26,"forsvar":10,"gennembrud":26,"org":20,"bredde":2,"fart":14,"forsyning":0.22,"hårdhed":0.5,"brændstof":1.4,"kræver":"helikopter"},
+ "dronehold":{"navn":"Dronehold","mand":0.4,"udstyr":{"drone":60},"blød":20,"hård":18,"forsvar":16,"gennembrud":6,"org":20,"bredde":1,"fart":8,"forsyning":0.08,"hårdhed":0,"kræver":"drone"}
+},
+"støtte":{
+ "ingeniør":{"navn":"Ingeniørkompagni","mand":0.3,"udstyr":{"gevær":10,"køretøj":4},"mod":{"forsvar":0.08,"flod":0.25}},
+ "rekognoscering":{"navn":"Rekognoscering","mand":0.3,"udstyr":{"gevær":20,"køretøj":6},"mod":{"angreb":0.05,"fart":0.05}},
+ "felthospital":{"navn":"Felthospital","mand":0.3,"udstyr":{"køretøj":10},"mod":{"tab":-0.2}},
+ "signal":{"navn":"Signalkompagni","mand":0.3,"udstyr":{"køretøj":6},"mod":{"org":0.08}},
+ "logistik":{"navn":"Logistikkompagni","mand":0.3,"udstyr":{"køretøj":14},"mod":{"forsyning":-0.2}},
+ "cyber":{"navn":"Elektronisk krigsførelse","mand":0.2,"udstyr":{"køretøj":8},"mod":{"angreb":0.08,"forsvar":0.08},"kræver":"cyber"}
+},
+"skabeloner":[
+ {"navn":"Infanteridivision","bat":{"infanteri":9,"artilleri":1},"støtte":["ingeniør"],"rolle":"inf"},
+ {"navn":"Let division","bat":{"infanteri":6},"støtte":[],"rolle":"let"},
+ {"navn":"Panserdivision","bat":{"kampvogn":5,"motoriseret":4},"støtte":["ingeniør","rekognoscering"],"rolle":"panser"},
+ {"navn":"Motoriseret division","bat":{"motoriseret":9},"støtte":["rekognoscering"],"rolle":"motor"},
+ {"navn":"Marinedivision","bat":{"marine":7},"støtte":["ingeniør"],"rolle":"marine"}
+]
+}

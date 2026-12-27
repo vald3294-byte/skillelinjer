@@ -1,0 +1,35 @@
+{
+"værnepligt":{"navn":"Værnepligt","valg":[
+ {"id":"ingen","navn":"Afvæbnet","effekt":{"mandskab":0.3,"vækst":0.2},"tekst":"Kun en lille vagtstyrke."},
+ {"id":"frivillig","navn":"Kun frivillige","effekt":{"mandskab":1.2,"vækst":0.1},"tekst":"Hvervet hær."},
+ {"id":"begrænset","navn":"Begrænset værnepligt","effekt":{"mandskab":2.5},"krav":{"krigsstøtte":10},"tekst":"Kort tjeneste for en del af årgangene."},
+ {"id":"almen","navn":"Almindelig værnepligt","effekt":{"mandskab":5,"vækst":-0.2,"prod":-0.03},"krav":{"krigsstøtte":25},"tekst":"Alle egnede årgange indkaldes."},
+ {"id":"udvidet","navn":"Udvidet værnepligt","effekt":{"mandskab":9,"vækst":-0.6,"prod":-0.08,"stab":-4},"krav":{"krigsstøtte":45,"krig":true},"tekst":"Også ældre årgange og reserver."},
+ {"id":"alle","navn":"Alle der kan","effekt":{"mandskab":14,"vækst":-1.5,"prod":-0.2,"stab":-12},"krav":{"krigsstøtte":60,"krig":true},"tekst":"Sidste udvej."}]},
+"økonomi":{"navn":"Økonomisk mobilisering","valg":[
+ {"id":"civil","navn":"Civil økonomi","effekt":{"forbrug":0.34,"vækst":0.4},"tekst":"Fabrikkerne laver varer til borgerne."},
+ {"id":"tidlig","navn":"Tidlig mobilisering","effekt":{"forbrug":0.27,"prod":0.05,"vækst":0.1},"krav":{"krigsstøtte":15},"tekst":"Rustningsordrer får forrang."},
+ {"id":"delvis","navn":"Delvis mobilisering","effekt":{"forbrug":0.22,"prod":0.12,"vækst":-0.3,"stab":-2},"krav":{"krigsstøtte":28},"tekst":"Staten styrer råvarerne."},
+ {"id":"krigs","navn":"Krigsøkonomi","effekt":{"forbrug":0.17,"prod":0.2,"vækst":-0.8,"stab":-4},"krav":{"krigsstøtte":45},"tekst":"Rationering og faste priser."},
+ {"id":"total","navn":"Total mobilisering","effekt":{"forbrug":0.12,"prod":0.28,"vækst":-1.4,"stab":-9,"mandskab":-1},"krav":{"krigsstøtte":65,"krig":true},"tekst":"Hele samfundet arbejder for krigen."}]},
+"handel":{"navn":"Handelspolitik","valg":[
+ {"id":"fri","navn":"Frihandel","effekt":{"udbud":0.8,"forskning":0.08,"vækst":0.35},"tekst":"Åbne markeder. 80 % af råstofferne kan købes af andre."},
+ {"id":"eksport","navn":"Eksportfokus","effekt":{"udbud":0.5,"forskning":0.04,"vækst":0.2},"tekst":"Halvdelen af råstofferne udbydes."},
+ {"id":"begrænset","navn":"Begrænset handel","effekt":{"udbud":0.25,"vækst":0},"tekst":"Told og kvoter."},
+ {"id":"lukket","navn":"Selvforsyning","effekt":{"udbud":0,"vækst":-0.4,"ressource":0.1},"tekst":"Intet sælges til udlandet."}]},
+"skat":{"navn":"Skat","valg":[
+ {"id":"lav","navn":"Lav skat","effekt":{"skat":0.14,"stab":4,"vækst":0.3},"tekst":"Få offentlige opgaver."},
+ {"id":"moderat","navn":"Moderat skat","effekt":{"skat":0.22},"tekst":"Balance mellem stat og marked."},
+ {"id":"høj","navn":"Høj skat","effekt":{"skat":0.31,"stab":-4,"vækst":-0.15},"tekst":"Bred velfærdsstat."},
+ {"id":"krigsskat","navn":"Krigsskat","effekt":{"skat":0.42,"stab":-10,"vækst":-0.6},"krav":{"krigsstøtte":35},"tekst":"Alt til fronten."}]},
+"social":{"navn":"Velfærd","valg":[
+ {"id":"ingen","navn":"Minimal hjælp","effekt":{"velfærd":0.03,"stab":-6,"levevilkår":-10},"tekst":"Fattighjælp og velgørenhed."},
+ {"id":"grund","navn":"Grundlæggende sikring","effekt":{"velfærd":0.075},"tekst":"Pension og sygehjælp til nogle."},
+ {"id":"bred","navn":"Bred velfærd","effekt":{"velfærd":0.13,"stab":6,"levevilkår":10,"vækst":-0.05},"tekst":"Skole, læge og pension til alle."},
+ {"id":"fuld","navn":"Fuld velfærdsstat","effekt":{"velfærd":0.2,"stab":11,"levevilkår":20,"vækst":-0.2},"tekst":"Dyr, men populær."}]},
+"frihed":{"navn":"Borgerrettigheder","valg":[
+ {"id":"frie","navn":"Frie borgere","effekt":{"stab":3,"vækst":0.15,"kontraspion":-0.1,"levevilkår":10},"tekst":"Fri presse og ret til at organisere sig.","kun":["demo"]},
+ {"id":"begrænset","navn":"Begrænsede rettigheder","effekt":{"kontraspion":0.05},"tekst":"Staten kan gribe ind mod medier og foreninger."},
+ {"id":"censur","navn":"Censur","effekt":{"stab":2,"krigsstøtte":5,"vækst":-0.15,"kontraspion":0.15,"levevilkår":-10},"tekst":"Aviser og post kontrolleres."},
+ {"id":"politistat","navn":"Politistat","effekt":{"stab":6,"krigsstøtte":5,"vækst":-0.35,"kontraspion":0.3,"pk":-0.2,"levevilkår":-22},"tekst":"Overvågning overalt. Vækst og levevilkår falder.","kun":["fasc","komm","auto"]}]}
+}

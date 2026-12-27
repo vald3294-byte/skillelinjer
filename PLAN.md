@@ -15,6 +15,7 @@ Eget navn, design, tekster, grafik og lyd.
 ## Krav fra brugeren undervejs
 - Spilles kun i Chrome på en Chromebook. Statisk hjemmeside på GitHub Pages via GitHub Actions ved ændring af `main`.
 - Vite `base` sættes ud fra repositoriets navn.
+- Kortets udseende: synligt terræn under landefarver, lysende grænser i landets farve, store buede landenavne, mørkeblåt hav (brugerens billede som stilreference – egne farver og egen grafik).
 - 400-600 regioner. Indstilling for lav grafik.
 - Gem i browseren (IndexedDB) og hent/indlæs gemte spil som fil.
 
