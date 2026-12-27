@@ -7,7 +7,7 @@ Eget navn, design, tekster, grafik og lyd.
 - `tools/byg-kort.mjs` – Natural Earth admin-1 → 400-600 regioner (svag computer) → `data/kort/*.json`
 - `data/` – alt indhold som JSON (lande, teknologi, mål, begivenheder, love, enheder, havzoner)
 - `src/sim/` – ren TypeScript uden grafik. Samme kode i worker og i test. Alt tilfældigt har startværdi.
-- `src/worker.ts` – kører simulationen og sender billeder af tilstanden til brugerfladen
+- `src/sim/arbejder.ts` – kører simulationen og sender billeder af tilstanden til brugerfladen
 - `src/map/` – Pixi-kort: ét mesh for alle regioner, farver slås op i en lille tekstur
 - `src/ui/` – kommandobordet (DOM), forklaringer ved musen, guide, resultatskærm
 - `tools/simtest.ts` – AI spiller alle lande 1936–2026 med mange startværdier
@@ -20,16 +20,16 @@ Eget navn, design, tekster, grafik og lyd.
 - Gem i browseren (IndexedDB) og hent/indlæs gemte spil som fil.
 
 ## Trin
-- [ ] 1 Kort og tid
-- [ ] 2 Økonomi
-- [ ] 3 Hær, forsyning og kamp
-- [ ] 4 AI-lande
-- [ ] 5 Diplomati og fred
-- [ ] 6 Forskning og nationale mål
-- [ ] 7 Flåde og fly
-- [ ] 8 Begivenheder (mindst 150)
-- [ ] 9 Tiden efter 1945
-- [ ] 10 Guide, lyd, resultatskærm, finpudsning
+- [x] 1 Kort og tid
+- [x] 2 Økonomi
+- [x] 3 Hær, forsyning og kamp
+- [x] 4 AI-lande
+- [x] 5 Diplomati og fred
+- [x] 6 Forskning og nationale mål
+- [x] 7 Flåde og fly
+- [x] 8 Begivenheder (mindst 150)
+- [x] 9 Tiden efter 1945
+- [x] 10 Guide, lyd, resultatskærm, finpudsning
 - [ ] Simulationstest med mindst 20 startværdier
-- [ ] GitHub Pages-workflow
+- [x] GitHub Pages-workflow
 - [ ] Browsertest: start, spil til 2026, gem/hent, resultatskærm, tom fejlkonsol
