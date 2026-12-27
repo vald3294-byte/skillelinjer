@@ -30,6 +30,6 @@ Eget navn, design, tekster, grafik og lyd.
 - [x] 8 Begivenheder (mindst 150)
 - [x] 9 Tiden efter 1945
 - [x] 10 Guide, lyd, resultatskærm, finpudsning
-- [ ] Simulationstest med mindst 20 startværdier
+- [x] Simulationstest med mindst 20 startværdier (201-220: ingen fejl, største økonomi USA 16, Kina 3, Indien 1)
 - [x] GitHub Pages-workflow
-- [ ] Browsertest: start, spil til 2026, gem/hent, resultatskærm, tom fejlkonsol
+- [x] Browsertest: start, spil til 2026, gem/hent, resultatskærm, tom fejlkonsol
