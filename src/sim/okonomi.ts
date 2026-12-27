@@ -58,6 +58,8 @@ export function vækstLinjer(w: Verden, t: string): Linje[] {
 }
 import { TEKID } from './data2'; const TEKV = (id: string) => TEKID[id]?.effekt?.vækst || 0;
 export const alleSanktioner = (w: Verden, t: string) => { const l: string[] = []; for (const o in w.L) if (w.L[o].findes && w.rel[o + '>' + t]?.sanktion) l.push(o); return l.slice(0, 12); };
+/** Lande, som mange flytter til efter krigen */
+const INDVANDRING = new Set(['USA', 'CAN', 'AUS', 'NZL']);
 /** Faldne og invalider mangler i årgangene, indtil nye vokser op */
 export const varigeTab = (c: Land) => Math.max(0, c.tab - ((c.ai.helet as number) || 0)) * 0.35;
 export function klarStart(w: Verden) { for (const c of alle(w)) { c.mand = Math.max(0, mandMax(w, c.id) - c.mandBrugt - varigeTab(c)); c.lev = klem(levLinjer(w, c.id).reduce((s, x) => s + x[1], 0), 0, 100); } }
@@ -65,7 +67,7 @@ export const folkevækst = (dev: number, år: number) => { let v = klem(2.45 - 0
 
 export function økonomiMåned(w: Verden, t: string) {
   const c = w.L[t]; if (!c.findes) return; const år = årAf(w.dag); sumSnavs(w, t); const g = klem(vækstLinjer(w, t).reduce((s, l) => s + l[1], 0), -12, 7.5); const pf = 1 / 12;
-  const snit = sum(w, t).dev; for (const i of regAf(w, t)) { const r = w.R[i]; const kol = !erHjem(w, t, i) && REG[i].mod !== t; let gr = kol ? klem(g * 0.6, -4, 1.6) : g; gr += klem((snit - r.dev) / Math.max(snit, r.dev), -0.3, 0.5) * 0.6; if (r.ctrl !== t) gr = -4; gr -= r.skade * 6; r.dev = Math.max(0.3, r.dev * (1 + (gr / 100) * pf)); let p = folkevækst(r.dev, år) + (r.dev > 12 ? 0.6 : 0) - r.skade * 1.5 - r.stråling * 4 - w.atomvinter * 3 - (r.ctrl !== t ? 0.8 : 0); r.pop = Math.max(0.5, r.pop * (1 + (p / 100) * pf)); r.skade = Math.max(0, r.skade - (r.ctrl === t && !iKrig(w, t) ? 0.035 : 0.008)); r.stråling = Math.max(0, r.stråling - 0.01); if (r.ctrl === r.ejer) r.modstand = Math.max(0, r.modstand - 0.05); }
+  const snit = sum(w, t).dev; for (const i of regAf(w, t)) { const r = w.R[i]; const kol = !erHjem(w, t, i) && REG[i].mod !== t; let gr = kol ? klem(g * 0.6, -4, 1.6) : g; gr += klem((snit - r.dev) / Math.max(snit, r.dev), -0.3, 0.5) * 0.6; if (r.ctrl !== t) gr = -4; gr -= r.skade * 6; r.dev = Math.max(0.3, r.dev * (1 + (gr / 100) * pf)); let p = folkevækst(r.dev, år) + (r.dev > 12 ? 0.6 : 0) + (år >= 1946 && INDVANDRING.has(t) ? 0.62 : 0) - r.skade * 1.5 - r.stråling * 4 - w.atomvinter * 3 - (r.ctrl !== t ? 0.8 : 0); r.pop = Math.max(0.5, r.pop * (1 + (p / 100) * pf)); r.skade = Math.max(0, r.skade - (r.ctrl === t && !iKrig(w, t) ? 0.035 : 0.008)); r.stråling = Math.max(0, r.stråling - 0.01); if (r.ctrl === r.ejer) r.modstand = Math.max(0, r.modstand - 0.05); }
   c.bnp = regAf(w, t).reduce((s, i) => s + (w.R[i].pop * w.R[i].dev * (1 - w.R[i].skade * 0.7)) / 1000, 0);
   // spontan opbygning af civil industri, så økonomien følger BNP
   const s = sum(w, t); if (!iKrig(w, t) && g > 1 && s.civ + s.mil + s.dok < Math.sqrt(c.bnp) * 4.2 && (w.dag / 30 | 0) % 7 === (c.navn.length % 7)) { const l = regAf(w, t).filter((i) => w.R[i].ctrl === t && brugtPlads(w, i) < pladser(w, i)); if (l.length) w.R[l.sort((a, b) => pladser(w, b) - brugtPlads(w, b) - pladser(w, a) + brugtPlads(w, a))[0]].civ++; }
